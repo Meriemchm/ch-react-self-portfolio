@@ -13,6 +13,11 @@ import Flexflow from "../assets/Images/flexflow.png";
 import Flexflow_2 from "../assets/Images/flexflow_2.png";
 import AiStudio from "../assets/Images/ai-studio.webp";
 import AiStudio_2 from "../assets/Images/ai-studio-2.webp";
+import pygmalion_1 from "../assets/Images/pygmalion-1.png";
+import pygmalion_2 from "../assets/Images/pygmalion-2.png";
+import thegoodspot_1 from "../assets/Images/thegoodspot-1.png";
+import thegoodspot_2 from "../assets/Images/thegoodspot-2.png";
+import thegoodspot_3 from "../assets/Images/thegoodspot-3.png";
 
 export const Projects = [
   {
@@ -110,5 +115,25 @@ export const Projects = [
     techs: ["Next.js", "Tailwind CSS", "Gsap", "Frame motion", "lenis scroll"],
     hcode: "https://github.com/Meriemchm/chm_3d_interactive_next.js_website",
     hdemo: "https://chm-3d-interactive-next-js-website.vercel.app",
+  },
+  {
+    id: 8,
+    src: [pygmalion_1, pygmalion_2],
+    title: "Pygmalion Agency",
+    description:
+      "A modern and elegant website built for Pygmalion Agency, a creative marketing and communication agency based in Belgium. The platform showcases their complete range of services—including digital strategy, content creation, artistic direction, and high-impact video production—with a clean, responsive layout and dynamic visual presentation.",
+    techs: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
+    hcode: "",
+    hdemo: "https://www.pygmalionagency.be",
+  },
+  {
+    id: 9,
+    src: [thegoodspot_1, thegoodspot_2, thegoodspot_3],
+    title: "The Good Spot",
+    description:
+      "A full-featured showcase website for The Good Spot, an innovative coliving residence located in Nanterre near Paris. The platform presents private suites, thoughtfully designed communal spaces, modern amenities, and an integrated 3D virtual tour, delivering a warm, flexible, and connected living experience.",
+    techs: ["Next.js", "Tailwind CSS", "Matterport 3D", "Framer Motion"],
+    hcode: "",
+    hdemo: "https://www.thegoodspot.co/fr",
   },
 ];
