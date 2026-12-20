@@ -54,8 +54,8 @@ const Navbar = () => {
         aria-label="Main"
         className={`relative z-10 mx-auto flex h-16 max-w-page items-center justify-between rounded-full pl-3 pr-2 transition-[background-color,box-shadow] duration-500 md:pl-4 ${
           scrolled || open
-            ? "border-2 border-ink bg-six/90 backdrop-blur-md"
-            : "border-2 border-transparent bg-transparent"
+            ? "border border-ink/10 bg-six/85 shadow-[0_10px_30px_-15px_rgba(30,20,51,0.35)] backdrop-blur-md"
+            : "border border-transparent bg-transparent"
         }`}
       >
         <Link
@@ -68,7 +68,7 @@ const Navbar = () => {
           aria-label="Chami Meriem, back to top"
         >
           <img src="/icon.png" alt="" width="44" height="44" className="h-11 w-11" />
-          <span className="display hidden text-2xl sm:inline">Chami Meriem</span>
+          <span className="hidden text-lg font-semibold tracking-tight sm:inline">Chami Meriem</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -131,14 +131,14 @@ const Navbar = () => {
                 <a
                   href={`#${link}`}
                   onClick={(e) => goTo(e, link)}
-                  className="display block py-1 text-6xl sm:text-7xl"
+                  className="display block py-1.5 text-5xl capitalize sm:text-6xl"
                 >
                   {link}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="note -rotate-2 text-3xl">Full-stack developer, Oran</p>
+          <p className="note text-3xl text-primary">Full-stack developer, Oran</p>
         </div>
       )}
     </header>

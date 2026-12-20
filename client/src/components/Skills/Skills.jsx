@@ -26,7 +26,7 @@ const Skills = () => (
           >
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="display text-3xl">{label}</h3>
-              <span className="note -rotate-3 text-2xl">{note}</span>
+              <span className="note text-2xl text-primary">{note}</span>
             </div>
             <ul className="mt-6 flex flex-wrap gap-2.5">
               {items.map(({ title, icon: Icon }, i) => (

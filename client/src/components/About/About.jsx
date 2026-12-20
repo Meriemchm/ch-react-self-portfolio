@@ -5,7 +5,6 @@ import plus from "../../assets/Icons/plus.svg";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import SocialLinks from "../ui/SocialLinks";
-import Starburst from "../ui/Starburst";
 
 const About = () => (
   <section
@@ -18,13 +17,13 @@ const About = () => (
       {/* Text */}
       <Reveal className="flex max-w-xl flex-col items-start">
         <SocialLinks />
-        <p className="note mt-10 -rotate-3 text-5xl md:text-6xl">Hello,</p>
-        <h2 id="about-title" className="display mt-1 text-6xl text-ink md:text-8xl">
+        <h2 id="about-title" className="display mt-10 text-5xl text-ink md:text-7xl">
+          <span className="note block text-primary">Hello,</span>
           <span className="word" style={{ "--i": 0 }}>
             <span>i&apos;m Chami</span>
           </span>{" "}
           <span className="word" style={{ "--i": 1 }}>
-            <span className="text-primary">Meriem</span>
+            <span>Meriem</span>
           </span>
         </h2>
         <p className="mt-6 max-w-md text-base leading-relaxed text-ink/80 md:text-lg">
@@ -46,7 +45,7 @@ const About = () => (
           aria-hidden="true"
           className="spin-slow pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none"
         />
-        <div className="relative z-10 rounded-full border-2 border-ink bg-six p-2 shadow-[8px_8px_0_0_#6439BF] transition-transform duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.03]">
+        <div className="relative z-10 rounded-full border border-ink/10 bg-six p-2.5 shadow-[0_40px_80px_-35px_rgba(100,57,191,0.7)] transition-transform duration-700 ease-out group-hover:scale-[1.03]">
           <img
             src={personal}
             alt="Portrait of Chami Meriem"
@@ -62,17 +61,10 @@ const About = () => (
           aria-hidden="true"
           className="about-plus pointer-events-none absolute -right-2 top-0 z-20 w-10"
         />
-        <Starburst
-          points={14}
-          fill="fill-third"
-          className="wiggle absolute -bottom-2 left-0 z-20 h-24 w-24 drop-shadow-[3px_3px_0_#1E1433] md:h-28 md:w-28"
-        >
-          <span className="block text-[11px] font-bold uppercase leading-tight text-ink md:text-xs">
-            Oran,
-            <br />
-            Algeria
-          </span>
-        </Starburst>
+        <span className="absolute bottom-[6%] left-[2%] z-20 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-six px-4 py-2 text-sm font-medium shadow-[0_10px_30px_-12px_rgba(30,20,51,0.45)]">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+          Oran, Algeria
+        </span>
       </Reveal>
     </div>
 

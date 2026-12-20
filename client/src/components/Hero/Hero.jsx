@@ -1,28 +1,28 @@
 import { TypeAnimation } from "react-type-animation";
 import { Link } from "react-scroll";
+import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import CountUp from "../ui/CountUp";
-import Starburst from "../ui/Starburst";
 
 const ROLES = [
-  "Full-Stack Developer",
-  2000,
-  "Master’s Degree in Artificial Intelligence",
-  3000,
-  "Frontend Developer",
-  2000,
-  "NestJS & Next.js",
-  2000,
+  "Full-stack developer.",
+  2200,
+  "Frontend developer.",
+  2200,
+  "Master’s in AI.",
+  2200,
 ];
 
-// Splits the name into letters that bounce up one after another.
-const Letters = ({ text, offset = 0 }) =>
-  [...text].map((char, i) => (
-    <span key={i} className="hero-letter" style={{ "--i": i + offset }} aria-hidden="true">
-      {char}
-    </span>
-  ));
+// Screenshots shown as cards rising out of the arch, from left to right.
+const CARD_TITLES = ["flexflow", "Pygmalion Agency", "e-commerce", "The Good Spot", "AI. Studio"];
+const cards = CARD_TITLES.map((t) => Projects.find((p) => p.title === t)).filter(Boolean);
+const FAN = [
+  { rot: -6, y: 48 },
+  { rot: -3, y: 14 },
+  { rot: 0, y: 0 },
+  { rot: 3, y: 14 },
+  { rot: 6, y: 48 },
+];
 
 const Hero = () => {
   const reduced = useReducedMotion();
@@ -33,116 +33,95 @@ const Hero = () => {
       id="home"
       name="home"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-six"
+      className="relative overflow-hidden bg-six pt-32 md:pt-40"
     >
-      {/* Half-sun background, with a dashed outline ring for depth */}
-      <div
-        aria-hidden="true"
-        className="hero-sun absolute bottom-0 left-1/2 w-[min(660px,88vw,66svh)] -translate-x-1/2"
-      >
-        <div className="absolute -inset-x-8 -top-8 bottom-0 rounded-t-full border-2 border-b-0 border-dashed border-primary/25 sm:-inset-x-12 sm:-top-12" />
-        <div className="aspect-[2/1] rounded-t-full bg-[linear-gradient(135deg,#f6ffd1_0%,#e9f79e_45%,#cfe86a_100%)] shadow-[inset_0_24px_48px_-24px_rgba(255,255,255,0.9)]" />
-      </div>
-
-      {/* Left side */}
-      <div className="hero-side absolute left-12 top-1/2 z-10 hidden max-w-[16rem] -translate-y-1/2 flex-col gap-8 border-l-2 border-ink/15 pl-6 xl:left-16 xl:flex">
-        <p className="text-[15px] leading-relaxed text-ink/70">
-          “Building clean, scalable and modern applications with a strong focus on performance
-          and user experience.”
+      <div className="page-x relative z-10 flex flex-col items-center text-center">
+        <p
+          className="hero-line inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-1.5 text-sm text-ink/70 backdrop-blur"
+          style={{ "--delay": "0ms" }}
+        >
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+          Full-stack developer in Oran, Algeria
         </p>
-        <div>
-          <p className="display text-6xl text-ink">
-            <CountUp to={4} suffix="+" /> <span className="text-4xl">years</span>
-          </p>
-          <p className="mt-1 text-sm text-ink/55">Experience</p>
-        </div>
-      </div>
 
-      {/* Right side */}
-      <div className="hero-side absolute right-12 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-end gap-8 border-r-2 border-ink/15 pr-6 text-right xl:right-16 xl:flex">
-        <div>
-          <p className="text-xl tracking-[0.2em] text-coral" role="img" aria-label="Five stars">
-            ★★★★★
-          </p>
-          <p className="mt-1 text-sm text-ink/55">Highly Rated</p>
-        </div>
-        <div>
-          <p className="display text-6xl text-ink">
-            <CountUp to={10} suffix="+" />
-          </p>
-          <p className="mt-1 text-sm text-ink/55">Projects Delivered</p>
-        </div>
-      </div>
-
-      {/* Centre */}
-      <div className="relative z-10 flex max-w-5xl flex-col items-center gap-7 px-5 pb-[calc(min(660px,88vw,66svh)/2_+_4rem)] pt-28 text-center">
-        <div className="relative flex flex-col">
-          <p
-            className="hero-line note -mb-2 self-start -rotate-6 text-4xl md:-mb-4 md:text-6xl"
-            style={{ "--delay": "0ms" }}
+        <h1 id="hero-title" className="mt-7 max-w-5xl">
+          <span
+            className="hero-line display block text-[clamp(2.75rem,8vw,6.25rem)] text-ink"
+            style={{ "--delay": "80ms" }}
           >
-            Hey I’m,
-          </p>
-          <h1
-            id="hero-title"
-            aria-label="Chami Meriem"
-            className="display text-[clamp(4.2rem,21vw,7rem)] text-primary sm:text-[clamp(5rem,13.5vw,11.5rem)]"
+            Hey, I’m Chami Meriem.
+          </span>
+          <span
+            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,8vw,6.25rem)] text-primary"
+            style={{ "--delay": "180ms" }}
           >
-            <span className="block sm:inline">
-              <Letters text="Chami" />
-            </span>{" "}
-            <span className="block sm:inline">
-              <Letters text="Meriem" offset={5} />
-            </span>
-          </h1>
-          <Starburst
-            spin
-            points={18}
-            className="wiggle absolute -right-6 -top-10 h-24 w-24 sm:-right-14 sm:-top-12 sm:h-28 sm:w-28"
-            fill="fill-coral"
-          >
-            <span className="block px-2 text-[11px] font-bold uppercase leading-tight text-ink sm:text-xs">
-              Full-stack
-              <br />
-              dev
-            </span>
-          </Starburst>
-        </div>
+            {reduced ? "Full-stack developer." : <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} />}
+          </span>
+        </h1>
 
         <p
-          className="hero-line min-h-5 text-xs font-medium uppercase tracking-[0.25em] text-ink/60 md:text-sm"
-          style={{ "--delay": "650ms" }}
+          className="hero-line mt-6 max-w-xl text-base leading-relaxed text-ink/65 md:text-lg"
+          style={{ "--delay": "280ms" }}
         >
-          {reduced ? "Full-Stack Developer" : <TypeAnimation sequence={ROLES} speed={60} repeat={Infinity} />}
+          “Building clean, scalable and modern applications with a strong focus on performance and
+          user experience.”
         </p>
 
         <div
-          className="hero-line flex flex-wrap justify-center gap-2 rounded-full border-2 border-ink bg-white/80 p-2 shadow-sticker backdrop-blur-md"
-          style={{ "--delay": "750ms" }}
+          className="hero-line mt-9 flex flex-col items-center gap-6 sm:flex-row sm:gap-8"
+          style={{ "--delay": "380ms" }}
         >
-          <Link to="contact" href="#contact" {...scrollProps} className={buttonClasses("accent")}>
-            Contact Me
-          </Link>
-          <Link
-            to="about"
-            href="#about"
-            {...scrollProps}
-            className={buttonClasses("outline", "border-transparent")}
-          >
-            About Me
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              to="contact"
+              href="#contact"
+              {...scrollProps}
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 font-semibold text-six shadow-[0_10px_30px_-10px_rgba(30,20,51,0.6)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-primary"
+            >
+              Contact me
+            </Link>
+            <Link to="about" href="#about" {...scrollProps} className={buttonClasses("outline", "border-transparent !shadow-none")}>
+              About me
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-3 text-left">
+            <span className="text-sm leading-snug text-ink/65">
+              <span className="block tracking-[0.15em] text-primary" role="img" aria-label="Highly rated, five stars">
+                ★★★★★
+              </span>
+              <span className="font-semibold text-ink">10+ projects delivered</span>, 4+ years of experience
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Arch with project screenshots rising out of it */}
+      <div className="relative mt-16 h-[13rem] sm:h-[17rem] md:mt-20 md:h-[20rem]" aria-hidden="true">
+        <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
+          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[radial-gradient(120%_70%_at_50%_0%,#7d55d6_0%,#6439BF_35%,#3d2385_100%)]" />
         </div>
 
-        {/* Stats for mobile and tablet (the side columns appear from xl) */}
-        <dl
-          className="hero-line grid grid-flow-col grid-rows-2 gap-x-10 text-center xl:hidden"
-          style={{ "--delay": "850ms" }}
-        >
-          <dt className="order-2 text-xs text-ink/55">Experience</dt>
-          <dd className="display order-1 text-4xl">4+ years</dd>
-          <dt className="order-4 text-xs text-ink/55">Projects Delivered</dt>
-          <dd className="display order-3 text-4xl">10+</dd>
-        </dl>
+        <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">
+          {cards.map((p, i) => (
+            <li
+              key={p.id}
+              className={`hero-card shrink-0 ${i === 0 || i === 4 ? "hidden md:block" : ""}`}
+              style={{ "--i": i }}
+            >
+              <div
+                className="w-[11rem] overflow-hidden rounded-2xl border-4 border-six bg-white shadow-[0_30px_60px_-25px_rgba(30,20,51,0.55)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
+                style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
+              >
+                <img
+                  src={p.src[0]}
+                  alt=""
+                  className="aspect-[4/3] w-full object-cover object-top"
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

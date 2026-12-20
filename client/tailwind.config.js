@@ -17,7 +17,7 @@ export default {
       fontFamily: {
         display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
         sans: ['"Bricolage Grotesque"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        script: ["Yellowtail", "cursive"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
       },
       maxWidth: {
         page: "76rem",

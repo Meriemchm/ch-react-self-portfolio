@@ -60,15 +60,12 @@ const Contact = () => {
     >
       <div className="page-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
-          <p className="note -rotate-3 text-4xl md:text-5xl" aria-hidden="true">
-            say hi!
-          </p>
-          <h2 id="contact-title" className="display mt-2 text-[3.6rem] sm:text-7xl lg:text-[6.5rem]">
+          <h2 id="contact-title" className="display text-[3rem] sm:text-6xl lg:text-[5.5rem]">
             <span className="word" style={{ "--i": 0 }}>
               <span>Let&apos;s work</span>
             </span>{" "}
             <span className="word" style={{ "--i": 1 }}>
-              <span className="text-primary">together</span>
+              <span className="note text-primary">together</span>
             </span>
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/75">
@@ -92,7 +89,7 @@ const Contact = () => {
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-third text-2xl" aria-hidden="true">
                   ✓
                 </span>
-                <h3 className="display text-5xl md:text-6xl">Message sent</h3>
+                <h3 className="display text-4xl md:text-5xl">Message sent</h3>
                 <p className="text-ink/70">Thank you for reaching out. I&apos;ll get back to you soon.</p>
                 <button type="button" onClick={() => setFormState("idle")} className={buttonClasses("outline")}>
                   Send another message
