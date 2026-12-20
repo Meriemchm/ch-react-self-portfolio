@@ -7,13 +7,15 @@ import SectionHeading from "../ui/SectionHeading";
 const ORDER = ["frontend", "backend", "languages", "devops", "ai"];
 const groups = ORDER.map((id) => SkillGroups.find((g) => g.id === id)).filter(Boolean);
 
-// Swatch-like pills: colour, tilt and horizontal offset, cycled.
+// Swatch-like pills: colour, tilt and horizontal offset, cycled. One tonal
+// ramp from navy to paper (soft gradients, navy text) with lime as the
+// single warm accent, so the stack reads as one family of swatches.
 const PILLS = [
-  { tone: "bg-navy text-white", rot: -3, x: "sm:ml-0" },
-  { tone: "bg-lime text-ink", rot: 2, x: "sm:ml-10" },
-  { tone: "bg-sky text-ink", rot: -1.5, x: "sm:ml-4" },
-  { tone: "bg-ink text-white", rot: 3, x: "sm:ml-14" },
-  { tone: "bg-white text-ink ring-1 ring-inset ring-ink/10", rot: -2.5, x: "sm:ml-2" },
+  { tone: "bg-[linear-gradient(120deg,#364c84,#5b74b3)] text-white", rot: -3, x: "sm:ml-0" },
+  { tone: "bg-[linear-gradient(120deg,#e7f1a8,#f4f8d6)] text-navy", rot: 2, x: "sm:ml-10" },
+  { tone: "bg-[linear-gradient(120deg,#95b1ee,#b9cbf5)] text-navy", rot: -1.5, x: "sm:ml-4" },
+  { tone: "bg-[linear-gradient(120deg,#dde6fb,#eef3fd)] text-navy", rot: 3, x: "sm:ml-14" },
+  { tone: "bg-white text-navy ring-1 ring-inset ring-navy/10", rot: -2.5, x: "sm:ml-2" },
 ];
 
 // Skill groups as a folder: one tab per group (WAI-ARIA tabs pattern with
