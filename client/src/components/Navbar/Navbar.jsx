@@ -103,7 +103,7 @@ const Navbar = () => {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="relative grid h-12 w-12 place-items-center rounded-full bg-ink text-white lg:hidden"
+          className="relative grid h-12 w-12 place-items-center rounded-full bg-[#e9efac] text-ink ring-1 ring-ink/10 lg:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           <span
