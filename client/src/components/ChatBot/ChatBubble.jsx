@@ -30,14 +30,14 @@ const ChatBubble = () => {
               className="bg-white p-3 rounded-lg shadow-lg max-w-xs transition-opacity duration-300 ease-out"
               style={{ opacity: welcomeOpacity }}
             >
-              <p className="text-gray-800 text-sm">
+              <p className="text-ink text-sm">
                 Need help? Click here to chat! 
               </p>
             </div>
           )}
           <button
             onClick={() => setIsOpen(true)}
-            className="bg-third text-white p-2 rounded-full shadow-lg hover:scale-105 duration-200 transition-all"
+            className="bg-primary text-white p-2 rounded-full shadow-lg hover:scale-105 duration-200 transition-all"
             aria-label="Ouvrir le chat"
           >
             <img

@@ -23,7 +23,7 @@ const Projects = () => {
       id="projects"
       name="projects"
       aria-labelledby="projects-title"
-      className="bg-six py-24 md:py-32"
+      className="section bg-mist"
     >
       <div className="page-x">
         <SectionHeading
@@ -53,7 +53,7 @@ const Projects = () => {
           className="group mt-20 inline-flex items-center gap-3 text-lg font-semibold"
         >
           <FaGithub size={28} aria-hidden="true" />
-          <span className="underline decoration-coral decoration-2 underline-offset-4 group-hover:text-primary">
+          <span className="link">
             More on my GitHub
           </span>
         </a>

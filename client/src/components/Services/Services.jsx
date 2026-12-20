@@ -2,16 +2,8 @@ import { ServicesData } from "../../Data/ServicesData";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 
-const FILLS = ["bg-third", "bg-second", "bg-white", "bg-[#FFD9CF]"];
-
 const Services = () => (
-  <section
-    id="services"
-    name="services"
-    aria-labelledby="services-title"
-    className="scallop-top bg-five py-24 md:py-32"
-    style={{ "--scallop-color": "#F3E9DA" }}
-  >
+  <section id="services" name="services" aria-labelledby="services-title" className="section bg-second">
     <div className="page-x">
       <SectionHeading
         id="services-title"
@@ -26,14 +18,14 @@ const Services = () => (
             as="li"
             key={id}
             delay={i * 100}
-            className={`group relative flex min-h-[19rem] flex-col justify-between rounded-[1.75rem] border-2 border-ink p-7 shadow-sticker transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:rotate-[-1.5deg] hover:shadow-[8px_8px_0_0_#1E1433] ${FILLS[i % FILLS.length]}`}
+            className="card card-hover group flex min-h-[19rem] flex-col justify-between p-7"
           >
-            <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-six transition-transform duration-500 group-hover:rotate-[-20deg] group-hover:scale-110 [&_svg]:h-6 [&_svg]:w-6">
+            <span className="icon-dot h-14 w-14 group-hover:bg-primary group-hover:text-white [&_svg]:h-6 [&_svg]:w-6">
               {src}
             </span>
             <div>
               <h3 className="display text-[2rem]">{title.trim()}</h3>
-              <p className="mt-3 leading-relaxed text-ink/75">{description}</p>
+              <p className="mt-3 leading-relaxed text-ink/70">{description}</p>
             </div>
           </Reveal>
         ))}

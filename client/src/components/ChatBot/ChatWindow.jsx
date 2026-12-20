@@ -79,7 +79,7 @@ const ChatWindow = ({ onClose }) => {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 p-4 overflow-y-auto bg-gray-50 space-y-4">
+      <div className="flex-1 p-4 overflow-y-auto bg-mist space-y-4">
         {messages.map((msg, index) => (
           <div
             key={index}
@@ -96,7 +96,7 @@ const ChatWindow = ({ onClose }) => {
             <div
               className={`p-3 rounded-xl text-sm shadow-md max-w-[70%] ${
                 msg.from === "bot"
-                  ? "bg-white border text-gray-700"
+                  ? "bg-white border text-ink/80"
                   : "bg-primary text-white"
               }`}
             >
@@ -111,7 +111,7 @@ const ChatWindow = ({ onClose }) => {
         <input
           type="text"
           placeholder="Ask me anything..."
-          className="flex-1 text-black border rounded-full px-4 py-2 text-sm focus:outline-none"
+          className="flex-1 text-ink border rounded-full px-4 py-2 text-sm focus:outline-none"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={isLoading} 

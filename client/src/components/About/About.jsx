@@ -43,9 +43,9 @@ const About = () => (
           src={circle}
           alt=""
           aria-hidden="true"
-          className="spin-slow pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none"
+          className="spin-slow pointer-events-none opacity-40 absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none"
         />
-        <div className="relative z-10 rounded-full border border-ink/10 bg-six p-2.5 shadow-[0_40px_80px_-35px_rgba(100,57,191,0.7)] transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+        <div className="relative z-10 rounded-full border border-ink/10 bg-white p-2.5 shadow-lift transition-transform duration-700 ease-out group-hover:scale-[1.03]">
           <img
             src={personal}
             alt="Portrait of Chami Meriem"
@@ -61,8 +61,7 @@ const About = () => (
           aria-hidden="true"
           className="about-plus pointer-events-none absolute -right-2 top-0 z-20 w-10"
         />
-        <span className="absolute bottom-[6%] left-[2%] z-20 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-six px-4 py-2 text-sm font-medium shadow-[0_10px_30px_-12px_rgba(30,20,51,0.45)]">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+        <span className="badge badge-dot absolute bottom-[6%] left-[2%] z-20 bg-white shadow-soft">
           Oran, Algeria
         </span>
       </Reveal>

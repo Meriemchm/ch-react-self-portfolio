@@ -33,14 +33,13 @@ const Hero = () => {
       id="home"
       name="home"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-six pt-32 md:pt-40"
+      className="relative overflow-hidden bg-mist pt-32 md:pt-40"
     >
       <div className="page-x relative z-10 flex flex-col items-center text-center">
         <p
-          className="hero-line inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-1.5 text-sm text-ink/70 backdrop-blur"
+          className="hero-line badge badge-dot"
           style={{ "--delay": "0ms" }}
         >
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
           Full-stack developer in Oran, Algeria
         </p>
 
@@ -76,11 +75,11 @@ const Hero = () => {
               to="contact"
               href="#contact"
               {...scrollProps}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 font-semibold text-six shadow-[0_10px_30px_-10px_rgba(30,20,51,0.6)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-primary"
+              className={buttonClasses("solid", "px-7 py-3.5")}
             >
               Contact me
             </Link>
-            <Link to="about" href="#about" {...scrollProps} className={buttonClasses("outline", "border-transparent !shadow-none")}>
+            <Link to="about" href="#about" {...scrollProps} className={buttonClasses("outline", "border-transparent")}>
               About me
             </Link>
           </div>
@@ -110,7 +109,7 @@ const Hero = () => {
               style={{ "--i": i }}
             >
               <div
-                className="w-[11rem] overflow-hidden rounded-2xl border-4 border-six bg-white shadow-[0_30px_60px_-25px_rgba(30,20,51,0.55)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
+                className="w-[11rem] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_30px_60px_-25px_rgba(30,20,51,0.55)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
                 style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
               >
                 <img

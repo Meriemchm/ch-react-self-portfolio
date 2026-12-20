@@ -9,7 +9,7 @@ const SectionHeading = ({ id, title, intro, note, tone = "dark", className = "" 
     <Reveal className={`flex flex-col gap-5 md:flex-row md:items-end md:justify-between ${className}`}>
       <h2
         id={id}
-        className={`display text-[3rem] sm:text-6xl lg:text-[5.5rem] ${tone === "light" ? "text-six" : "text-ink"}`}
+        className={`display text-[3rem] sm:text-6xl lg:text-[5.5rem] ${tone === "light" ? "text-white" : "text-ink"}`}
       >
         {words.map((word, i) => (
           <Fragment key={`${word}-${i}`}>
@@ -31,7 +31,7 @@ const SectionHeading = ({ id, title, intro, note, tone = "dark", className = "" 
       {intro && (
         <p
           className={`max-w-sm text-base leading-relaxed md:pb-2 md:text-right md:text-lg ${
-            tone === "light" ? "text-six/65" : "text-ink/60"
+            tone === "light" ? "text-white/65" : "text-ink/60"
           }`}
         >
           {intro}
