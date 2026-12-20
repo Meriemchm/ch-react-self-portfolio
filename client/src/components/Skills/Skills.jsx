@@ -2,6 +2,10 @@ import { SkillGroups } from "../../Data/Techs";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 
+// Skill groups as a stack of numbered rows that shift left and right,
+// each with a coloured number tab.
+const TABS = ["bg-lime", "bg-sky"];
+
 const Skills = () => (
   <section id="skills" name="skills" aria-labelledby="skills-title" className="section">
     <div className="page-x">
@@ -12,32 +16,42 @@ const Skills = () => (
         intro="From the first Figma mockup to the API, the database and the production server."
       />
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="mx-auto mt-16 flex max-w-5xl flex-col gap-3">
         {SkillGroups.map(({ id, label, note, items }, g) => (
           <Reveal
+            as="li"
             key={id}
             delay={g * 90}
-            className={`card card-hover p-6 md:p-7 ${id === "backend" ? "lg:row-span-2" : ""}`}
+            className={g % 2 === 0 ? "md:mr-10" : "md:ml-10"}
           >
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="display text-2xl md:text-3xl">{label}</h3>
-              <span className="note text-xl text-ink/55">{note}</span>
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-2.5">
-              {items.map(({ title, icon: Icon }, i) => (
-                <li key={title} className="pop" style={{ "--i": i }}>
-                  <span className="chip group py-1 pl-1 pr-3.5 transition-colors duration-300 hover:text-ink">
-                    <span className="icon-dot h-7 w-7 group-hover:bg-lime">
-                      <Icon aria-hidden="true" size={14} />
+            <div className="card card-hover flex flex-col overflow-hidden md:flex-row">
+              <div
+                className={`flex items-center gap-4 px-6 py-4 md:w-64 md:shrink-0 md:flex-col md:items-start md:justify-center md:gap-1 md:py-6 ${
+                  TABS[g % TABS.length]
+                }`}
+              >
+                <span className="display text-3xl md:text-4xl">{String(g + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="block text-lg font-medium leading-tight">{label}</span>
+                  <span className="note text-lg text-ink/60">{note}</span>
+                </span>
+              </div>
+              <ul className="flex flex-1 flex-wrap content-center gap-2.5 p-5 md:p-6">
+                {items.map(({ title, icon: Icon }, i) => (
+                  <li key={title} className="pop" style={{ "--i": i }}>
+                    <span className="chip group py-1 pl-1 pr-3.5">
+                      <span className="icon-dot h-7 w-7 group-hover:bg-lime">
+                        <Icon aria-hidden="true" size={14} />
+                      </span>
+                      {title}
                     </span>
-                    {title}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 );

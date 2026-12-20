@@ -4,7 +4,8 @@ import { MenuItem } from "../../Data/MenuItem";
 import { Projects as ProjectData } from "../../Data/Projects";
 import SectionHeading from "../ui/SectionHeading";
 import ProjectDialog from "./ProjectDialog";
-import ProjectFeature from "./ProjectFeature";
+import ArcHeading from "./ArcHeading";
+import ProjectFolder from "./ProjectFolder";
 import ProjectIndex from "./ProjectIndex";
 
 // Display order follows Data/MenuItem.jsx.
@@ -26,17 +27,10 @@ const Projects = () => {
       className="section"
     >
       <div className="page-x">
-        <SectionHeading
-          id="projects-title"
-          title="Projects"
-          note="selected work"
-          intro="Client websites, full-stack platforms and APIs. Open any project for screenshots and links."
-        />
+        <ArcHeading id="projects-title" />
 
-        <div className="mt-16 flex flex-col gap-24 md:mt-20 md:gap-32">
-          {featured.map((project, i) => (
-            <ProjectFeature key={project.id} project={project} reversed={i % 2 === 1} onOpen={setSelected} />
-          ))}
+        <div className="mt-14 md:mt-20">
+          <ProjectFolder projects={featured} onOpen={setSelected} />
         </div>
 
         <div className="mt-28 md:mt-40">
