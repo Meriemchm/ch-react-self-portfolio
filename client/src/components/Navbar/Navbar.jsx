@@ -3,6 +3,7 @@ import { Link, scroller } from "react-scroll";
 import { Navlink } from "../../Data/Navlink";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
+import logo from "../../assets/Images/logo.png";
 
 const SCROLL_OFFSET = -88;
 
@@ -67,7 +68,7 @@ const Navbar = () => {
           className="flex items-center gap-2"
           aria-label="Chami Meriem, back to top"
         >
-          <img src="/icon.png" alt="" width="200" height="44" className="h-11 w-11" />
+          <img src={logo} alt="" width="308" height="235" className="h-9 w-auto md:h-10" />
    
         </Link>
 
