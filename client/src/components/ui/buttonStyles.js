@@ -7,8 +7,8 @@ const base =
   "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
 
 const variants = {
-  // Main action.
-  solid: "bg-ink text-white hover:bg-ink/80",
+  // Main action: light green with black text, black on hover.
+  solid: "bg-lime text-ink hover:bg-ink hover:text-white",
   // Light action on the navy Contact panel.
   light: "bg-white text-ink hover:bg-white/85",
   // Secondary action.
