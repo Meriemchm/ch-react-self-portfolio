@@ -4,10 +4,10 @@
 - warm white writing paper
 - black and navy ink
 - light blue and light green envelopes
-- postage stamps for the project archive
+- taped notes on photos for the project archive
 
 Every section follows these rules. The tokens are in `tailwind.config.js`. The
-component classes (`.card`, `.panel`, `.stamp` and the others below) are in
+component classes (`.card`, `.panel`, `.glow` and the others below) are in
 `src/index.css`.
 
 ## Colour: black plus three colours on paper
@@ -71,7 +71,6 @@ Do not:
 | `.section`               | Vertical padding of content sections        |
 | `.panel`                 | Large rounded block (white, or black for Contact) |
 | `.glow`                  | Soft blurred colour light inside a panel    |
-| `.stamp`                 | Postage stamp with perforated edges (project archive) |
 | `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
 | `.chip`                  | Technologies and skills                     |
 | `.badge` (+ `.badge-dot`)| White pill with a sky dot                   |
@@ -96,7 +95,7 @@ Do not:
 - The hero runs one entrance sequence: text, then the arch and its cards.
 - Headings reveal word by word.
 - Content fades up once as it scrolls into view.
-- Project stamps fly up and straighten on hover. The services line and the
+- Archive cards fly up; the screenshot sharpens and the note lifts on hover; the scribble draws itself. The services line and the
   timeline draw themselves; the projects arc text drifts.
 - Every animation is turned off under `prefers-reduced-motion`.
 
