@@ -388,7 +388,7 @@
    holds the content (.folder-front). Closed tabs sit behind in a deeper
    paper tone. */
 .folder-tab {
-  --tab-bg: #f3eee0;
+  --tab-bg: #e8eefc; /* sky #95b1ee, softened on paper */
   position: relative;
   margin-right: 1.4rem;
   background-color: var(--tab-bg);

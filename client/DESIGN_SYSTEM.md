@@ -72,7 +72,7 @@ Do not:
 | ------------------------ | ------------------------------------------- |
 | `.section`               | Same vertical padding on every section (py-12, md:py-20), so every gap between sections is 96px on mobile and 160px on desktop. The stack band is the one exception: it sits flush under the hero arch |
 | `.panel`                 | Large rounded block (folders)               |
-| `.folder-tab`, `.folder-back`, `.folder-front` | Manila file folder (Projects, Skills): tabs with a rounded top-left corner and a curved right shoulder (`ui/FolderShoulder.jsx`); the open tab is white and runs into one folder sheet that holds the content; closed tabs sit behind in a deeper paper tone |
+| `.folder-tab`, `.folder-back`, `.folder-front` | Manila file folder (Projects, Skills): tabs with a rounded top-left corner and a curved right shoulder (`ui/FolderShoulder.jsx`); the open tab is white and runs into one folder sheet that holds the content; closed tabs sit behind in a pale sky tint (#e8eefc) |
 | `.glow`                  | Soft blurred colour light inside a panel    |
 | `.stamp` (+ `.stamp-lg`, `.stamp-clip`) | Postage stamp with perforated edges: Services cards; About and Contact panels with `stamp-lg` |
 | `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
