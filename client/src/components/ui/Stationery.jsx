@@ -1,108 +1,120 @@
 import { useId } from "react";
 
-// Desk stationery for the hero cards, drawn as SVG with brushed-metal shading:
-// a wire binder clip, a flat bulldog clip and a star sticker. Decorative only
+// Soft scrapbook stationery for the hero cards: pastel coated clips and small
+// charms (sewing button, metal star, puffy heart). Decorative only
 // (aria-hidden); size each with a width class. Every instance makes its own
 // gradient ids, so several can share the page.
 
-// Brushed silver, light to dark.
-const SILVER = ["#ffffff", "#e9ecf3", "#c3c9d6", "#8f98ad", "#5f677c"];
+// Pastel coatings from the palette: [light, base, shade].
+const COATINGS = {
+  sky: ["#dfe8fb", "#aac0f2", "#7f9ad8"],
+  lime: ["#f6f9de", "#e7f1a8", "#c4d07a"],
+  navy: ["#9fb0da", "#6f86c2", "#364c84"],
+  cream: ["#ffffff", "#f6f1e2", "#d9d1bb"],
+};
 
-const Brushed = ({ id, dir = "x" }) => (
-  <linearGradient id={id} x1="0" y1="0" x2={dir === "x" ? "1" : "0"} y2={dir === "x" ? "0" : "1"}>
-    <stop offset="0" stopColor={SILVER[3]} />
-    <stop offset="0.18" stopColor={SILVER[2]} />
-    <stop offset="0.42" stopColor={SILVER[0]} />
-    <stop offset="0.6" stopColor={SILVER[1]} />
-    <stop offset="0.85" stopColor={SILVER[2]} />
-    <stop offset="1" stopColor={SILVER[3]} />
-  </linearGradient>
-);
-
-// Classic binder clip seen from the front with its wire handles folded up:
-// pinched handle loops above a trapezoid body.
-export const WireClip = ({ className = "" }) => {
+// Bulldog clip with a glossy coloured coating: a ring lever above a wide plate.
+export const CoatedClip = ({ tone = "sky", className = "" }) => {
   const id = useId();
-  const handle =
-    "M21 56 L22.5 46 Q23.5 42 21 38 Q16.5 31 17 16 Q17.5 5 25 5 H35 Q42.5 5 43 16 Q43.5 31 39 38 Q36.5 42 37.5 46 L39 56";
+  const [light, base, shade] = COATINGS[tone] ?? COATINGS.sky;
   return (
-    <svg viewBox="0 0 60 84" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 68 52" aria-hidden="true" className={className}>
       <defs>
-        <Brushed id={`${id}m`} />
-        <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#111111" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#111111" stopOpacity="0" />
+        <linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={light} />
+          <stop offset="0.45" stopColor={base} />
+          <stop offset="1" stopColor={shade} />
         </linearGradient>
       </defs>
-      {/* Back handle, offset and darker */}
-      <path d={handle} transform="translate(1.6 1.4)" fill="none" stroke={SILVER[4]} strokeOpacity="0.55" strokeWidth="2.2" strokeLinejoin="round" />
-      {/* Front handle with a thin specular line */}
-      <path d={handle} fill="none" stroke={`url(#${id}m)`} strokeWidth="2.6" strokeLinejoin="round" />
-      <path d={handle} transform="translate(-0.5 -0.4)" fill="none" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="0.7" strokeLinejoin="round" />
-      {/* Contact shadow the body casts on the paper */}
-      <path d="M9 78 H51 L49 84 H11 Z" fill={`url(#${id}s)`} />
-      {/* Body: narrow spine, wider jaws */}
-      <path d="M17 54 H43 L52 76 Q53 79 50 79 H10 Q7 79 8 76 Z" fill={`url(#${id}m)`} />
-      <path d="M17 54 H43 L45.5 60 H14.5 Z" fill="#ffffff" opacity="0.35" />
-      <rect x="15" y="51.5" width="30" height="5" rx="2.5" fill={`url(#${id}m)`} stroke={SILVER[3]} strokeOpacity="0.5" strokeWidth="0.6" />
-      <path d="M9.5 76.5 H50.5" stroke={SILVER[4]} strokeOpacity="0.45" strokeWidth="1" />
-      <circle cx="21.4" cy="54" r="1.7" fill={SILVER[3]} />
-      <circle cx="38.6" cy="54" r="1.7" fill={SILVER[3]} />
+      {/* Ring lever with its neck */}
+      <path
+        d="M27 30 L29 22 A11 11 0 1 1 39 22 L41 30 Z M34 7.5 A5 5 0 1 0 34 17.5 A5 5 0 1 0 34 7.5 Z"
+        fill={`url(#${id}c)`}
+        fillRule="evenodd"
+      />
+      <path d="M27.5 9.5 A9 9 0 0 1 34 4.6" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.6" strokeLinecap="round" />
+      {/* Hinge */}
+      <rect x="16" y="26" width="36" height="7" rx="3.5" fill={shade} />
+      {/* Plate */}
+      <rect x="4" y="29" width="60" height="20" rx="7" fill={`url(#${id}c)`} />
+      <rect x="9" y="32" width="50" height="3" rx="1.5" fill="#fff" opacity="0.55" />
+      <path d="M8 45.5 H60" stroke={shade} strokeOpacity="0.6" strokeWidth="1" />
     </svg>
   );
 };
 
-// Flat bulldog clip: a long lever curling into a rolled hinge over a wide plate.
-export const BulldogClip = ({ className = "" }) => {
+// Four-hole sewing button.
+export const SewButton = ({ tone = "sky", className = "" }) => {
   const id = useId();
+  const [light, base, shade] = COATINGS[tone] ?? COATINGS.sky;
   return (
-    <svg viewBox="0 0 72 64" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 40 40" aria-hidden="true" className={className}>
       <defs>
-        <Brushed id={`${id}m`} />
-        <Brushed id={`${id}v`} dir="y" />
-        <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#111111" stopOpacity="0.26" />
-          <stop offset="1" stopColor="#111111" stopOpacity="0" />
-        </linearGradient>
+        <radialGradient id={`${id}b`} cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor={light} />
+          <stop offset="0.6" stopColor={base} />
+          <stop offset="1" stopColor={shade} />
+        </radialGradient>
       </defs>
-      <path d="M5 57 H67 L65 64 H7 Z" fill={`url(#${id}s)`} />
-      {/* Plate gripping the paper, with a pressed rib */}
-      <path d="M4 36 Q4 31 9 31 H63 Q68 31 68 36 V53 Q68 58 63 58 H9 Q4 58 4 53 Z" fill={`url(#${id}m)`} />
-      <path d="M9 50 H63" stroke={SILVER[3]} strokeOpacity="0.6" strokeWidth="1.2" />
-      <path d="M9 51.2 H63" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="0.6" />
-      {/* Lever: tapers up to a rounded tip */}
-      <path d="M26 30 L27.5 8 Q28 3 33 3 H39 Q44 3 44.5 8 L46 30 Z" fill={`url(#${id}m)`} />
-      <path d="M29.5 27 L30.6 9 Q31 6 33.6 6" fill="none" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="1" strokeLinecap="round" />
-      <rect x="31.5" y="10" width="9" height="3.2" rx="1.6" fill={SILVER[4]} opacity="0.45" />
-      {/* Rolled hinge */}
-      <rect x="14" y="26" width="44" height="8" rx="4" fill={`url(#${id}v)`} stroke={SILVER[3]} strokeOpacity="0.5" strokeWidth="0.6" />
-      <circle cx="14.5" cy="30" r="3.6" fill={SILVER[3]} />
-      <circle cx="57.5" cy="30" r="3.6" fill={SILVER[3]} />
+      <circle cx="20" cy="20" r="18" fill={`url(#${id}b)`} />
+      <circle cx="20" cy="20" r="13" fill="none" stroke={shade} strokeOpacity="0.5" strokeWidth="1.2" />
+      {[
+        [16, 16],
+        [24, 16],
+        [16, 24],
+        [24, 24],
+      ].map(([x, y]) => (
+        <circle key={`${x}${y}`} cx={x} cy={y} r="2" fill={shade} />
+      ))}
+      <path d="M16 16 L24 24 M24 16 L16 24" stroke="#fffdf5" strokeOpacity="0.9" strokeWidth="1.2" />
     </svg>
   );
 };
 
-// Five-point star sticker with a soft metallic sheen in the palette's blues.
-export const StarSticker = ({ className = "" }) => {
+// Small polished metal star.
+export const MetalStar = ({ className = "" }) => {
   const id = useId();
   return (
-    <svg viewBox="0 0 48 46" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 40 38" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#dfe7fb" />
-          <stop offset="0.45" stopColor="#95b1ee" />
-          <stop offset="1" stopColor="#5b74b3" />
+        <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.45" stopColor="#c9cfdb" />
+          <stop offset="0.7" stopColor="#8e97ab" />
+          <stop offset="1" stopColor="#dfe3ec" />
         </linearGradient>
       </defs>
       <path
-        d="M24 2.5 Q25.2 2.5 25.8 3.7 L31 14.6 L42.9 16.3 Q44.3 16.5 44.7 17.8 Q45 19 44.1 19.9 L35.4 28.3 L37.5 40.1 Q37.7 41.5 36.6 42.3 Q35.5 43 34.3 42.4 L24 36.8 L13.7 42.4 Q12.5 43 11.4 42.3 Q10.3 41.5 10.5 40.1 L12.6 28.3 L3.9 19.9 Q3 19 3.3 17.8 Q3.7 16.5 5.1 16.3 L17 14.6 L22.2 3.7 Q22.8 2.5 24 2.5 Z"
-        fill={`url(#${id}g)`}
-        stroke="#ffffff"
-        strokeOpacity="0.7"
-        strokeWidth="1.2"
+        d="M20 2 L25 13.6 L37.6 14.8 L28 23.2 L30.9 35.6 L20 29 L9.1 35.6 L12 23.2 L2.4 14.8 L15 13.6 Z"
+        fill={`url(#${id}s)`}
+        stroke="#7c859a"
+        strokeOpacity="0.5"
+        strokeWidth="0.8"
         strokeLinejoin="round"
       />
-      <path d="M24 7 L20.5 15" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M20 2 L20 29 M2.4 14.8 L28 23.2 M37.6 14.8 L12 23.2" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="0.8" />
+    </svg>
+  );
+};
+
+// Puffy heart charm with a soft sheen.
+export const PuffyHeart = ({ tone = "cream", className = "" }) => {
+  const id = useId();
+  const [light, base, shade] = COATINGS[tone] ?? COATINGS.cream;
+  return (
+    <svg viewBox="0 0 40 36" aria-hidden="true" className={className}>
+      <defs>
+        <radialGradient id={`${id}h`} cx="0.35" cy="0.3" r="0.85">
+          <stop offset="0" stopColor={light} />
+          <stop offset="0.55" stopColor={base} />
+          <stop offset="1" stopColor={shade} />
+        </radialGradient>
+      </defs>
+      <path
+        d="M20 33 C8 25 2 18 2 11 C2 5.5 6.5 2 11.5 2 C15.5 2 18.5 4.5 20 7.5 C21.5 4.5 24.5 2 28.5 2 C33.5 2 38 5.5 38 11 C38 18 32 25 20 33 Z"
+        fill={`url(#${id}h)`}
+      />
+      <ellipse cx="11" cy="9" rx="4" ry="2.4" fill="#fff" opacity="0.7" transform="rotate(-25 11 9)" />
     </svg>
   );
 };

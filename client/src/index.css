@@ -449,6 +449,20 @@
   background: #364c84;
 }
 
+/* Scrapbook papers behind the hero cards. */
+.paper-gingham {
+  background-color: #ffffff;
+  background-image: linear-gradient(rgba(149, 177, 238, 0.4) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(149, 177, 238, 0.4) 50%, transparent 50%);
+  background-size: 14px 14px;
+}
+.paper-gingham-lime {
+  background-color: #fffdf5;
+  background-image: linear-gradient(rgba(196, 208, 122, 0.45) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(196, 208, 122, 0.45) 50%, transparent 50%);
+  background-size: 14px 14px;
+}
+
 /* Horizontal strips that scroll by swipe (folder tab rows): no visible bar. */
 .no-scrollbar {
   scrollbar-width: none;
