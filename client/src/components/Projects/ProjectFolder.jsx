@@ -33,7 +33,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
 
   return (
     <Reveal>
-      <div role="tablist" aria-label="Featured projects" className="flex items-end gap-1 overflow-x-auto px-3 sm:px-6">
+      <div role="tablist" aria-label="Featured projects" className="no-scrollbar flex items-end gap-1 overflow-x-auto px-3 sm:px-6">
         {projects.map((p, i) => {
           const selected = i === index;
           return (

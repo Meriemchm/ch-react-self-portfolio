@@ -43,7 +43,7 @@ const SkillFolder = () => {
 
   return (
     <Reveal className="mt-16">
-      <div role="tablist" aria-label="Skill groups" className="flex items-end gap-1 overflow-x-auto px-3 sm:px-6">
+      <div role="tablist" aria-label="Skill groups" className="no-scrollbar flex items-end gap-1 overflow-x-auto px-3 sm:px-6">
         {groups.map((g, i) => {
           const selected = i === index;
           return (

@@ -58,7 +58,7 @@ const Contact = () => {
       className="section"
     >
       <div className="page-x">
-      <div className="stamp stamp-lg relative grid gap-12 px-8 py-16 sm:px-12 md:px-16 md:py-20 lg:grid-cols-12 lg:gap-10">
+      <div className="stamp stamp-lg relative grid gap-12 px-6 py-14 sm:px-12 sm:py-16 md:px-16 md:py-20 lg:grid-cols-12 lg:gap-10">
         <span aria-hidden="true" className="stamp-clip">
           <span className="glow -left-24 -top-24 h-96 w-96 bg-lime/40" />
           <span className="glow -bottom-32 right-10 h-96 w-96 bg-sky/30" />
@@ -79,7 +79,7 @@ const Contact = () => {
           </p>
           <a
             href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block break-all text-lg font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink md:text-xl"
+            className="mt-8 inline-block break-words text-base font-medium sm:text-lg underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink md:text-xl"
           >
             {EMAIL}
           </a>
@@ -87,7 +87,7 @@ const Contact = () => {
         </Reveal>
 
         <Reveal delay={120} className="relative lg:col-span-7">
-          <div className="rounded-3xl bg-paper p-6 ring-1 ring-ink/[0.06] sm:p-10">
+          <div className="rounded-3xl bg-paper p-5 ring-1 ring-ink/[0.06] sm:p-10">
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-paper text-2xl text-ink ring-1 ring-ink/10" aria-hidden="true">

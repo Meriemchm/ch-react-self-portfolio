@@ -8,7 +8,7 @@ const Scribble = () => (
   <svg
     viewBox="0 0 120 60"
     aria-hidden="true"
-    className="pointer-events-none absolute -bottom-5 -left-6 z-20 w-24 md:w-28"
+    className="pointer-events-none absolute -bottom-5 -left-6 z-20 hidden w-24 sm:block md:w-28"
   >
     <path
       className="draw-path"
