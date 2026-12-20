@@ -54,7 +54,7 @@ const Navbar = () => {
         aria-label="Main"
         className={`relative z-10 mx-auto flex h-16 max-w-page items-center justify-between rounded-full pl-3 pr-2 transition-[background-color,box-shadow] duration-500 md:pl-4 ${
           scrolled || open
-            ? "border border-ink/10 bg-six/85 shadow-[0_10px_30px_-15px_rgba(30,20,51,0.35)] backdrop-blur-md"
+            ? "border border-ink/10 bg-white/80 shadow-[0_10px_30px_-15px_rgba(30,20,51,0.35)] backdrop-blur-md"
             : "border border-transparent bg-transparent"
         }`}
       >
@@ -79,7 +79,7 @@ const Navbar = () => {
                 href={`#${link}`}
                 spy
                 {...scrollProps}
-                activeClass="!bg-ink !text-six"
+                activeClass="!bg-ink !text-white"
                 className="block rounded-full px-4 py-2 text-[15px] font-semibold capitalize text-ink/70 transition-colors duration-300 hover:text-ink"
               >
                 {link}
@@ -102,7 +102,7 @@ const Navbar = () => {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="relative grid h-12 w-12 place-items-center rounded-full bg-ink text-six lg:hidden"
+          className="relative grid h-12 w-12 place-items-center rounded-full bg-ink text-white lg:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           <span
@@ -123,7 +123,7 @@ const Navbar = () => {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 flex flex-col justify-between bg-second grid-paper px-6 pb-10 pt-28 lg:hidden"
+          className="fixed inset-0 flex flex-col justify-between bg-second px-6 pb-10 pt-28 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {Navlink.map(({ id, link }, i) => (

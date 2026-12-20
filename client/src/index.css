@@ -4,14 +4,14 @@
 
 @layer base {
   html {
-    @apply bg-six text-ink font-sans antialiased;
+    @apply bg-mist text-ink font-sans antialiased;
     font-variant-numeric: lining-nums;
     font-optical-sizing: auto;
     -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
-    @apply bg-third text-ink;
+    @apply bg-primary text-white;
   }
 
   :focus-visible {
@@ -44,44 +44,49 @@
     line-height: 1;
   }
 
-  /* Faint grid paper. */
-  .grid-paper {
-    background-image:
-      linear-gradient(rgba(100, 57, 191, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(100, 57, 191, 0.08) 1px, transparent 1px);
-    background-size: 28px 28px;
+  /* Section rhythm: every section uses the same vertical padding. */
+  .section {
+    @apply py-24 md:py-32;
   }
 
-  /* Row of half circles drawn above a section, in the section's colour. */
-  .scallop-top {
-    position: relative;
+  /* Card: the one surface used for grouped content on light sections. */
+  .card {
+    @apply rounded-3xl border border-ink/10 bg-white shadow-soft;
   }
-  .scallop-top::before {
+  /* Interactive card: lifts and picks up the accent on hover/focus. */
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift;
+  }
+  /* Card on dark (ink) sections. */
+  .card-dark {
+    @apply rounded-3xl border border-white/10 bg-white/[0.04];
+  }
+
+  /* Chip: technologies and skills. */
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-sm font-medium text-ink/80;
+  }
+  .chip-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-sm font-medium text-white/80;
+  }
+
+  /* Badge: a short status or category in the accent colour. */
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary md:text-sm;
+  }
+  .badge-dot::before {
     content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -23px;
-    height: 24px;
-    background-image: radial-gradient(circle at 24px 24px, var(--scallop-color) 23.5px, transparent 24px);
-    background-size: 48px 24px;
-    background-repeat: repeat-x;
-    pointer-events: none;
+    @apply h-1.5 w-1.5 rounded-full bg-primary;
   }
 
-  /* Strip of translucent tape stuck across the top of a card. */
-  .tape {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    width: 112px;
-    height: 30px;
-    transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
-    background: rgba(233, 247, 158, 0.75);
-    border-left: 2px dashed rgba(30, 20, 51, 0.08);
-    border-right: 2px dashed rgba(30, 20, 51, 0.08);
-    box-shadow: 0 1px 2px rgba(30, 20, 51, 0.12);
-    pointer-events: none;
+  /* Text link with an accent underline. */
+  .link {
+    @apply underline decoration-primary/40 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary;
+  }
+
+  /* Round icon holder (services, skills). */
+  .icon-dot {
+    @apply grid place-items-center rounded-full bg-second text-primary transition-colors duration-300;
   }
 
   .sr-only-focusable:not(:focus) {
@@ -118,10 +123,10 @@
   transform: none;
 }
 
-/* Skill stickers pop in. */
+/* Skill chips pop in one after another. */
 .reveal-ready .reveal .pop {
   opacity: 0;
-  transform: scale(0.6) rotate(-10deg);
+  transform: translateY(10px) scale(0.85);
   transition:
     opacity 0.4s ease-out,
     transform 0.55s cubic-bezier(0.34, 1.6, 0.5, 1);
@@ -210,15 +215,6 @@
     transform: translateY(-10px) rotate(8deg);
   }
 }
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: rotate(var(--rot, -8deg));
-  }
-  50% {
-    transform: rotate(calc(var(--rot, -8deg) + 6deg));
-  }
-}
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -227,7 +223,7 @@
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(40px) rotate(-2deg) scale(0.97);
+    transform: translateY(40px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -258,9 +254,6 @@
 }
 .spin-slow {
   animation: spin 22s linear infinite;
-}
-.wiggle {
-  animation: wiggle 4s ease-in-out infinite;
 }
 .about-plus {
   animation: float-y 5s ease-in-out infinite;
@@ -293,7 +286,6 @@
   }
   .marquee-track,
   .spin-slow,
-  .wiggle,
   .about-plus {
     animation: none !important;
   }
@@ -314,8 +306,8 @@
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  background: #fbf5ec;
-  box-shadow: 0 0 0 1.5px #1e1433;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(30 20 51 / 0.12), 0 8px 20px -10px rgb(30 20 51 / 0.4);
 }
 .project-carousel .slick-prev {
   left: 12px;
@@ -336,7 +328,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3e9da;
+  background: #f7f3fe;
 }
 ::-webkit-scrollbar-thumb {
   background: #e7d8fd;

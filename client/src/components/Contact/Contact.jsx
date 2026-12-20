@@ -11,8 +11,8 @@ import SocialLinks from "../ui/SocialLinks";
 const FORM_ENDPOINT = "https://formspree.io/f/xojpavnj";
 
 const fieldClasses =
-  "w-full rounded-2xl border-2 border-ink/20 bg-white px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
-  "focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 aria-[invalid=true]:border-red-600";
+  "w-full rounded-2xl border border-ink/15 bg-mist/60 px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
+  "focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 aria-[invalid=true]:border-red-600";
 
 const Contact = () => {
   // idle | submitting | success | error
@@ -55,38 +55,36 @@ const Contact = () => {
       id="contact"
       name="contact"
       aria-labelledby="contact-title"
-      className="scallop-top bg-second py-24 md:py-32"
-      style={{ "--scallop-color": "#e7d8fd" }}
+      className="section bg-ink text-white"
     >
       <div className="page-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
-          <h2 id="contact-title" className="display text-[3rem] sm:text-6xl lg:text-[5.5rem]">
+          <h2 id="contact-title" className="display text-[3rem] text-white sm:text-6xl lg:text-[5.5rem]">
             <span className="word" style={{ "--i": 0 }}>
               <span>Let&apos;s work</span>
             </span>{" "}
             <span className="word" style={{ "--i": 1 }}>
-              <span className="note text-primary">together</span>
+              <span className="note text-second">together</span>
             </span>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/75">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">
             Tell me about your project, a role, or a question about my work. I usually reply within a
             couple of days.
           </p>
           <a
             href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block break-all text-lg font-semibold underline decoration-coral decoration-2 underline-offset-4 hover:text-primary md:text-xl"
+            className="mt-8 inline-block break-all text-lg font-semibold underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-second md:text-xl"
           >
             {EMAIL}
           </a>
-          <SocialLinks className="mt-8" />
+          <SocialLinks tone="light" className="mt-8" />
         </Reveal>
 
         <Reveal delay={120} className="lg:col-span-7">
-          <div className="relative rounded-[1.75rem] border-2 border-ink bg-six p-6 shadow-[10px_10px_0_0_#1E1433] sm:p-10">
-            <span className="tape" style={{ "--tape-rot": "4deg" }} aria-hidden="true" />
+          <div className="rounded-3xl bg-white p-6 text-ink shadow-[0_40px_100px_-40px_rgba(100,57,191,0.6)] sm:p-10">
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-third text-2xl" aria-hidden="true">
+                <span className="icon-dot h-14 w-14 text-2xl" aria-hidden="true">
                   ✓
                 </span>
                 <h3 className="display text-4xl md:text-5xl">Message sent</h3>

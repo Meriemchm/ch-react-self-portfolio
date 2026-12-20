@@ -20,7 +20,7 @@ const App = () => {
     <div className="overflow-x-clip">
       <a
         href="#main"
-        className="sr-only-focusable fixed left-4 top-4 z-[70] rounded-full bg-black px-5 py-3 text-white"
+        className="sr-only-focusable fixed left-4 top-4 z-[70] rounded-full bg-ink px-5 py-3 text-white"
       >
         Skip to content
       </a>

@@ -1,8 +1,8 @@
 import { Links } from "../../Data/Links";
 
 const tones = {
-  dark: "border-ink text-ink hover:bg-ink hover:text-six hover:-rotate-6",
-  light: "border-six/50 text-six hover:bg-third hover:text-ink hover:border-third hover:-rotate-6",
+  dark: "border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-white",
+  light: "border-white/20 text-white hover:border-white hover:bg-white hover:text-ink",
 };
 
 const SocialLinks = ({ tone = "dark", className = "" }) => (
@@ -15,7 +15,7 @@ const SocialLinks = ({ tone = "dark", className = "" }) => (
           rel="noreferrer"
           aria-label={label}
           title={label}
-          className={`grid h-11 w-11 place-items-center rounded-full border-2 transition-[transform,background-color,color] duration-300 ${tones[tone]}`}
+          className={`grid h-11 w-11 place-items-center rounded-full border transition-[transform,background-color,color,border-color] duration-300 hover:-translate-y-0.5 ${tones[tone]}`}
         >
           <Icon size={20} aria-hidden="true" />
         </a>

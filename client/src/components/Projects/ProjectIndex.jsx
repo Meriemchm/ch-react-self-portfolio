@@ -1,14 +1,14 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import Reveal from "../ui/Reveal";
 
-// Resting tilt and entry tilt of each "document", cycled.
-const TILTS = [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2];
-const PAPERS = ["bg-white", "bg-[#FFFDF6]", "bg-white"];
+// Slight resting tilt of each document, cycled; it doubles on entry.
+const TILTS = [-1.5, 1.2, -0.8, 1.5, -1.2, 0.8];
 
-// The remaining projects shown as paper documents: a taped screenshot,
-// a stamped category and a short file header. They fly up into place.
+// The remaining projects shown as documents: a file header, the
+// screenshot and a category badge. They fly up into place and straighten
+// on hover.
 const ProjectIndex = ({ projects, onOpen }) => (
-  <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+  <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((project, i) => {
       const tilt = TILTS[i % TILTS.length];
       return (
@@ -17,48 +17,36 @@ const ProjectIndex = ({ projects, onOpen }) => (
           key={project.id}
           variant="doc"
           delay={(i % 3) * 130}
-          style={{ "--from-rot": `${tilt * 4}deg` }}
+          style={{ "--from-rot": `${tilt * 6}deg` }}
         >
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className={`group relative block w-full rounded-md border-2 border-ink p-4 pb-5 text-left shadow-paper transition-[transform,box-shadow] duration-500 ease-out [transform:rotate(var(--tilt))] hover:shadow-[10px_14px_0_0_#1E1433] hover:[transform:rotate(0deg)_translateY(-12px)] focus-visible:[transform:rotate(0deg)_translateY(-12px)] ${
-              PAPERS[i % PAPERS.length]
-            }`}
+            className="card group relative block w-full p-4 pb-5 text-left transition-[transform,box-shadow,border-color] duration-500 ease-out [transform:rotate(var(--tilt))] hover:border-primary/30 hover:shadow-lift hover:[transform:rotate(0deg)_translateY(-10px)] focus-visible:[transform:rotate(0deg)_translateY(-10px)]"
             style={{ "--tilt": `${tilt}deg` }}
           >
-            {/* Ruled header like a file sheet */}
-            <span className="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-3 text-xs font-semibold uppercase tracking-wider text-ink/50">
+            {/* File header */}
+            <span className="flex items-center justify-between border-b border-dashed border-ink/15 pb-3 text-xs font-medium text-ink/45">
               <span>Project file</span>
               <span>{String(i + 1).padStart(2, "0")}</span>
             </span>
 
-            {/* Taped screenshot */}
-            <span className="relative mt-5 block">
-              <span className="tape" style={{ "--tape-rot": `${-tilt * 1.5}deg` }} aria-hidden="true" />
+            <span className="relative mt-4 block overflow-hidden rounded-xl bg-mist">
               <img
                 src={project.src[0]}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="aspect-[16/10] w-full rounded-sm border border-ink/15 object-cover object-top grayscale-[35%] transition-[filter] duration-500 group-hover:grayscale-0"
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
               />
-              {/* Category stamp */}
-              <span
-                className="absolute -bottom-4 right-3 rotate-[-6deg] rounded-md border-2 border-coral bg-six/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-coral"
-                aria-hidden="true"
-              >
-                {project.category}
-              </span>
             </span>
 
-            <span className="display mt-7 block text-[2.4rem] capitalize leading-[0.9]">{project.title}</span>
-            <span className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/65">
-              {project.description}
-            </span>
+            <span className="badge mt-5">{project.category}</span>
+            <span className="display mt-3 block text-[2.2rem] capitalize leading-[0.95]">{project.title}</span>
+            <span className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/65">{project.description}</span>
             <span className="mt-4 flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold text-ink/55">{project.techs.slice(0, 3).join(" / ")}</span>
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-ink transition-[transform,background-color,color] duration-300 group-hover:rotate-45 group-hover:bg-coral">
+              <span className="text-xs font-medium text-ink/50">{project.techs.slice(0, 3).join(" / ")}</span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,color,border-color] duration-300 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
                 <FiArrowUpRight aria-hidden="true" />
               </span>
             </span>
