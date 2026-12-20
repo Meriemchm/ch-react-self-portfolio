@@ -23,7 +23,7 @@ const Projects = () => {
       id="projects"
       name="projects"
       aria-labelledby="projects-title"
-      className="section bg-mist"
+      className="section"
     >
       <div className="page-x">
         <SectionHeading

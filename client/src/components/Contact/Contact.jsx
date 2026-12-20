@@ -11,8 +11,8 @@ import SocialLinks from "../ui/SocialLinks";
 const FORM_ENDPOINT = "https://formspree.io/f/xojpavnj";
 
 const fieldClasses =
-  "w-full rounded-2xl border border-ink/15 bg-mist/60 px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
-  "focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 aria-[invalid=true]:border-red-600";
+  "w-full rounded-2xl border border-ink/10 bg-paper px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
+  "focus:border-ink/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky/60 disabled:opacity-50 aria-[invalid=true]:border-red-600";
 
 const Contact = () => {
   // idle | submitting | success | error
@@ -55,36 +55,38 @@ const Contact = () => {
       id="contact"
       name="contact"
       aria-labelledby="contact-title"
-      className="section bg-ink text-white"
+      className="py-4 md:py-6"
     >
-      <div className="page-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="page-x">
+      <div className="panel grid gap-12 bg-sky px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
-          <h2 id="contact-title" className="display text-[3rem] text-white sm:text-6xl lg:text-[5.5rem]">
+          <p className="kicker">Contact</p>
+          <h2 id="contact-title" className="display mt-4 text-[2.75rem] sm:text-6xl lg:text-7xl">
             <span className="word" style={{ "--i": 0 }}>
               <span>Let&apos;s work</span>
             </span>{" "}
             <span className="word" style={{ "--i": 1 }}>
-              <span className="note text-second">together</span>
+              <span className="note">together</span>
             </span>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">
+          <p className="mt-6 max-w-md leading-relaxed text-ink/70 md:text-lg">
             Tell me about your project, a role, or a question about my work. I usually reply within a
             couple of days.
           </p>
           <a
             href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block break-all text-lg font-semibold underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-second md:text-xl"
+            className="mt-8 inline-block break-all text-lg font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink md:text-xl"
           >
             {EMAIL}
           </a>
-          <SocialLinks tone="light" className="mt-8" />
+          <SocialLinks className="mt-8" />
         </Reveal>
 
         <Reveal delay={120} className="lg:col-span-7">
-          <div className="rounded-3xl bg-white p-6 text-ink shadow-[0_40px_100px_-40px_rgba(100,57,191,0.6)] sm:p-10">
+          <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-10">
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
-                <span className="icon-dot h-14 w-14 text-2xl" aria-hidden="true">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-lime text-2xl" aria-hidden="true">
                   ✓
                 </span>
                 <h3 className="display text-4xl md:text-5xl">Message sent</h3>
@@ -107,7 +109,7 @@ const Contact = () => {
                   };
                   return (
                     <div key={id} className={categorie === "textarea" || name === "subject" ? "sm:col-span-2" : ""}>
-                      <label htmlFor={`contact-${name}`} className="mb-2 block text-sm font-semibold">
+                      <label htmlFor={`contact-${name}`} className="mb-2 block text-sm font-medium">
                         {label}
                       </label>
                       {categorie === "textarea" ? (
@@ -131,7 +133,7 @@ const Contact = () => {
                 )}
 
                 <div className="sm:col-span-2">
-                  <button type="submit" disabled={submitting} className={buttonClasses("accent", "w-full sm:w-auto")}>
+                  <button type="submit" disabled={submitting} className={buttonClasses("solid", "w-full sm:w-auto")}>
                     {submitting ? "Sending…" : "Send message"}
                   </button>
                 </div>
@@ -139,6 +141,7 @@ const Contact = () => {
             )}
           </div>
         </Reveal>
+      </div>
       </div>
     </section>
   );

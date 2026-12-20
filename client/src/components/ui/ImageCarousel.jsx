@@ -8,7 +8,7 @@ const ImageCarousel = ({ images, title }) => {
       <img
         src={images[0]}
         alt={`${title} screenshot`}
-        className="w-full rounded-2xl border border-ink/10"
+        className="w-full rounded-2xl border border-ink/[0.07]"
       />
     );
   }
@@ -21,7 +21,7 @@ const ImageCarousel = ({ images, title }) => {
             <img
               src={img}
               alt={`${title} screenshot ${idx + 1} of ${images.length}`}
-              className="w-full rounded-2xl border border-ink/10"
+              className="w-full rounded-2xl border border-ink/[0.07]"
             />
           </div>
         ))}

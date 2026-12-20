@@ -79,8 +79,8 @@ const Navbar = () => {
                 href={`#${link}`}
                 spy
                 {...scrollProps}
-                activeClass="!bg-ink !text-white"
-                className="block rounded-full px-4 py-2 text-[15px] font-semibold capitalize text-ink/70 transition-colors duration-300 hover:text-ink"
+                activeClass="!bg-lime !text-ink"
+                className="block rounded-full px-4 py-2 text-[15px] font-medium capitalize text-ink/65 transition-colors duration-300 hover:text-ink"
               >
                 {link}
               </Link>
@@ -123,7 +123,7 @@ const Navbar = () => {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 flex flex-col justify-between bg-second px-6 pb-10 pt-28 lg:hidden"
+          className="fixed inset-0 flex flex-col justify-between bg-paper px-6 pb-10 pt-28 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {Navlink.map(({ id, link }, i) => (
@@ -138,7 +138,7 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <p className="note text-3xl text-primary">Full-stack developer, Oran</p>
+          <p className="note text-3xl">Full-stack developer, Oran</p>
         </div>
       )}
     </header>

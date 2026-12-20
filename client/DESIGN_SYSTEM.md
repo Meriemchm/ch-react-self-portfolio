@@ -1,77 +1,81 @@
 # Design system
 
-Every section of the portfolio follows these rules. Tokens live in
-`tailwind.config.js`. Component classes (`.card`, `.chip`, `.badge` and the
-others below) are defined in `src/index.css`.
+The portfolio is light, minimal and consistent: every section follows these
+rules. The tokens are in `tailwind.config.js`. The component classes (`.card`,
+`.panel`, `.chip`, `.badge` and the others below) are in `src/index.css`.
 
-## Colour: three colours only
+## Colour: three colours
 
-| Token     | Hex       | Role                                                          |
-| --------- | --------- | ------------------------------------------------------------- |
-| `ink`     | `#1E1433` | Text, dark sections (Experience, Contact, Footer), dark buttons |
-| `primary` | `#6439BF` | The only accent: main actions, serif notes, badges, active and hover states |
-| `second`  | `#E7D8FD` | Lilac: tinted sections (About, Services), icon holders, notes on dark sections |
+| Token  | Hex       | Role                                                                 |
+| ------ | --------- | -------------------------------------------------------------------- |
+| `ink`  | `#17161C` | Text, main buttons, active and focus states                          |
+| `lime` | `#E2EC9F` | First accent: the About panel, badges, highlights, the active nav item, hover fills |
+| `sky`  | `#BFD2F5` | Second accent (periwinkle): the Contact panel, icon holders, featured project frames |
 
-Supporting values:
+Neutrals:
 
-- `mist` (`#F7F3FE`) is a pale tint of lilac, used as the page background.
-- White is the neutral card surface.
-- For every other shade, use opacity on these colours, for example `text-ink/60`, `bg-primary/10` or `border-white/10`.
+- `paper` (`#F7F7F3`) is the page background.
+- White is the card surface.
+
+Other rules:
+
+- For every other shade, use opacity on these colours, for example `text-ink/60` or `border-ink/10`.
 - Do not add a new hue. The one exception is red, kept for form error messages.
+- Lime and sky are fills only. Never use them for text: they are too light to read on paper.
 
-### Section rhythm
+### Colour lives in panels, not sections
 
-| Section    | Background |
-| ---------- | ---------- |
-| Hero       | `mist`     |
-| About      | `second`   |
-| Experience | `ink`      |
-| Skills     | `mist`     |
-| Services   | `second`   |
-| Projects   | `mist`     |
-| Contact    | `ink`      |
-| Footer     | `ink`      |
+Every section sits on `paper`. Colour appears only in rounded panels and cards:
 
-Light sections use `ink` text with `primary` accents. Dark sections use white
-text with `second` accents.
+| Section    | Colour                                                    |
+| ---------- | --------------------------------------------------------- |
+| Hero       | Accordion cards: lime, sky, white                         |
+| About      | Lime panel                                                |
+| Experience | Paper; the current job's dot and the year badges are lime |
+| Skills     | White cards with sky icon holders                         |
+| Services   | White cards that fill with lime on hover                  |
+| Projects   | Sky frames; folders alternate lime and sky                |
+| Contact    | Sky panel with a white form card                          |
+| Footer     | Paper                                                     |
 
 ## Type
 
-- **Bricolage Grotesque** is used for everything.
-  - `.display` is the headline style: weight 600, tight letter-spacing, sentence case.
+- **Geist** is used for everything.
+  - `.display` is the headline style: weight 500, tight letter-spacing, sentence case.
+  - `.kicker` is a small sentence-case label above a block. Do not use tracked capitals.
 - **Instrument Serif italic** (`.note`) is used only for the closing phrase of a
   heading ("Skills *my toolbox*") and for short asides.
+- `.mark` puts a lime marker behind a phrase. Use it once per page, in the hero.
 - Section titles always use `SectionHeading`.
-  - Light sections: the title is ink and the note is `primary`.
-  - Dark sections (`tone="light"`): the title is white and the note is `second`.
 
 ## Components
 
-| Class / component        | Use                                               |
-| ------------------------ | ------------------------------------------------- |
-| `.section`               | Vertical padding of every content section         |
-| `.card`                  | White surface with a hairline border and soft shadow (light sections) |
-| `.card-hover`            | Adds the lift and the accent shadow on hover      |
-| `.card-dark`             | Card on ink sections                              |
-| `.chip` / `.chip-dark`   | Technologies and skills                           |
-| `.badge` (+ `.badge-dot`)| Category or status, in the accent colour          |
-| `.icon-dot`              | Lilac circle holding an icon                      |
-| `.link`                  | Inline link with an accent underline              |
-| `buttonClasses(variant)` | `solid` (ink), `accent` (violet), `outline`, `light` (on ink) |
+| Class / component        | Use                                         |
+| ------------------------ | ------------------------------------------- |
+| `.section`               | Vertical padding of content sections        |
+| `.panel`                 | Large rounded colour block (lime or sky)    |
+| `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
+| `.chip`                  | Technologies and skills                     |
+| `.badge` (+ `.badge-dot`)| Category, period or status on lime          |
+| `.icon-dot`              | Sky circle holding an icon                  |
+| `.arrow-dot`             | White arrow circle inside a dark button     |
+| `.link`                  | Inline link with a thin underline           |
+| `buttonClasses(variant)` | `solid` (ink), `lime`, `outline`            |
 
 ### Other rules
 
-- One corner radius per level:
+- Corner radius by level:
+  - `rounded-block` (2rem) for panels.
   - `rounded-3xl` for cards and dialogs.
-  - `rounded-xl` for images inside cards.
+  - `rounded-2xl` / `rounded-xl` for images.
   - `rounded-full` for buttons, chips and badges.
-- Borders are 1px hairlines (`border-ink/10`, or `border-white/10` on dark). No thick outlines or offset shadows.
+- Borders are 1px hairlines (`border-ink/10`). No thick outlines or offset shadows.
 - Shadows: `shadow-soft` at rest, `shadow-lift` on hover.
 
 ## Motion
 
+- The hero runs one entrance sequence. Its cards widen on hover or focus.
 - Headings reveal word by word.
 - Content fades up once as it scrolls into view.
-- The hero runs one entrance sequence (text, then the arch and its cards).
-- Project documents fly up and straighten on hover.
+- Project folders fly up and straighten on hover.
 - Every animation is turned off under `prefers-reduced-motion`.

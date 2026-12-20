@@ -1,33 +1,35 @@
 /** @type {import('tailwindcss').Config} */
 // Design system: three colours, see DESIGN_SYSTEM.md.
-//   ink     - text and dark sections
-//   primary - violet, the only accent
-//   second  - lilac, tinted sections and soft fills (mist is its page tint)
-// White is the neutral card surface. Use opacity (ink/60, primary/10, ...)
-// for every other shade; do not add new hues.
+//   ink   - text, primary buttons, outlines
+//   lime  - first accent: highlights, badges, colour blocks
+//   sky   - second accent (periwinkle): icon holders, colour blocks
+// paper is the page background and white the card surface; both are
+// neutrals. Use opacity (ink/60, lime/60, ...) for every other shade and do
+// not add new hues. Every section sits on paper: colour lives in blocks.
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#1E1433",
-        primary: "#6439BF",
-        second: "#E7D8FD",
-        mist: "#F7F3FE",
+        ink: "#17161C",
+        lime: "#E2EC9F",
+        sky: "#BFD2F5",
+        paper: "#F7F7F3",
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
-        sans: ['"Bricolage Grotesque"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ['"Geist"', "system-ui", "sans-serif"],
+        sans: ['"Geist"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
       },
       maxWidth: {
         page: "76rem",
       },
+      borderRadius: {
+        block: "2rem",
+      },
       boxShadow: {
-        // Resting elevation for cards and images.
-        soft: "0 1px 2px rgba(30,20,51,0.04), 0 20px 45px -30px rgba(30,20,51,0.35)",
-        // Hover elevation, tinted with the accent.
-        lift: "0 1px 2px rgba(30,20,51,0.04), 0 30px 60px -30px rgba(100,57,191,0.55)",
+        soft: "0 1px 2px rgba(23,22,28,0.04), 0 18px 40px -28px rgba(23,22,28,0.3)",
+        lift: "0 1px 2px rgba(23,22,28,0.05), 0 30px 60px -30px rgba(23,22,28,0.4)",
       },
     },
   },

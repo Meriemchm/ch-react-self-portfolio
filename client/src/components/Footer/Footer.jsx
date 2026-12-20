@@ -8,15 +8,15 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="overflow-hidden border-t border-white/10 bg-ink pt-20 text-white">
+    <footer className="overflow-hidden pt-20 md:pt-28">
       <div className="page-x">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <p className="note mb-3 text-4xl text-second" aria-hidden="true">Thanks for scrolling.</p>
-            <p className="max-w-sm text-2xl leading-snug">
+            <p className="note mb-3 text-4xl" aria-hidden="true">Thanks for scrolling.</p>
+            <p className="max-w-sm text-xl leading-snug text-ink/75">
               Full-stack web developer based in Oran, Algeria. Open to freelance projects and new roles.
             </p>
-            <SocialLinks tone="light" className="mt-8" />
+            <SocialLinks className="mt-8" />
           </div>
           <nav aria-label="Footer" className="md:col-span-6 md:justify-self-end">
             <ul className="grid grid-cols-2 gap-x-12 gap-y-3">
@@ -28,7 +28,7 @@ const Footer = () => {
                     smooth={!reduced}
                     duration={600}
                     offset={-88}
-                    className="capitalize text-white/65 transition-colors hover:text-white"
+                    className="capitalize text-ink/60 transition-colors hover:text-ink"
                   >
                     {link}
                   </Link>
@@ -38,9 +38,9 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 py-6 text-sm text-ink/50 sm:flex-row sm:justify-between">
           <p>© {year} Chami Meriem</p>
-          <Link to="home" href="#home" smooth={!reduced} duration={800} className="transition-colors hover:text-white">
+          <Link to="home" href="#home" smooth={!reduced} duration={800} className="transition-colors hover:text-ink">
             Back to top
           </Link>
         </div>
@@ -48,7 +48,7 @@ const Footer = () => {
 
       <p
         aria-hidden="true"
-        className="display select-none whitespace-nowrap text-center text-primary text-[13.5vw] translate-y-[18%]"
+        className="display select-none whitespace-nowrap text-center text-sky text-[13.5vw] translate-y-[18%]"
       >
         Chami Meriem
       </p>
