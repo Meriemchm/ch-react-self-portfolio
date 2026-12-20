@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { SkillGroups } from "../../Data/Techs";
+import FolderShoulder from "../ui/FolderShoulder";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -51,7 +52,7 @@ const SkillFolder = () => {
       <div
         role="tablist"
         aria-label="Skill groups"
-        className="no-scrollbar relative z-[2] flex items-end overflow-x-auto"
+        className="no-scrollbar relative z-[2] flex items-end overflow-x-auto pr-8"
       >
         {groups.map((g, i) => {
           const selected = i === index;
@@ -67,25 +68,26 @@ const SkillFolder = () => {
               tabIndex={selected ? 0 : -1}
               onClick={() => setIndex(i)}
               onKeyDown={onKeyDown}
-              className={`folder-tab -mr-1 shrink-0 whitespace-nowrap px-6 text-sm font-medium transition-[padding,color] duration-300 sm:px-8 ${
+              style={{ zIndex: selected ? groups.length + 1 : groups.length - i }}
+              className={`folder-tab shrink-0 whitespace-nowrap px-5 text-sm font-medium sm:px-7 ${
                 selected
                   ? "pb-4 pt-3"
                   : "pb-2.5 pt-2 text-ink/55 hover:pb-3.5 hover:text-ink"
               }`}
             >
               {g.label}
+              <FolderShoulder />
             </button>
           );
         })}
       </div>
 
-      <div className="relative">
-        <span aria-hidden="true" className="folder-sheet hidden lg:block" />
+      <div className="folder-back">
         <div
           id="skill-panel"
           role="tabpanel"
           aria-labelledby={`skill-tab-${group.id}`}
-          className="panel relative !rounded-tl-none grid gap-10 border border-ink/[0.07] bg-white p-6 shadow-soft sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14"
+          className="folder-front grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14"
         >
           <div key={`text-${group.id}`} className="folder-in lg:col-span-5">
             <span className="display text-sm text-navy">
