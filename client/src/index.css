@@ -381,6 +381,48 @@
 .folder-in {
   animation: folder-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
+
+/* File folder tab: a trapezoid with slanted sides, drawn by a tilted
+   pseudo-element so the label stays upright. The open tab is white and runs
+   into the panel; closed tabs sit behind in a deeper paper tone. */
+.folder-tab {
+  position: relative;
+  isolation: isolate;
+  --tab-bg: #f5f0e1;
+}
+.folder-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--tab-bg);
+  border: 1px solid rgb(17 17 17 / 0.07);
+  border-bottom: 0;
+  border-radius: 0.9rem 0.9rem 0 0;
+  transform: perspective(48px) rotateX(5deg);
+  transform-origin: bottom;
+  transition: background-color 0.3s;
+}
+.folder-tab[aria-selected="true"] {
+  --tab-bg: #ffffff;
+  z-index: 2;
+}
+.folder-tab[aria-selected="true"]::before {
+  bottom: -1px; /* covers the panel's top border so tab and panel are one shape */
+}
+
+/* A second sheet peeking out of the folder behind the panel's top-right. */
+.folder-sheet {
+  position: absolute;
+  top: -1.5rem;
+  right: 2rem;
+  width: 30%;
+  height: 5rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+  border: 1px solid rgb(54 76 132 / 0.12);
+  background: linear-gradient(180deg, #e3eafb, #eef3fd);
+  transform: rotate(1.6deg);
+}
 .menu-item-in {
   animation: menu-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--delay, 0ms);
