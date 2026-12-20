@@ -8,9 +8,9 @@ const base =
 
 const variants = {
   // Main action.
-  solid: "bg-ink text-white hover:bg-navy",
+  solid: "bg-ink text-white hover:bg-ink/80",
   // Light action on the navy Contact panel.
-  light: "bg-white text-ink hover:bg-lime",
+  light: "bg-white text-ink hover:bg-white/85",
   // Secondary action.
   outline: "border border-ink/15 text-ink hover:border-ink/40 hover:bg-white",
 };

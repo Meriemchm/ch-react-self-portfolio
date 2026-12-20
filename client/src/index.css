@@ -91,11 +91,11 @@
 
   /* Badge: a category or status on a soft sky fill. */
   .badge {
-    @apply inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-xs font-medium text-navy md:text-sm;
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-xs font-medium text-ink/80 md:text-sm;
   }
   .badge-dot::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-navy;
+    @apply h-1.5 w-1.5 rounded-full bg-sky shadow-[0_0_0_3px_rgba(149,177,238,0.3)];
   }
 
   /* Text link with a thin underline. */
@@ -105,7 +105,7 @@
 
   /* Round icon holder (services, skills). */
   .icon-dot {
-    @apply grid place-items-center rounded-full bg-lime text-navy transition-colors duration-300;
+    @apply grid place-items-center rounded-full bg-paper text-ink ring-1 ring-inset ring-ink/10 transition-colors duration-300;
   }
 
   /* Round arrow button used at the end of actions and cards. */
@@ -123,6 +123,11 @@
         calc(3 * var(--r)) calc(3 * var(--r)),
       linear-gradient(#fff 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
     filter: drop-shadow(0 14px 18px rgb(17 17 17 / 0.14));
+  }
+
+  /* Soft blurred colour light, used sparingly inside panels. */
+  .glow {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
   }
 
   .sr-only-focusable:not(:focus) {

@@ -9,7 +9,9 @@ import SocialLinks from "../ui/SocialLinks";
 const About = () => (
   <section id="about" name="about" aria-labelledby="about-title" className="py-4 md:py-6">
     <div className="page-x">
-      <div className="panel relative overflow-hidden bg-lime px-6 py-16 sm:px-10 md:px-14 md:py-24">
+      <div className="panel relative overflow-hidden border border-ink/[0.07] bg-white px-6 py-16 sm:px-10 md:px-14 md:py-24">
+        <span aria-hidden="true" className="glow -right-24 -top-24 h-96 w-96 bg-sky/30" />
+        <span aria-hidden="true" className="glow -bottom-32 left-1/4 h-80 w-80 bg-lime/40" />
         <div className="relative z-10 flex flex-col-reverse items-center gap-14 md:flex-row md:justify-between md:gap-10">
           {/* Text */}
           <Reveal className="flex max-w-xl flex-col items-start">
@@ -64,7 +66,7 @@ const About = () => (
               className="about-plus pointer-events-none absolute -right-2 top-0 z-20 w-10"
             />
             {/* <span className="absolute bottom-[6%] left-[2%] z-20 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium shadow-soft">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-navy" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sky" />
               Oran, Algeria
             </span> */}
           </Reveal>
@@ -74,7 +76,7 @@ const About = () => (
           src={vector}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[min(731px,90%)] opacity-60"
+          className="pointer-events-none absolute bottom-0 left-0 z-0 hidden"
         />
       </div>
     </div>

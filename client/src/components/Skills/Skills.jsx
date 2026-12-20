@@ -4,7 +4,6 @@ import SectionHeading from "../ui/SectionHeading";
 
 // Skill groups as a stack of numbered rows that shift left and right,
 // each with a coloured number tab.
-const TABS = ["bg-lime", "bg-sky"];
 
 const Skills = () => (
   <section id="skills" name="skills" aria-labelledby="skills-title" className="section">
@@ -26,9 +25,7 @@ const Skills = () => (
           >
             <div className="card card-hover flex flex-col overflow-hidden md:flex-row">
               <div
-                className={`flex items-center gap-4 px-6 py-4 md:w-64 md:shrink-0 md:flex-col md:items-start md:justify-center md:gap-1 md:py-6 ${
-                  TABS[g % TABS.length]
-                }`}
+                className="flex items-center gap-4 border-b border-ink/[0.07] px-6 py-4 md:w-64 md:shrink-0 md:flex-col md:items-start md:justify-center md:gap-1 md:border-b-0 md:border-r md:py-6"
               >
                 <span className="display text-3xl text-navy md:text-4xl">{String(g + 1).padStart(2, "0")}</span>
                 <span>
@@ -40,7 +37,7 @@ const Skills = () => (
                 {items.map(({ title, icon: Icon }, i) => (
                   <li key={title} className="pop" style={{ "--i": i }}>
                     <span className="chip group py-1 pl-1 pr-3.5">
-                      <span className="icon-dot h-7 w-7 group-hover:bg-navy group-hover:text-white">
+                      <span className="icon-dot h-7 w-7 group-hover:bg-ink group-hover:text-white">
                         <Icon aria-hidden="true" size={14} />
                       </span>
                       {title}
