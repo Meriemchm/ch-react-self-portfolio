@@ -113,6 +113,18 @@
     @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-300;
   }
 
+  /* Postage stamp: white paper with perforated edges (transparent holes),
+     and a drop shadow that follows the perforation. */
+  .stamp {
+    --r: 5px;
+    padding: calc(3 * var(--r)) calc(3 * var(--r)) calc(3.4 * var(--r));
+    background:
+      radial-gradient(var(--r), #0000 97%, #fff) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) /
+        calc(3 * var(--r)) calc(3 * var(--r)),
+      linear-gradient(#fff 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+    filter: drop-shadow(0 14px 18px rgb(17 17 17 / 0.12));
+  }
+
   /* Soft blurred colour light, used sparingly inside panels. */
   .glow {
     @apply pointer-events-none absolute rounded-full blur-3xl;
