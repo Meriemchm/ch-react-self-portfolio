@@ -99,7 +99,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
           <img
             src={wireBinder}
             alt=""
-            className="pointer-events-none absolute -top-[2.4rem] left-8 w-12 -rotate-[24deg] [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.22))] md:-top-12 md:left-12 md:w-16"
+            className="pointer-events-none absolute -top-[2.4rem] right-8 w-12 rotate-[24deg] [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.22))] md:-top-12 md:right-12 md:w-16"
           />
         </button>
       </div>
