@@ -1,155 +1,142 @@
-"use client";
-
 import { useState } from "react";
-import { MdConnectWithoutContact } from "react-icons/md";
-import { Links } from "../../Data/Links";
-import { FormItem } from "../../Data/FormItem";
-import Title from "../ui/Title";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { FormItem } from "../../Data/FormItem";
+import { EMAIL } from "../../Data/Links";
 import { contactSchema } from "../../schemas/contactSchema";
+import { buttonClasses } from "../ui/buttonStyles";
+import Reveal from "../ui/Reveal";
+import SocialLinks from "../ui/SocialLinks";
+
+const FORM_ENDPOINT = "https://formspree.io/f/xojpavnj";
+
+const fieldClasses =
+  "w-full rounded-2xl border border-black/25 bg-white px-4 py-3 text-black placeholder-black/40 transition-colors " +
+  "focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 aria-[invalid=true]:border-red-600";
 
 const Contact = () => {
-  const inputItem = FormItem.filter((item) => item.categorie === "input");
-  const areaItem = FormItem.filter((item) => item.categorie === "textarea");
-
-  const [formState, setFormState] = useState("idle"); // idle | submitting | success
+  // idle | submitting | success | error
+  const [formState, setFormState] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm({
-    resolver: zodResolver(contactSchema),
-  });
+  } = useForm({ resolver: zodResolver(contactSchema) });
 
   const onSubmit = async (data) => {
     setFormState("submitting");
     try {
-      const response = await fetch("https://formspree.io/f/xojpavnj", {
+      const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),
       });
-
-      if (response.ok) {
-        setFormState("success");
-        reset(); // nettoie le formulaire pour un nouvel envoi
-      } else {
-        // En cas d'erreur serveur, on reste en idle pour que l'utilisateur réessaye
-        setFormState("idle");
-        alert("Something went wrong. Please try again.");
-      }
+      if (!response.ok) throw new Error(`Form service responded with ${response.status}`);
+      setFormState("success");
+      reset();
     } catch (error) {
       console.error("Submission error:", error);
-      setFormState("idle");
-      alert("Network error. Please check your connection.");
+      setErrorMessage(
+        navigator.onLine
+          ? "The message could not be sent. Try again, or write to me directly by email."
+          : "You appear to be offline. Check your connection and try again."
+      );
+      setFormState("error");
     }
   };
 
+  const submitting = formState === "submitting";
+
   return (
-    <div name="contact" className="w-full min-h-screen flex items-center mx-auto bg-six py-8 relative">
-      <div className="flex flex-col md:flex-row py-4 px-4 md:px-8 xl:px-0  max-w-screen-lg mx-auto h-full w-full">
-        {/* Partie gauche : titre et liens */}
-        <div className="flex flex-col md:w-1/2">
-          <Title
-            icon={<MdConnectWithoutContact size={40} className="text-white" />}
-            title="Contact"
-            description="You can Contact me here."
-          />
-          <div className="mt-4">
-            <ul className="flex flex-wrap gap-4">
-              {Links.map(({ id, mobile, href, download }) => (
-                <li key={id} className="hover:scale-105 duration-200">
-                  <a
-                    href={href ? href : "/"}
-                    download={download}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center text-sm sm:text-base"
-                  >
-                    {mobile}
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <section
+      id="contact"
+      name="contact"
+      aria-labelledby="contact-title"
+      className="scallop-top bg-second py-24 md:py-32"
+      style={{ "--scallop-color": "#e7d8fd" }}
+    >
+      <div className="page-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="lg:col-span-5">
+          <h2 id="contact-title" className="font-display text-[2.5rem] leading-[0.95] sm:text-6xl lg:text-7xl">
+            Let&apos;s work together
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-black/75">
+            Tell me about your project, a role, or a question about my work. I usually reply within a
+            couple of days.
+          </p>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="mt-8 inline-block break-all text-lg font-semibold underline decoration-primary decoration-2 underline-offset-4 hover:text-primary md:text-xl"
+          >
+            {EMAIL}
+          </a>
+          <SocialLinks className="mt-8" />
+        </Reveal>
+
+        <Reveal delay={120} className="lg:col-span-7">
+          <div className="rounded-[2rem] border border-black bg-white p-6 shadow-[10px_10px_0_0_#6439BF] sm:p-10">
+            {formState === "success" ? (
+              <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-third text-2xl" aria-hidden="true">
+                  ✓
+                </span>
+                <h3 className="font-display text-3xl md:text-4xl">Message sent</h3>
+                <p className="text-black/70">Thank you for reaching out. I&apos;ll get back to you soon.</p>
+                <button type="button" onClick={() => setFormState("idle")} className={buttonClasses("outline")}>
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5 sm:grid-cols-2">
+                {FormItem.map(({ id, name, type, label, autoComplete, categorie }) => {
+                  const errorId = `${name}-error`;
+                  const common = {
+                    id: `contact-${name}`,
+                    ...register(name),
+                    disabled: submitting,
+                    "aria-invalid": errors[name] ? "true" : "false",
+                    "aria-describedby": errors[name] ? errorId : undefined,
+                    className: fieldClasses,
+                  };
+                  return (
+                    <div key={id} className={categorie === "textarea" || name === "subject" ? "sm:col-span-2" : ""}>
+                      <label htmlFor={`contact-${name}`} className="mb-2 block text-sm font-semibold">
+                        {label}
+                      </label>
+                      {categorie === "textarea" ? (
+                        <textarea rows={5} className="resize-y" {...common} />
+                      ) : (
+                        <input type={type} autoComplete={autoComplete} {...common} />
+                      )}
+                      {errors[name] && (
+                        <p id={errorId} className="mt-1.5 text-sm text-red-700">
+                          {errors[name].message}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {formState === "error" && (
+                  <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2">
+                    {errorMessage}
+                  </p>
+                )}
+
+                <div className="sm:col-span-2">
+                  <button type="submit" disabled={submitting} className={buttonClasses("accent", "w-full sm:w-auto")}>
+                    {submitting ? "Sending…" : "Send message"}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
-        </div>
-
-        {/* Partie droite : formulaire ou carte de succès */}
-        <div className="w-full flex md:flex-1 mt-8 md:mt-0 flex-col justify-center items-center gap-4">
-          {formState === "success" ? (
-            <div className="w-full max-w-md bg-gradient-to-b from-primary/35 to-second rounded-xl p-8 shadow-2xl flex flex-col items-center gap-6 text-white text-center">
-              <MdConnectWithoutContact size={48} className="text-white" />
-              <h3 className="text-2xl font-semibold">Message Sent!</h3>
-              <p className="text-white/80">
-                Thank you for reaching out. I'll get back to you soon.
-              </p>
-              <button
-                onClick={() => setFormState("idle")}
-                className="mt-4 px-8 py-2 rounded-full bg-transparent border border-white text-white hover:scale-105 transition"
-              >
-                Send Another
-              </button>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="w-full max-w-md bg-gradient-to-b from-primary/35 to-second rounded-xl p-8 shadow-2xl flex flex-col gap-6"
-            >
-              <h3 className="hidden md:block text-center text-white text-xl font-semibold tracking-widest">
-                GET IN TOUCH
-              </h3>
-
-              {inputItem.map((item) => (
-                <div key={item.id} className="w-full">
-                  <input
-                    type={item.type}
-                    placeholder={item.placeholder}
-                    {...register(item.name)}
-                    disabled={formState === "submitting"}
-                    className="bg-transparent w-full border-b border-white/80 py-2 text-white placeholder-white/80 focus:outline-none focus:border-white disabled:opacity-50"
-                  />
-                  {errors[item.name] && (
-                    <p className="text-red-400 text-sm">
-                      {errors[item.name]?.message}
-                    </p>
-                  )}
-                </div>
-              ))}
-
-              {areaItem.map((item) => (
-                <div key={item.id} className="w-full">
-                  <textarea
-                    rows={4}
-                    placeholder={item.placeholder}
-                    {...register(item.name)}
-                    disabled={formState === "submitting"}
-                    className="bg-transparent w-full border-b border-white/80 py-2 text-white placeholder-white/80 resize-none focus:outline-none focus:border-white disabled:opacity-50"
-                  />
-                  {errors[item.name] && (
-                    <p className="text-red-400 text-sm">
-                      {errors[item.name]?.message}
-                    </p>
-                  )}
-                </div>
-              ))}
-
-              <button
-                type="submit"
-                disabled={formState === "submitting"}
-                className="mt-6 self-center px-8 py-2 rounded-full bg-transparent border border-white text-white hover:scale-105 transition disabled:opacity-50 disabled:hover:scale-100"
-              >
-                {formState === "submitting" ? "Sending..." : "Send Message"}
-              </button>
-            </form>
-          )}
-        </div>
+        </Reveal>
       </div>
-    </div>
+    </section>
   );
 };
 

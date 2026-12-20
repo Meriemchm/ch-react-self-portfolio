@@ -1,29 +1,32 @@
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const ImageCarousel = ({ images }) => {
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    arrows: true,
-  };
+const ImageCarousel = ({ images, title }) => {
+  if (images.length === 1) {
+    return (
+      <img
+        src={images[0]}
+        alt={`${title} screenshot`}
+        className="w-full rounded-2xl border border-black/10"
+      />
+    );
+  }
 
   return (
-    <Slider {...settings}>
-      {images.map((img, idx) => (
-        <div key={idx}>
-          <img
-            src={img}
-            alt={`project-${idx}`}
-            className="rounded-md h-full w-full object-cover border border-gray-300 shadow-sm"
-          />
-        </div>
-      ))}
-    </Slider>
+    <div className="project-carousel">
+      <Slider dots infinite speed={500} slidesToShow={1} slidesToScroll={1} arrows adaptiveHeight>
+        {images.map((img, idx) => (
+          <div key={img}>
+            <img
+              src={img}
+              alt={`${title} screenshot ${idx + 1} of ${images.length}`}
+              className="w-full rounded-2xl border border-black/10"
+            />
+          </div>
+        ))}
+      </Slider>
+    </div>
   );
 };
 

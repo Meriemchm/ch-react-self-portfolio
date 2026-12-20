@@ -1,32 +1,6 @@
 export const FormItem = [
-  {
-    id: 1,
-    name: "name",
-    type: "text",
-    placeholder: "Enter your name",
-    pattern: "[A-Za-z]+",
-    categorie: "input",
-  },
-  {
-    id: 2,
-    name: "email",
-    type: "text",
-    placeholder: "Enter your email",
-    pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
-    categorie: "input",
-  },
-  {
-    id: 4,
-    name: "subject",
-    type: "text",
-    placeholder: "Enter your subject",
-    pattern: "[A-Za-z]+",
-    categorie: "input",
-  },
-  {
-    id: 3,
-    name: "message",
-    placeholder: "Enter your message",
-    categorie: "textarea",
-  },
+  { id: 1, name: "name", type: "text", label: "Name", autoComplete: "name", categorie: "input" },
+  { id: 2, name: "email", type: "email", label: "Email", autoComplete: "email", categorie: "input" },
+  { id: 4, name: "subject", type: "text", label: "Subject", autoComplete: "off", categorie: "input" },
+  { id: 3, name: "message", label: "Message", categorie: "textarea" },
 ];

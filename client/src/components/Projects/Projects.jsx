@@ -1,40 +1,64 @@
-
-import { GoProjectSymlink } from "react-icons/go";
-import SideBar from "../ui/SideBar";
-import Title from "../ui/Title";
+import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
+import { MenuItem } from "../../Data/MenuItem";
+import { Projects as ProjectData } from "../../Data/Projects";
+import Reveal from "../ui/Reveal";
+import SectionHeading from "../ui/SectionHeading";
+import ProjectDialog from "./ProjectDialog";
+import ProjectFeature from "./ProjectFeature";
+import ProjectIndex from "./ProjectIndex";
+
+// Display order follows Data/MenuItem.jsx.
+const ordered = MenuItem.map(({ title }) => ProjectData.find((p) => p.title === title)).filter(Boolean);
+const featured = ordered
+  .filter((p) => p.featured)
+  // The e-commerce platform leads the selection.
+  .sort((a, b) => (b.category.includes("e-commerce") ? 1 : 0) - (a.category.includes("e-commerce") ? 1 : 0));
+const others = ordered.filter((p) => !p.featured);
 
 const Projects = () => {
+  const [selected, setSelected] = useState(null);
+
   return (
-    <div name="projects" className="bg-white w-full min-h-screen">
-      <div className="max-w-screen-lg py-12 mx-auto  px-4 md:px-8 xl:px-0   flex flex-col items-start w-full h-full ">
-        <Title
-          icon={<GoProjectSymlink size={40} className="text-white" />}
+    <section
+      id="projects"
+      name="projects"
+      aria-labelledby="projects-title"
+      className="bg-six py-24 md:py-32"
+    >
+      <div className="page-x">
+        <SectionHeading
+          id="projects-title"
           title="Projects"
-          description="There is my work."
+          intro="Client websites, full-stack platforms and APIs. Open any project for screenshots and links."
         />
-        {/*projects*/}
-        <div className="flex flex-col md:flex-row w-full">
-          <SideBar />
+
+        <div className="mt-16 flex flex-col gap-24 md:mt-20 md:gap-32">
+          {featured.map((project, i) => (
+            <ProjectFeature key={project.id} project={project} reversed={i % 2 === 1} onOpen={setSelected} />
+          ))}
         </div>
 
-        <div>
-          <a
-            href="https://github.com/Meriemchm"
-            target="_blank"
-            rel="noreferrer"
-            className="flex gap-2 py-6 hover:scale-105 duration-200 transition-transform"
-          >
-            <h2 className="self-center font-bold underline md:text-xl text-base">
-              For more projects visit my github
-            </h2>
-            <span>
-              <FaGithub size={30} />
-            </span>
-          </a>
-        </div>
+        <Reveal className="mt-28 md:mt-36">
+          <h3 className="mb-8 font-display text-3xl md:text-4xl">More projects</h3>
+          <ProjectIndex projects={others} onOpen={setSelected} />
+        </Reveal>
+
+        <a
+          href="https://github.com/Meriemchm"
+          target="_blank"
+          rel="noreferrer"
+          className="group mt-12 inline-flex items-center gap-3 text-lg font-semibold"
+        >
+          <FaGithub size={28} aria-hidden="true" />
+          <span className="underline decoration-primary decoration-2 underline-offset-4 group-hover:text-primary">
+            More on my GitHub
+          </span>
+        </a>
       </div>
-    </div>
+
+      <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+    </section>
   );
 };
 

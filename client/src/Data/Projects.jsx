@@ -1,23 +1,23 @@
-import rameem from "../assets/Images/rameem.jpg";
-import rameemDash from "../assets/Images/rameem-dash.png";
-import rameemHistoryDash from "../assets/Images/rameem-history-dash.png";
-import bookTracker from "../assets/Images/book-tracker.png";
-import AdminDashLight from "../assets/Images/admin-dash-light.png";
-import AdminDash from "../assets/Images/admin-dash.png";
-import HomeStore from "../assets/Images/home-store-page.png";
-import DentalClinic from "../assets/Images/dental_clinic_1.png";
-import DentalClinic_2 from "../assets/Images/dental_clinic_2.png";
-import portfolio_1 from "../assets/Images/ad-1.png";
-import portfolio_2 from "../assets/Images/ad-2.png";
-import Flexflow from "../assets/Images/flexflow.png";
-import Flexflow_2 from "../assets/Images/flexflow_2.png";
+import rameem from "../assets/Images/rameem.webp";
+import rameemDash from "../assets/Images/rameem-dash.webp";
+import rameemHistoryDash from "../assets/Images/rameem-history-dash.webp";
+import bookTracker from "../assets/Images/book-tracker.webp";
+import AdminDashLight from "../assets/Images/admin-dash-light.webp";
+import AdminDash from "../assets/Images/admin-dash.webp";
+import HomeStore from "../assets/Images/home-store-page.webp";
+import DentalClinic from "../assets/Images/dental_clinic_1.webp";
+import DentalClinic_2 from "../assets/Images/dental_clinic_2.webp";
+import portfolio_1 from "../assets/Images/ad-1.webp";
+import portfolio_2 from "../assets/Images/ad-2.webp";
+import Flexflow from "../assets/Images/flexflow.webp";
+import Flexflow_2 from "../assets/Images/flexflow_2.webp";
 import AiStudio from "../assets/Images/ai-studio.webp";
 import AiStudio_2 from "../assets/Images/ai-studio-2.webp";
-import pygmalion_1 from "../assets/Images/pygmalion-1.png";
-import pygmalion_2 from "../assets/Images/pygmalion-2.png";
-import thegoodspot_1 from "../assets/Images/thegoodspot-1.png";
-import thegoodspot_2 from "../assets/Images/thegoodspot-2.png";
-import thegoodspot_3 from "../assets/Images/thegoodspot-3.png";
+import pygmalion_1 from "../assets/Images/pygmalion-1.webp";
+import pygmalion_2 from "../assets/Images/pygmalion-2.webp";
+import thegoodspot_1 from "../assets/Images/thegoodspot-1.webp";
+import thegoodspot_2 from "../assets/Images/thegoodspot-2.webp";
+import thegoodspot_3 from "../assets/Images/thegoodspot-3.webp";
 
 export const Projects = [
   {
@@ -27,6 +27,7 @@ export const Projects = [
     description:
       "Welcome to the Dental Clinic website, a modern and responsive platform designed to showcase dental services, connect with patients easily through an integrated contact system using EmailJS, and manage appointments efficiently via the Google Calendar API.",
     techs: ["Next js", "Tailwind css", "Email js", "Google API"],
+    category: "Frontend and API integration",
     hcode: "https://github.com/Meriemchm/chm_dental_clinic_website",
     hdemo: "https://chm-dental-clinic-website.vercel.app",
   },
@@ -37,7 +38,9 @@ export const Projects = [
     description:
       "I developed a full-stack e-commerce platform with Next.js, featuring two sides: an Admin Dashboard for managing products, inventory, and orders, and a Storefront for customers to browse and purchase items. The database layer runs on MySQL containerized with Docker, making the development environment portable, consistent, and easy to deploy.",
     techs: ["Next.js", "MySQL", "Prisma ORM", "Docker"],
-    hcode: "https://github.com/ton-repo",
+    category: "Full-stack e-commerce",
+    featured: true,
+    hcode: "",
     hdemo: "",
     subRepos: [
       {
@@ -49,10 +52,6 @@ export const Projects = [
         link: "https://github.com/Meriemchm/chm_e-commerce_store_website",
       },
     ],
-    subDemo: [
-      { label: "Dashboard", link: "https://github.com/ton-repo-dashboard" },
-      { label: "Store", link: "https://github.com/ton-repo-store" },
-    ],
   },
   {
     id: 3,
@@ -61,6 +60,7 @@ export const Projects = [
     description:
       "Welcome to the Psychologists Website, a client project where I contributed mainly to the frontend interface and user interaction, while also setting up the API integration. The platform features a dual-dashboard system: one for patients to book appointments and another for doctors to manage them.",
     techs: ["React", "Tailwind CSS", "Express"],
+    category: "Client project, frontend and API",
     hcode: "https://github.com/Meriemchm/chm_psychology_react_website",
     hdemo: "https://rameemm.netlify.app",
   },
@@ -69,8 +69,9 @@ export const Projects = [
     src: [Flexflow, Flexflow_2],
     title: "flexflow",
     description:
-      "A calming and modern yoga website designed to promote balance, mindfulness, and well-being. The layout is intuitive, the visuals are seren, and inner harmony.",
+      "A calming and modern yoga website designed to promote balance, mindfulness, and well-being. The layout is intuitive, the visuals are serene, and inner harmony.",
     techs: ["Next.js", "Tailwind CSS"],
+    category: "Frontend",
     hcode: "https://github.com/Meriemchm/chm_yoga_website",
     hdemo: "https://flexxflow.vercel.app",
   },
@@ -80,16 +81,11 @@ export const Projects = [
     title: "book tracker API",
     description:
       "A flexible and reusable backend for a Book Tracking and Note Sharing App, where users can create accounts, track their books, write notes, and choose whether to make their notes private or public to share with others.",
-    techs: ["Express.js", "Prisma ORM ", "PostgreSQL", "Docker"],
-    hcode: "https://github.com/ton-repo",
+    techs: ["Express.js", "Prisma ORM", "PostgreSQL", "Docker"],
+    category: "Backend REST API",
+    hcode: "",
     hdemo: "",
     subRepos: [
-      {
-        label: "Backend API",
-        link: "https://github.com/Meriemchm/chm_book_tracker_backend",
-      },
-    ],
-    subDemo: [
       {
         label: "Backend API",
         link: "https://github.com/Meriemchm/chm_book_tracker_backend",
@@ -102,7 +98,8 @@ export const Projects = [
     title: "A. D | Portfolio",
     description:
       "An interactive portfolio for a photographer, featuring smooth animations, custom scrolling, and modern navigation for an immersive user experience.",
-    techs: ["Next.js", "Tailwind CSS", "Gsap", "Frame motion", "lenis scroll"],
+    techs: ["Next.js", "Tailwind CSS", "Gsap", "Framer Motion", "Lenis scroll"],
+    category: "Frontend and motion",
     hcode: "https://github.com/Meriemchm/chm_portfolio_showcase_photographer",
     hdemo: "https://adportfolio-two.vercel.app",
   },
@@ -112,7 +109,8 @@ export const Projects = [
     title: "AI. Studio",
     description:
       "I design and build immersive digital experiences where technology, creativity, and interaction converge. Through modern web technologies and 3D-driven interfaces.",
-    techs: ["Next.js", "Tailwind CSS", "Gsap", "Frame motion", "lenis scroll"],
+    techs: ["Next.js", "Tailwind CSS", "Gsap", "Framer Motion", "Lenis scroll"],
+    category: "Frontend and motion",
     hcode: "https://github.com/Meriemchm/chm_3d_interactive_next.js_website",
     hdemo: "https://chm-3d-interactive-next-js-website.vercel.app",
   },
@@ -123,6 +121,8 @@ export const Projects = [
     description:
       "A modern and elegant website built for Pygmalion Agency, a creative marketing and communication agency based in Belgium. The platform showcases their complete range of services—including digital strategy, content creation, artistic direction, and high-impact video production—with a clean, responsive layout and dynamic visual presentation.",
     techs: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
+    category: "Client website",
+    featured: true,
     hcode: "",
     hdemo: "https://www.pygmalionagency.be",
   },
@@ -133,6 +133,8 @@ export const Projects = [
     description:
       "A full-featured showcase website for The Good Spot, an innovative coliving residence located in Nanterre near Paris. The platform presents private suites, thoughtfully designed communal spaces, modern amenities, and an integrated 3D virtual tour, delivering a warm, flexible, and connected living experience.",
     techs: ["Next.js", "Tailwind CSS", "Matterport 3D", "Framer Motion"],
+    category: "Client website",
+    featured: true,
     hcode: "",
     hdemo: "https://www.thegoodspot.co/fr",
   },

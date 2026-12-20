@@ -24,7 +24,7 @@ export const ServicesData = [
   {
     id: 5,
     src: <IoQrCodeOutline size={25} className="text-black self-center" />,
-    title: "Degital Menu QR Code",
+    title: "Digital Menu QR Code",
     description:
       "Design digital menus accessible via QR Code for restaurants and cafes.",
 

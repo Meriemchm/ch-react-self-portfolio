@@ -4,7 +4,6 @@ import { BiLogoGit } from "react-icons/bi";
 import { TbBrandNextjs } from "react-icons/tb";
 import { IoLogoPython } from "react-icons/io5";
 import { IoLogoJavascript } from "react-icons/io";
-import { TbBrandFiverr } from "react-icons/tb";
 import { SiMongodb, SiDocker } from "react-icons/si";
 import { SiMysql } from "react-icons/si";
 import { SiExpress } from "react-icons/si";
