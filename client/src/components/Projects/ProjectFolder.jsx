@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Reveal from "../ui/Reveal";
 import TechBadges from "../ui/TechBadges";
 import ProjectLinks from "./ProjectLinks";
+import wireBinder from "../../assets/Images/clips/wire-binder.webp";
 
 // Panel colour per tab, cycled; the active tab takes the panel's colour.
 const TONES = ["bg-white"];
@@ -85,7 +86,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
           type="button"
           onClick={() => onOpen(project)}
           aria-label={`View screenshots of ${title}`}
-          className="folder-in group block rounded-3xl border border-ink/10 bg-white p-1 shadow-lift transition-transform duration-500 hover:-rotate-1 lg:col-span-7 lg:rotate-1"
+          className="folder-in group relative block rounded-3xl border border-ink/10 bg-white p-1 shadow-lift transition-transform duration-500 hover:-rotate-1 lg:col-span-7 lg:rotate-1"
         >
           <img
             src={src[0]}
@@ -93,6 +94,12 @@ const ProjectFolder = ({ projects, onOpen }) => {
             loading="lazy"
             decoding="async"
             className="aspect-[16/10] w-full rounded-2xl object-cover object-top"
+          />
+          {/* Silver binder clip, tilted, holding the screenshot like a pinned print. */}
+          <img
+            src={wireBinder}
+            alt=""
+            className="pointer-events-none absolute -top-[2.4rem] left-8 w-12 -rotate-[24deg] [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.22))] md:-top-12 md:left-12 md:w-16"
           />
         </button>
       </div>
