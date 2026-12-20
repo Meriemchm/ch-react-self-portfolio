@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { ClipboardClip } from "../ui/Stationery";
+import { CoatedClip, MetalStar, PuffyHeart, SewButton } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -25,6 +25,39 @@ const FAN = [
   { rot: 6, y: 48 },
 ];
 
+
+// Scrapbook dressing per card, like pastel clipped notes: a coated clip on
+// the top edge and one small charm on a corner. Cards 0 and 4 only show from md up.
+const DRESSING = [
+  { clip: "sky", charm: <MetalStar />, at: "-bottom-3 -left-3 w-7 md:w-9" },
+  { clip: "navy", charm: <SewButton tone="sky" />, at: "-right-3 -top-3 w-7 md:w-9" },
+  { clip: "cream", charm: <PuffyHeart tone="cream" />, at: "-bottom-3 -left-4 w-8 md:w-10" },
+  { clip: "lime", charm: <SewButton tone="navy" />, at: "-bottom-3 -right-3 w-7 md:w-9" },
+  { clip: "sky", charm: <MetalStar />, at: "-right-3 -top-3 w-7 md:w-9" },
+];
+
+// Clip and charm drop in after the card rises.
+const Dropped = ({ className, i, children }) => (
+  <span className={`absolute z-10 ${className}`}>
+    <span className="fastener-in block [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.16))]" style={{ "--i": i }}>
+      {children}
+    </span>
+  </span>
+);
+
+const CardDressing = ({ i }) => {
+  const { clip, charm, at } = DRESSING[i];
+  return (
+    <>
+      <Dropped i={i} className="-top-5 left-1/2 w-12 -translate-x-1/2 md:-top-7 md:w-16">
+        <CoatedClip tone={clip} className="w-full" />
+      </Dropped>
+      <Dropped i={i + 1} className={at}>
+        <span className="block [&>svg]:w-full">{charm}</span>
+      </Dropped>
+    </>
+  );
+};
 
 const Hero = () => {
   const reduced = useReducedMotion();
@@ -121,15 +154,7 @@ const Hero = () => {
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />
                 </div>
-                {/* Clipboard clip holding the card, dropped in after it rises */}
-                <span className="absolute -top-4 left-1/2 z-10 w-16 -translate-x-1/2 md:-top-5 md:w-24">
-                  <span
-                    className="fastener-in block [filter:drop-shadow(0_3px_4px_rgba(17,17,17,0.14))]"
-                    style={{ "--i": i }}
-                  >
-                    <ClipboardClip className="w-full" />
-                  </span>
-                </span>
+                <CardDressing i={i} />
               </div>
             </li>
           ))}
