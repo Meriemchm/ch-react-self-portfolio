@@ -8,7 +8,7 @@ import SectionHeading from "../ui/SectionHeading";
 // Cards sit at different heights on a wavy line, each with its title on a
 // pill that overlaps the top edge.
 const OFFSETS = ["lg:mt-0", "lg:mt-16", "lg:mt-6", "lg:mt-24"];
-const PILLS = ["bg-sky-soft text-cobalt", "bg-cobalt text-white"];
+const PILLS = ["bg-lime text-navy", "bg-navy text-white"];
 
 const Services = () => {
   const reduced = useReducedMotion();
@@ -35,7 +35,7 @@ const Services = () => {
               pathLength="1"
               d="M0 120 C 140 -30, 300 20, 290 150 S 180 470, 420 440 S 640 60, 650 30 S 760 -20, 860 200 S 980 520, 1120 420 S 1230 200, 1200 90"
               fill="none"
-              stroke="#B9CEEA"
+              stroke="#95B1EE"
               strokeWidth="10"
               vectorEffect="non-scaling-stroke"
               strokeLinecap="round"

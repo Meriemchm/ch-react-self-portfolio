@@ -51,7 +51,7 @@ const Hero = () => {
             Hey, I’m Chami Meriem.
           </span>
           <span
-            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cobalt"
+            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-navy"
             style={{ "--delay": "180ms" }}
           >
             {reduced ? "Full-stack developer." : <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} />}
@@ -86,7 +86,7 @@ const Hero = () => {
 
           <div className="flex items-center gap-3 text-left">
             <span className="text-sm leading-snug text-ink/65">
-              <span className="block tracking-[0.15em] text-cobalt" role="img" aria-label="Highly rated, five stars">
+              <span className="block tracking-[0.15em] text-navy" role="img" aria-label="Highly rated, five stars">
                 ★★★★★
               </span>
               <span className="font-medium text-ink">10+ projects delivered</span>, 4+ years of experience
@@ -98,7 +98,7 @@ const Hero = () => {
       {/* Arch with project screenshots rising out of it */}
       <div className="relative mt-16 h-[13rem] sm:h-[17rem] md:mt-20 md:h-[20rem]" aria-hidden="true">
         <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
-          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#9dbbe5_0%,#b9ceea_45%,#e1e9f5_100%)]" />
+          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#7f9fe6_0%,#95b1ee_45%,#d3defa_100%)]" />
         </div>
 
         <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">
@@ -109,7 +109,7 @@ const Hero = () => {
               style={{ "--i": i }}
             >
               <div
-                className="w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(27,39,72,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
+                className="w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
                 style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
               >
                 <img

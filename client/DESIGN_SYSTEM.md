@@ -1,34 +1,35 @@
 # Airmail: the portfolio design system
 
 **Airmail** is the design system of this portfolio. It borrows from airmail letters:
-- cream writing paper
-- navy and cobalt ink
-- sky-blue envelopes
+- warm white writing paper
+- black and navy ink
+- light blue and light green envelopes
 - postage stamps for the project archive
 
 Every section follows these rules. The tokens are in `tailwind.config.js`. The
 component classes (`.card`, `.panel`, `.stamp` and the others below) are in
 `src/index.css`.
 
-## Colour: three colours on paper
+## Colour: black plus three colours on paper
 
-| Token      | Hex       | Role                                                        |
-| ---------- | --------- | ----------------------------------------------------------- |
-| `ink`      | `#1B2748` | Deep navy: text and main buttons                            |
-| `cobalt`   | `#2D5BC0` | The accent: italic headline lines, numbers, active nav item, Contact panel, selection |
-| `sky`      | `#B9CEEA` | Light blue fills: hero arch, tabs, services line            |
-| `sky-soft` | `#E1E9F5` | Paler tint of sky: About panel, badges, icon holders        |
+| Token   | Hex       | Role                                                        |
+| ------- | --------- | ----------------------------------------------------------- |
+| `ink`   | `#111111` | Black: text and main buttons                                |
+| `navy`  | `#364C84` | Dark blue accent: italic headline lines, numbers, active nav item, Contact panel, selection |
+| `sky`   | `#95B1EE` | Light blue fills: hero arch, tabs, services line, marker    |
+| `lime`  | `#E7F1A8` | Light green fills: About panel, badges, icon holders, tabs  |
 
 Neutrals:
 
-- `paper` (`#F4EFE6`) is the page background.
+- `paper` (`#FFFDF5`) is the page background.
 - White is the card surface.
 
 Other rules:
 
 - For every other shade, use opacity on these colours, for example `text-ink/60` or `border-ink/10`.
 - Do not add a new hue. The one exception is red, kept for form error messages.
-- Text sits on paper, white or sky only in `ink` or `cobalt`. On the cobalt panel, text is white.
+- Text is only ever `ink` or `navy` on light surfaces, and white on the navy panel.
+- `sky` and `lime` are fills only.
 
 ### Colour lives in panels, not sections
 
@@ -36,13 +37,13 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
 
 | Section     | Colour                                                         |
 | ----------- | -------------------------------------------------------------- |
-| Hero        | Sky badge, cobalt italic line, sky arch with fanned project cards |
+| Hero        | Lime badge, navy italic line, sky arch with fanned project cards |
 | Stack band  | Paper with hairline rules                                      |
-| About       | Sky-soft panel                                                 |
-| Skills      | Stacked numbered rows with sky tabs and cobalt numbers         |
-| Services    | Staggered white cards with sky-soft/cobalt pill titles on a sky line |
-| Projects    | Arc text intro; tabbed folder (sky-soft/sky/white); stamp archive |
-| Contact     | Cobalt panel with a white form card                            |
+| About       | Lime panel                                                     |
+| Skills      | Stacked numbered rows with lime/sky tabs and navy numbers      |
+| Services    | Staggered white cards with lime/navy pill titles on a sky line |
+| Projects    | Arc text intro; tabbed folder (lime/sky/white); stamp archive  |
+| Contact     | Navy panel with a white form card                              |
 | Footer      | Paper, with the name in sky                                    |
 
 ## Type
@@ -53,7 +54,7 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
 - **Instrument Serif italic** (`.note`) is used only for the closing phrase of a
   heading ("Skills *my toolbox*") and for short asides.
 - `.mark` puts a sky marker behind a phrase. Use it at most once per page.
-- The italic serif line of a heading is set in `cobalt`.
+- The italic serif line of a heading is set in `navy`.
 - Section titles always use `SectionHeading`.
 
 ## Components
@@ -61,15 +62,15 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
 | Class / component        | Use                                         |
 | ------------------------ | ------------------------------------------- |
 | `.section`               | Vertical padding of content sections        |
-| `.panel`                 | Large rounded colour block (sky-soft or cobalt) |
+| `.panel`                 | Large rounded colour block (lime or navy) |
 | `.stamp`                 | Postage stamp with perforated edges (project archive) |
 | `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
 | `.chip`                  | Technologies and skills                     |
-| `.badge` (+ `.badge-dot`)| Category or status on sky-soft              |
-| `.icon-dot`              | Sky-soft circle holding a cobalt icon       |
+| `.badge` (+ `.badge-dot`)| Category or status on lime              |
+| `.icon-dot`              | Lime circle holding a navy icon       |
 | `.arrow-dot`             | White arrow circle inside a dark button     |
 | `.link`                  | Inline link with a thin underline           |
-| `buttonClasses(variant)` | `solid` (ink), `light` (on cobalt), `outline` |
+| `buttonClasses(variant)` | `solid` (ink), `light` (on navy), `outline` |
 
 ### Other rules
 

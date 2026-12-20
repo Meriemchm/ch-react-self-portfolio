@@ -24,7 +24,7 @@ const ProjectIndex = ({ projects, onOpen }) => (
             className="stamp group block w-full text-left transition-transform duration-500 ease-out [transform:rotate(var(--tilt))] hover:[transform:rotate(0deg)_translateY(-10px)] focus-visible:[transform:rotate(0deg)_translateY(-10px)]"
             style={{ "--tilt": `${tilt}deg` }}
           >
-            <span className="block overflow-hidden border border-ink/10 bg-sky-soft">
+            <span className="block overflow-hidden border border-ink/10 bg-lime">
               <img
                 src={project.src[0]}
                 alt=""
@@ -36,11 +36,11 @@ const ProjectIndex = ({ projects, onOpen }) => (
             <span className="mt-3 flex items-end justify-between gap-3 px-1">
               <span className="min-w-0">
                 <span className="block truncate text-xs text-ink/50">{project.category}</span>
-                <span className="note block truncate text-[1.75rem] capitalize leading-tight text-cobalt">
+                <span className="note block truncate text-[1.75rem] capitalize leading-tight text-navy">
                   {project.title}
                 </span>
               </span>
-              <span className="display shrink-0 pb-1 text-lg text-cobalt">{String(i + 1).padStart(2, "0")}</span>
+              <span className="display shrink-0 pb-1 text-lg text-navy">{String(i + 1).padStart(2, "0")}</span>
             </span>
             <span className="sr-only">Open details of {project.title}</span>
           </button>

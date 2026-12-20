@@ -36,7 +36,7 @@ const ProjectDialog = ({ project, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,color] hover:rotate-90 hover:bg-sky-soft"
+          className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,color] hover:rotate-90 hover:bg-lime"
         >
           <FiX aria-hidden="true" size={20} />
           <span className="sr-only">Close project details</span>
