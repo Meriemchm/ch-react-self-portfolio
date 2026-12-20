@@ -2,6 +2,10 @@ import { CgWebsite } from "react-icons/cg";
 import { IoQrCodeOutline } from "react-icons/io5";
 import { MdOutlineQueryStats } from "react-icons/md";
 import { PiAppWindowLight } from "react-icons/pi";
+import portfolioImage from "../assets/Images/ad-1.webp";
+import webAppImage from "../assets/Images/home-store-page.webp";
+import menuImage from "../assets/Images/service-digital-menu.webp";
+import stockImage from "../assets/Images/admin-dash-light.webp";
 
 export const ServicesData = [
   {
@@ -10,6 +14,7 @@ export const ServicesData = [
     title: "Portfolio / showcase site",
     description:
       "Create portfolio or showcase websites to highlight your projects and skills.",
+    image: portfolioImage,
   },
   {
     id: 3,
@@ -17,6 +22,7 @@ export const ServicesData = [
     title: "Web application ",
     description:
       "Develop interactive and high-performance web applications tailored to your needs.",
+    image: webAppImage,
 
   },
   {
@@ -25,6 +31,7 @@ export const ServicesData = [
     title: "Digital Menu QR Code",
     description:
       "Design digital menus accessible via QR Code for restaurants and cafes.",
+    image: menuImage,
 
   },
   {
@@ -33,5 +40,6 @@ export const ServicesData = [
     title: "Stock Manager ",
     description:
       "Manage your inventory, products, and sales efficiently with a stock management tool.",
+    image: stockImage,
   },
 ];

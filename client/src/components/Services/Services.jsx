@@ -44,15 +44,25 @@ const Services = () => {
           </svg>
 
           <ul className="relative grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {ServicesData.map(({ id, src, title, description }, i) => (
+            {ServicesData.map(({ id, src, title, description, image }, i) => (
               <Reveal as="li" key={id} delay={i * 110} className={OFFSETS[i % OFFSETS.length]}>
                 <div
-                  className="stamp flex h-full flex-col transition-transform duration-500 ease-out [transform:rotate(var(--tilt))] hover:[transform:rotate(0deg)_translateY(-8px)]"
+                  className="stamp group flex h-full flex-col transition-transform duration-500 ease-out [transform:rotate(var(--tilt))] hover:[transform:rotate(0deg)_translateY(-8px)]"
                   style={{ "--tilt": `${TILTS[i % TILTS.length]}deg` }}
                 >
                   {/* Picture area, in the blue of a stamp print */}
-                  <span className="grid aspect-[4/3] place-items-center border border-ink/10 bg-sky/35 text-navy [&_svg]:h-14 [&_svg]:w-14">
-                    {src}
+                  <span className="relative block aspect-[4/3] overflow-hidden border border-ink/10 bg-sky/60">
+                    <img
+                      src={image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top mix-blend-multiply grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:mix-blend-normal"
+                    />
+                    {/* Icon badge, like the value printed on a stamp */}
+                    <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-white text-navy shadow-soft [&_svg]:h-4 [&_svg]:w-4">
+                      {src}
+                    </span>
                   </span>
                   <span className="mt-3 flex items-end justify-between gap-3 px-1">
                     <h3 className="note text-[1.6rem] leading-tight text-navy">{title.trim()}</h3>
