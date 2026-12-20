@@ -5,6 +5,7 @@
 - black and navy ink
 - light blue and light green envelopes
 - taped notes on photos for the project archive
+- silver clips pinning the screenshots: hero cards and the featured project image
 
 Every section follows these rules. The tokens are in `tailwind.config.js`. The
 component classes (`.card`, `.panel`, `.glow` and the others below) are in
