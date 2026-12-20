@@ -1,23 +1,26 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Animates its content in once it scrolls into view. Visibility is driven by
 // CSS (.reveal / .is-visible) and only applies when <html> has .reveal-ready,
-// which main.jsx sets when reduced motion is off.
+// which main.jsx sets when reduced motion is off. The visible state lives in
+// React state, not in a class added by hand, so a re-render (or a hot
+// reload) can never strip it and hide the content again.
 // variant "up" (default) fades and rises; "doc" flies up rotated and settles.
 const Reveal = ({ as: Tag = "div", delay = 0, variant = "up", className = "", style, children, ...props }) => {
   const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return undefined;
     if (!("IntersectionObserver" in window)) {
-      node.classList.add("is-visible");
+      setVisible(true);
       return undefined;
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          node.classList.add("is-visible");
+          setVisible(true);
           observer.disconnect();
         }
       },
@@ -30,7 +33,7 @@ const Reveal = ({ as: Tag = "div", delay = 0, variant = "up", className = "", st
   return (
     <Tag
       ref={ref}
-      className={`reveal ${variant === "doc" ? "reveal-doc" : ""} ${className}`}
+      className={`reveal ${variant === "doc" ? "reveal-doc" : ""} ${visible ? "is-visible" : ""} ${className}`}
       style={{ ...(delay ? { "--reveal-delay": `${delay}ms` } : null), ...style }}
       {...props}
     >
