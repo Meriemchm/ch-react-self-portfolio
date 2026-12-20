@@ -41,7 +41,7 @@ Colour is an accent, never a large flat block.
 | Hero               | Name in `navy`, italic line in black, sky arch fading into the page |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
-| Skills             | Bento grid of white cards with icon tiles (navy on hover) and a "from mockup to production" flow card with a sky fade |
+| Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills (navy, lime, sky, black, white); "from mockup to production" flow card below |
 | Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
 | Section headings   | Black title, italic serif phrase in `navy`                  |
 | About              | White panel with soft, blurred sky and lime light (`.glow`) |
@@ -51,7 +51,7 @@ Colour is an accent, never a large flat block.
 
 Do not:
 
-- Fill a whole panel or tab with colour. The exception is lime on buttons.
+- Fill a whole panel or tab with colour. The exceptions are lime on buttons and the swatch pills in Skills.
 - Alternate colours between cards.
 
 ## Type
