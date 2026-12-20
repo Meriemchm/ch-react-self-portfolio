@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-// Soft scrapbook stationery for the hero cards: a chrome binder clip and small
+// Stationery for the hero cards: clips and pins in brass and chrome, and small
 // charms (sewing button, metal star, puffy heart). Decorative only
 // (aria-hidden); size each with a width class. Every instance makes its own
 // gradient ids, so several can share the page.
@@ -56,6 +56,120 @@ export const BinderClip = ({ className = "" }) => {
       {/* Lip and polish streaks */}
       <path d="M2.8 69.5 H61.2" stroke="#6f7580" strokeOpacity="0.55" strokeWidth="0.8" />
       <path d="M12 57 V67 M50 57 V67" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+};
+
+// Metal finishes for wire and plate pieces: [shadow, body, highlight].
+const METALS = {
+  silver: ["#5f656f", "#e6e9ee", "#ffffff"],
+  gold: ["#9a7a3e", "#e8cf92", "#fff7df"],
+};
+
+// A bent wire drawn as a dark core under a bright body and a thin highlight.
+const Wire = ({ d, metal = "gold", width = 3.2 }) => {
+  const [shadow, body, hi] = METALS[metal];
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={shadow} strokeWidth={width} />
+      <path d={d} stroke={body} strokeWidth={width * 0.55} />
+      <path d={d} stroke={hi} strokeWidth={width * 0.2} transform="translate(-0.4 -0.4)" />
+    </g>
+  );
+};
+
+// Vertical brass gradient for flat metal plates.
+const BrassFill = ({ id }) => (
+  <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#fff4d6" />
+    <stop offset="0.35" stopColor="#e9d398" />
+    <stop offset="0.7" stopColor="#c9a861" />
+    <stop offset="0.85" stopColor="#f5e4b4" />
+    <stop offset="1" stopColor="#a8884a" />
+  </linearGradient>
+);
+
+// Paper clip bent into a star.
+export const StarPaperClip = ({ className = "" }) => (
+  <svg viewBox="0 0 60 58" aria-hidden="true" className={className}>
+    <Wire
+      metal="silver"
+      width={3}
+      d="M30 4 L37.1 21.3 L55.7 22.7 L41.4 34.7 L45.9 52.8 L30 43 L14.1 52.8 L18.6 34.7 L4.3 22.7 L22.9 21.3 Z"
+    />
+    <Wire metal="silver" width={3} d="M30 4 C27 8 26 12 26 18 L26 30 A4 4 0 0 0 34 30 L34 16 C34 12 33 10 31.5 8.5" />
+  </svg>
+);
+
+// Flat brass clipboard clip with a hanging hole.
+export const ClipboardClip = ({ className = "" }) => {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 80 46" aria-hidden="true" className={className}>
+      <defs>
+        <BrassFill id={`${id}b`} />
+      </defs>
+      {/* Hinge pins */}
+      <rect x="18" y="19" width="44" height="4" rx="2" fill="#b9bec6" stroke="#7c828c" strokeWidth="0.5" />
+      {/* Tab with its hole cut out */}
+      <path
+        d="M27 24 V7 Q27 2 32 2 H48 Q53 2 53 7 V24 Z M40 6 A3.2 3.2 0 1 0 40 12.4 A3.2 3.2 0 1 0 40 6 Z"
+        fill={`url(#${id}b)`}
+        fillRule="evenodd"
+        stroke="#a8884a"
+        strokeWidth="0.6"
+      />
+      {/* Clamping plate with a rolled lip */}
+      <path d="M5 23 H75 Q78 23 78 26 V40 Q78 44 74 44 H6 Q2 44 2 40 V26 Q2 23 5 23 Z" fill={`url(#${id}b)`} stroke="#a8884a" strokeWidth="0.6" />
+      <path d="M3 37 H77" stroke="#a8884a" strokeOpacity="0.6" strokeWidth="0.8" />
+      <path d="M8 26.5 H72" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+};
+
+// Small brass T clip: a bar on top and a round-ended stem.
+export const TClip = ({ className = "" }) => {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 40 44" aria-hidden="true" className={className}>
+      <defs>
+        <BrassFill id={`${id}b`} />
+      </defs>
+      <path d="M15 11 H25 V27 Q31 29 31 35 A11 8 0 0 1 9 35 Q9 29 15 27 Z" fill={`url(#${id}b)`} stroke="#a8884a" strokeWidth="0.6" />
+      <rect x="2" y="3" width="36" height="9" rx="2" fill={`url(#${id}b)`} stroke="#a8884a" strokeWidth="0.6" />
+      <path d="M5 5.5 H35" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="1" strokeLinecap="round" />
+    </svg>
+  );
+};
+
+// Gold wire binder clip: an open wire frame with folded-up handles.
+export const WireBinderClip = ({ className = "" }) => (
+  <svg viewBox="0 0 50 62" aria-hidden="true" className={className}>
+    <Wire d="M15 33 C17 26 19 20 20 14 A5.5 5.5 0 1 1 30 14 C31 20 33 26 35 33" />
+    <Wire d="M19 33 L22.5 20 A3 3 0 1 1 27.5 20 L31 33" width={2.6} />
+    <Wire d="M8 58 V36 Q8 33 11 33 H39 Q42 33 42 36 V58 Z M13 58 L19 33 M37 58 L31 33" />
+  </svg>
+);
+
+// Classic gold paper clip.
+export const PaperClip = ({ className = "" }) => (
+  <svg viewBox="0 0 22 64" aria-hidden="true" className={className}>
+    <Wire d="M8 18 V48 A3.5 3.5 0 0 0 15 48 V9 A6.5 6.5 0 0 0 2 9 V52 A9 9 0 0 0 20 52 V20" width={2.8} />
+  </svg>
+);
+
+// Gold safety pin, closed.
+export const SafetyPin = ({ className = "" }) => {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 70 24" aria-hidden="true" className={className}>
+      <defs>
+        <BrassFill id={`${id}b`} />
+      </defs>
+      <Wire d="M12 17 H56" width={2.4} />
+      <Wire d="M12 8 L58 11" width={2.4} />
+      <Wire d="M12 8 A4.5 4.5 0 1 0 12 17" width={2.4} />
+      <rect x="52" y="6" width="15" height="13" rx="4" fill={`url(#${id}b)`} stroke="#a8884a" strokeWidth="0.6" />
     </svg>
   );
 };
