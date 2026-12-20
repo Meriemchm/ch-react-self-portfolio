@@ -46,12 +46,12 @@ const Footer = () => {
         </div>
       </div>
 
-      <p
+      {/* <p
         aria-hidden="true"
         className="display select-none whitespace-nowrap text-center text-sky/50 text-[13.5vw] translate-y-[18%]"
       >
         Chami Meriem
-      </p>
+      </p> */}
     </footer>
   );
 };

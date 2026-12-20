@@ -91,7 +91,7 @@ const SkillFolder = () => {
                 style={{ "--rot": `${pill.rot}deg`, "--i": i, zIndex: group.items.length - i }}
               >
                 <span
-                  className={`relative flex w-full max-w-md items-center justify-between gap-4 overflow-hidden rounded-full bg-[#e9effc] px-6 py-3.5 shadow-soft ring-1 ring-inset ring-navy/10 transition-[transform,color] duration-300 [transform:rotate(var(--rot))] group-hover:[transform:rotate(0deg)_scale(1.03)] md:py-4 ${pill.text}`}
+                  className={`relative flex w-full max-w-md items-center justify-between gap-4 overflow-hidden rounded-full bg-paper px-6 py-3.5 shadow-soft ring-1 ring-inset ring-navy/10 transition-[transform,color] duration-300 [transform:rotate(var(--rot))] group-hover:[transform:rotate(0deg)_scale(1.03)] md:py-4 ${pill.text}`}
                 >
                   <span
                     aria-hidden="true"
