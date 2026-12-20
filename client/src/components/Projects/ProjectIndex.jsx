@@ -1,52 +1,74 @@
 import Reveal from "../ui/Reveal";
 
-// Slight resting tilt of each stamp, cycled; it is multiplied on entry.
-const TILTS = [-1.5, 1.2, -0.8, 1.5, -1.2, 0.8];
+// Slight entry tilt of each card, cycled.
+const TILTS = [-3, 2.5, -2, 3, -2.5, 2];
 
-// The remaining projects shown as postage stamps: perforated white edge,
-// the screenshot, then the title and a number. They fly up into place and
-// straighten on hover.
+// Scribble drawn across the corner of the note (draws itself on reveal).
+const Scribble = () => (
+  <svg
+    viewBox="0 0 120 60"
+    aria-hidden="true"
+    className="pointer-events-none absolute -bottom-5 -left-6 z-20 w-24 md:w-28"
+  >
+    <path
+      className="draw-path"
+      pathLength="1"
+      d="M4 40 C 20 10, 34 10, 30 34 S 46 58, 58 34 S 80 8, 84 30 S 100 50, 116 22"
+      fill="none"
+      stroke="#111111"
+      strokeWidth="3"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+// The remaining projects: the screenshot fills the card and a white note,
+// taped on top, carries the category, title, stack and a short description.
 const ProjectIndex = ({ projects, onOpen }) => (
-  <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-    {projects.map((project, i) => {
-      const tilt = TILTS[i % TILTS.length];
-      return (
-        <Reveal
-          as="li"
-          key={project.id}
-          variant="doc"
-          delay={(i % 3) * 130}
-          style={{ "--from-rot": `${tilt * 6}deg` }}
+  <ul className="grid gap-8 md:grid-cols-2">
+    {projects.map((project, i) => (
+      <Reveal
+        as="li"
+        key={project.id}
+        variant="doc"
+        delay={(i % 2) * 140}
+        style={{ "--from-rot": `${TILTS[i % TILTS.length]}deg` }}
+      >
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          className="group relative grid w-full place-items-center overflow-hidden rounded-3xl border border-ink/[0.07] bg-paper px-5 py-16 text-left sm:aspect-[16/11] sm:p-8"
         >
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className="stamp group block w-full text-left transition-transform duration-500 ease-out [transform:rotate(var(--tilt))] hover:[transform:rotate(0deg)_translateY(-10px)] focus-visible:[transform:rotate(0deg)_translateY(-10px)]"
-            style={{ "--tilt": `${tilt}deg` }}
-          >
-            <span className="block overflow-hidden border border-ink/10 bg-paper">
-              <img
-                src={project.src[0]}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+          {/* Screenshot as the backdrop */}
+          <img
+            src={project.src[0]}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-80 blur-[2px] transition-[transform,filter,opacity] duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:blur-0"
+          />
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
+
+          {/* Taped note */}
+          <Reveal as="span" className="relative z-10 block w-full max-w-sm">
+            <span className="relative block bg-white px-6 pb-6 pt-7 text-center shadow-lift transition-transform duration-500 group-hover:-translate-y-1.5 sm:px-8">
+              <span
+                aria-hidden="true"
+                className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-sky/50 backdrop-blur-sm"
               />
-            </span>
-            <span className="mt-3 flex items-end justify-between gap-3 px-1">
-              <span className="min-w-0">
-                <span className="block truncate text-xs text-ink/50">{project.category}</span>
-                <span className="note block truncate text-[1.75rem] capitalize leading-tight text-navy">
-                  {project.title}
-                </span>
+              <span className="note block text-lg text-navy">{project.category}</span>
+              <span className="display mt-2 block text-3xl capitalize leading-tight md:text-4xl">{project.title}</span>
+              <span className="mt-3 block text-xs font-semibold text-ink/70">
+                {project.techs.slice(0, 3).join(" · ")}
               </span>
-              <span className="display shrink-0 pb-1 text-lg text-navy">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/60">{project.description}</span>
             </span>
-            <span className="sr-only">Open details of {project.title}</span>
-          </button>
-        </Reveal>
-      );
-    })}
+            <Scribble />
+          </Reveal>
+          <span className="sr-only">Open details of {project.title}</span>
+        </button>
+      </Reveal>
+    ))}
   </ul>
 );
 

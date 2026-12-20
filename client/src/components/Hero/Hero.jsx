@@ -36,12 +36,12 @@ const Hero = () => {
       className="relative overflow-hidden pt-32 md:pt-40"
     >
       <div className="page-x relative z-10 flex flex-col items-center text-center">
-        <p
+        {/* <p
           className="hero-line badge badge-dot"
           style={{ "--delay": "0ms" }}
         >
           Full-stack developer in Oran, Algeria
-        </p>
+        </p> */}
 
         <h1 id="hero-title" className="mt-7 max-w-5xl">
           <span
