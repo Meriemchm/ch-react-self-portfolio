@@ -45,13 +45,13 @@ const Hero = () => {
 
         <h1 id="hero-title" className="mt-7 max-w-5xl">
           <span
-            className="hero-line display block text-[clamp(2.75rem,7.5vw,6rem)] text-ink"
+            className="hero-line display block text-[clamp(2.75rem,7.5vw,6rem)] text-navy"
             style={{ "--delay": "80ms" }}
           >
             Hey, I’m Chami Meriem.
           </span>
           <span
-            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-navy"
+            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-ink"
             style={{ "--delay": "180ms" }}
           >
             {reduced ? "Full-stack developer." : <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} />}

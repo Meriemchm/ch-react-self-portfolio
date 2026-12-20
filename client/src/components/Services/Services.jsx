@@ -45,7 +45,7 @@ const Services = () => {
           <ul className="relative grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {ServicesData.map(({ id, src, title, description }, i) => (
               <Reveal as="li" key={id} delay={i * 110} className={OFFSETS[i % OFFSETS.length]}>
-                <div className="card card-hover relative flex h-full flex-col px-6 pb-6 pt-10">
+                <div className="card card-hover relative flex h-full flex-col bg-lime px-6 pb-6 pt-10">
                   <h3
                     className={`absolute -top-4 left-5 right-5 truncate rounded-full px-4 py-2 text-center text-sm font-medium shadow-soft ${
                       PILLS[i % PILLS.length]

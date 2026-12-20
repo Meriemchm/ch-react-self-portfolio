@@ -38,8 +38,11 @@ Colour is an accent, never a large flat block.
 
 | Where              | What                                                        |
 | ------------------ | ----------------------------------------------------------- |
-| Hero               | The one colour moment: a sky arch that fades into the page; navy italic line |
-| Headings           | The italic serif phrase in `navy`                           |
+| Hero               | Name in `navy`, italic line in black, sky arch fading into the page |
+| Buttons            | Main actions are lime pills with black text (black on hover) |
+| Stack band         | Large italic serif words in black with sky stars            |
+| Services           | The four cards are lime, with black pill titles             |
+| Section headings   | Black title, italic serif phrase in `navy`                  |
 | About              | White panel with soft, blurred sky and lime light (`.glow`) |
 | Contact            | Black panel with soft navy and sky light                    |
 | Small details      | Sky badge dot, sky services line (1.5px), sky footer name at 50% |
@@ -47,7 +50,7 @@ Colour is an accent, never a large flat block.
 
 Do not:
 
-- Fill a whole panel, tab or pill with lime, sky or navy.
+- Fill a whole panel or tab with colour. The exceptions are lime on buttons and on the four Services cards.
 - Alternate colours between cards.
 
 ## Type
@@ -75,7 +78,7 @@ Do not:
 | `.icon-dot`              | Paper circle with a hairline ring; black on hover |
 | `.arrow-dot`             | White arrow circle inside a dark button     |
 | `.link`                  | Inline link with a thin underline           |
-| `buttonClasses(variant)` | `solid` (ink), `light` (on navy), `outline` |
+| `buttonClasses(variant)` | `solid` (lime, black text), `light` (on dark), `outline` |
 
 ### Other rules
 

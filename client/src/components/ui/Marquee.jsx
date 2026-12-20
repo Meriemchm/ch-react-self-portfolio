@@ -5,8 +5,8 @@ const Marquee = ({ items, className = "" }) => {
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((item) => (
         <li key={item} className="flex items-center">
-          <span className="display px-6 text-2xl md:text-4xl">{item}</span>
-          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current md:h-6 md:w-6" aria-hidden="true">
+          <span className="note px-6 text-5xl md:px-10 md:text-8xl">{item}</span>
+          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current text-sky md:h-8 md:w-8" aria-hidden="true">
             <path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0Z" />
           </svg>
         </li>
