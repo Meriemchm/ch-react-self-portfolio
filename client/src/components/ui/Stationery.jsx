@@ -1,47 +1,44 @@
 import { useId } from "react";
 
-// Clipboard clip (flat bulldog clip): lever tab with a hanging slot, rolled
-// hinge and a wide plate gripping the paper. Brushed gold or silver.
-const FINISH = {
-  gold: ["#fbf0cf", "#e2c27c", "#b8913f", "#7d5f24"],
-  silver: ["#ffffff", "#d5dae6", "#9aa3b8", "#5f687f"],
-};
-
-export const ClipboardClip = ({ finish = "gold", className = "" }) => {
+// Small silver binder clip: thin wire handles folded up over a soft metal
+// body. Decorative only (aria-hidden); size it with a width class.
+export const BinderClip = ({ className = "" }) => {
   const id = useId();
-  const [hi, light, mid, dark] = FINISH[finish] ?? FINISH.gold;
   return (
-    <svg viewBox="0 0 120 70" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 48 34" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id={`${id}v`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={hi} />
-          <stop offset="0.35" stopColor={light} />
-          <stop offset="1" stopColor={mid} />
+        <linearGradient id={`${id}b`} x1="0" x2="1">
+          <stop offset="0" stopColor="#b9c0cf" />
+          <stop offset="0.35" stopColor="#f7f8fb" />
+          <stop offset="0.7" stopColor="#d9dde7" />
+          <stop offset="1" stopColor="#a7afc0" />
         </linearGradient>
-        <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={mid} />
-          <stop offset="0.4" stopColor={hi} />
-          <stop offset="1" stopColor={dark} />
-        </linearGradient>
-        <linearGradient id={`${id}h`} x1="0" x2="1">
-          <stop offset="0" stopColor={mid} />
-          <stop offset="0.3" stopColor={light} />
-          <stop offset="0.55" stopColor={hi} />
-          <stop offset="1" stopColor={mid} />
+        <linearGradient id={`${id}w`} x1="0" x2="1">
+          <stop offset="0" stopColor="#9aa3b8" />
+          <stop offset="0.5" stopColor="#eef0f5" />
+          <stop offset="1" stopColor="#8a93a8" />
         </linearGradient>
       </defs>
-      {/* Plate */}
-      <path d="M6 41 Q6 35 12 35 H108 Q114 35 114 41 V59 Q114 66 107 66 H13 Q6 66 6 59 Z" fill={`url(#${id}h)`} />
-      <path d="M10 62 H110" stroke={dark} strokeOpacity="0.35" strokeWidth="1.5" />
-      <path d="M12 39 H108" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
-      {/* Lever tab with its slot */}
-      <path d="M38 32 V12 Q38 4 46 4 H74 Q82 4 82 12 V32 Z" fill={`url(#${id}v)`} />
-      <rect x="51" y="10" width="18" height="6" rx="3" fill={dark} opacity="0.55" />
-      <path d="M42 28 V13 Q42 8 47 8" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
-      {/* Rolled hinge */}
-      <rect x="20" y="27" width="80" height="11" rx="5.5" fill={`url(#${id}r)`} />
-      <rect x="16" y="28.5" width="8" height="8" rx="4" fill={mid} />
-      <rect x="96" y="28.5" width="8" height="8" rx="4" fill={mid} />
+      {/* Wire handles: outer and inner loop */}
+      <path
+        d="M9 19 L13.5 4.5 Q14.3 2 17 2 L31 2 Q33.7 2 34.5 4.5 L39 19"
+        fill="none"
+        stroke={`url(#${id}w)`}
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13 19 L16.6 7.5 Q17.2 6 19 6 L29 6 Q30.8 6 31.4 7.5 L35 19"
+        fill="none"
+        stroke={`url(#${id}w)`}
+        strokeWidth="1.3"
+        strokeOpacity="0.8"
+        strokeLinejoin="round"
+      />
+      {/* Body with its rolled spine */}
+      <path d="M8 18 H40 L45.5 30 Q46 32.5 43.5 32.5 H4.5 Q2 32.5 2.5 30 Z" fill={`url(#${id}b)`} />
+      <rect x="7" y="16.5" width="34" height="4.5" rx="2.25" fill={`url(#${id}w)`} />
+      <path d="M5 30 H43" stroke="#6f7890" strokeOpacity="0.25" strokeWidth="1" />
     </svg>
   );
 };

@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { ClipboardClip } from "../ui/Stationery";
+import { BinderClip } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -121,13 +121,13 @@ const Hero = () => {
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />
                 </div>
-                {/* Gold clipboard clip holding the card, dropped in after it rises */}
-                <span className="absolute -top-6 left-1/2 z-10 -ml-10 w-20 md:-top-8 md:-ml-14 md:w-28">
+                {/* Small silver binder clip holding the card, dropped in after it rises */}
+                <span className="absolute -top-3 left-1/2 z-10 -ml-5 w-10 md:-top-4 md:-ml-6 md:w-12">
                   <span
-                    className="fastener-in block [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.22))]"
+                    className="fastener-in block [filter:drop-shadow(0_2px_2px_rgba(17,17,17,0.14))]"
                     style={{ "--i": i }}
                   >
-                    <ClipboardClip finish="gold" className="w-full" />
+                    <BinderClip className="w-full" />
                   </span>
                 </span>
               </div>
