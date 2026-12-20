@@ -2,44 +2,31 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { TbBrandFiverr } from "react-icons/tb";
 
+export const EMAIL = "chamimeriem0223@gmail.com";
+
 export const Links = [
   {
     id: 1,
-    mobile: (
-      <>
-        <FaLinkedin size={30} />
-      </>
-    ),
+    label: "LinkedIn",
+    icon: FaLinkedin,
     href: "https://www.linkedin.com/in/meriem-chami-361213283/",
   },
   {
     id: 2,
-    mobile: (
-      <>
-        <FaGithub size={30} />
-      </>
-    ),
+    label: "GitHub",
+    icon: FaGithub,
     href: "https://github.com/Meriemchm",
   },
   {
     id: 5,
-    mobile: (
-      <>
-        <TbBrandFiverr
-          size={30}
-          className="bg-third rounded-full p-1 shadow-sm"
-        />
-      </>
-    ),
+    label: "Fiverr",
+    icon: TbBrandFiverr,
     href: "https://fr.fiverr.com/meriem_chami?public_mode=true",
   },
   {
     id: 3,
-    mobile: (
-      <>
-        <HiOutlineMail size={30} />
-      </>
-    ),
-    href: "mailto:chamimeriem0223@gmail.com",
+    label: "Email",
+    icon: HiOutlineMail,
+    href: `mailto:${EMAIL}`,
   },
 ];

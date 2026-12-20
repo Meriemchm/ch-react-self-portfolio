@@ -1,30 +1,40 @@
-import {useEffect} from "react";
+import { useEffect } from "react";
 import Navbar from "./components/Navbar/Navbar";
-import About from "./components/About/About";
-import Contact from "./components/Contact/Contact";
-import Skills from "./components/Skills/Skills";
-import Projects from "./components/Projects/Projects";
 import Hero from "./components/Hero/Hero";
+import About from "./components/About/About";
+import Experience from "./components/Experience/Experience";
+import Skills from "./components/Skills/Skills";
 import Services from "./components/Services/Services";
+import Projects from "./components/Projects/Projects";
+import Contact from "./components/Contact/Contact";
+import Footer from "./components/Footer/Footer";
 import ChatBubble from "./components/ChatBot/ChatBubble";
 
 const App = () => {
-  // useLenis();
+  // Wakes up the chatbot API server (hosted on a sleeping free tier).
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/ping`).catch((err) =>
-      console.error("Ping failed:", err)
-    );
+    fetch(`${import.meta.env.VITE_API_URL}/ping`).catch((err) => console.error("Ping failed:", err));
   }, []);
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-x-clip">
+      <a
+        href="#main"
+        className="sr-only-focusable fixed left-4 top-4 z-[70] rounded-full bg-black px-5 py-3 text-white"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Services />
-      <Projects />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Services />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
       <ChatBubble />
     </div>
   );

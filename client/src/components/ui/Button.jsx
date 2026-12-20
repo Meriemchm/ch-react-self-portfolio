@@ -1,18 +1,19 @@
-// Button.jsx
-import clsx from "clsx"; 
+import { buttonClasses } from "./buttonStyles";
 
-const Button = ({ children, variant = "solid", bg = "black", className = "", ...props }) => {
-  const baseClasses =
-    " text-sm md:text-base px-6 py-3 my-4 self-center md:self-start rounded-full hover:scale-110 duration-300";
+// Renders an <a> when `href` is given, otherwise a <button>.
+const Button = ({ variant = "solid", className = "", href, children, ...props }) => {
+  const classes = buttonClasses(variant, className);
 
-  const variantClasses = clsx({
-    "bg-black ": variant === "solid" && bg === "black",
-    [`bg-${bg} text-white`]: variant === "solid" && bg !== "black",
-    "bg-transparent text-black hover:bg-black hover:text-white": variant === "outline",
-  });
+  if (href) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {children}
+      </a>
+    );
+  }
 
   return (
-    <button className={`${baseClasses} ${variantClasses} ${className}`} {...props}>
+    <button type="button" className={classes} {...props}>
       {children}
     </button>
   );
