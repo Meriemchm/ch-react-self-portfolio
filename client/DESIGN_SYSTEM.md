@@ -38,7 +38,7 @@ Colour is an accent, never a large flat block.
 
 | Where              | What                                                        |
 | ------------------ | ----------------------------------------------------------- |
-| Hero               | Name in `navy`, italic line in black, sky arch fading into the page. Each screenshot card is held by one piece of desk stationery (`ui/Stationery.jsx`: push pin, binder clip, paper clip, washi tape) in palette colours, dropping in after the cards rise |
+| Hero               | Name in `navy`, italic line in black, sky arch fading into the page. Each screenshot card is held by one piece of desk stationery (`ui/Stationery.jsx`: push pins, a gold clipboard clip on the centre card, paper clip, washi tape), dropping in after the cards rise |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
 | Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills. Like the Services stamps, they rest in one muted pale-sky tint and reveal their colour on hover (soft navy, lime, sky, pale sky, white gradients; navy text, no black). Touch screens show the colours straight away |

@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { BinderClip, PaperClip, PushPin, Tape } from "../ui/Stationery";
+import { ClipboardClip, PaperClip, PushPin, Tape } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -30,7 +30,7 @@ const FAN = [
 const FASTENERS = [
   { pos: "-right-7 top-1 w-24 md:w-28", rot: 38, el: <Tape color="#e7f1a8" className="w-full" /> },
   { pos: "left-[44%] -top-5 w-6 md:w-8", rot: 14, el: <PushPin color="#95b1ee" shade="#364c84" className="w-full" /> },
-  { pos: "left-1/2 -top-7 -ml-8 w-16 md:-top-8 md:-ml-10 md:w-20", rot: 0, el: <BinderClip color="#364c84" className="w-full" /> },
+  { pos: "left-1/2 -top-6 -ml-10 w-20 md:-top-8 md:-ml-14 md:w-28", rot: 0, el: <ClipboardClip finish="gold" className="w-full" /> },
   { pos: "right-10 -top-7 w-4 md:w-5", rot: 6, el: <PaperClip className="w-full" /> },
   { pos: "right-[40%] -top-5 w-6 md:w-8", rot: -12, el: <PushPin color="#e7f1a8" shade="#8f9c45" className="w-full" /> },
 ];

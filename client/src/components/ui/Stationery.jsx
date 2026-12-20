@@ -1,7 +1,7 @@
 import { useId } from "react";
 
-// Desk stationery drawn in the Airmail palette: push pin, binder clip, paper
-// clip and washi tape. Decorative only (aria-hidden); size them with a width
+// Desk stationery drawn in the Airmail palette: push pin, clipboard clip,
+// paper clip and washi tape. Decorative only (aria-hidden); size them with a width
 // class. Each component makes its own gradient ids so several can share a page.
 
 const METAL = ["#f4f6fb", "#a9b2c6", "#6f7890"];
@@ -30,38 +30,48 @@ export const PushPin = ({ color = "#95b1ee", shade = "#364c84", className = "" }
   );
 };
 
-export const BinderClip = ({ color = "#364c84", className = "" }) => {
+// Clipboard clip (flat bulldog clip): lever tab with a hanging slot, rolled
+// hinge and a wide plate gripping the paper. Brushed gold or silver.
+const FINISH = {
+  gold: ["#fbf0cf", "#e2c27c", "#b8913f", "#7d5f24"],
+  silver: ["#ffffff", "#d5dae6", "#9aa3b8", "#5f687f"],
+};
+
+export const ClipboardClip = ({ finish = "gold", className = "" }) => {
   const id = useId();
+  const [hi, light, mid, dark] = FINISH[finish] ?? FINISH.gold;
   return (
-    <svg viewBox="0 0 100 84" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 120 70" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id={`${id}b`} x1="0" x2="1">
-          <stop offset="0" stopColor={color} stopOpacity="0.82" />
-          <stop offset="0.3" stopColor={color} />
-          <stop offset="0.55" stopColor="#5b74b3" />
-          <stop offset="1" stopColor={color} />
+        <linearGradient id={`${id}v`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={hi} />
+          <stop offset="0.35" stopColor={light} />
+          <stop offset="1" stopColor={mid} />
         </linearGradient>
-        <linearGradient id={`${id}w`} x1="0" x2="1">
-          <stop offset="0" stopColor={METAL[1]} />
-          <stop offset="0.5" stopColor={METAL[0]} />
-          <stop offset="1" stopColor={METAL[2]} />
+        <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={mid} />
+          <stop offset="0.4" stopColor={hi} />
+          <stop offset="1" stopColor={dark} />
+        </linearGradient>
+        <linearGradient id={`${id}h`} x1="0" x2="1">
+          <stop offset="0" stopColor={mid} />
+          <stop offset="0.3" stopColor={light} />
+          <stop offset="0.55" stopColor={hi} />
+          <stop offset="1" stopColor={mid} />
         </linearGradient>
       </defs>
-      {/* Wire handles folded up, hooked into the spine */}
-      <path
-        d="M30 44 L36 8 Q37 4 41 4 L59 4 Q63 4 64 8 L70 44"
-        fill="none"
-        stroke={`url(#${id}w)`}
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Body: narrow rounded spine at the top, wider jaws at the bottom */}
-      <path d="M24 40 Q26 34 32 34 L68 34 Q74 34 76 40 L90 74 Q92 80 86 80 L14 80 Q8 80 10 74 Z" fill={`url(#${id}b)`} />
-      <path d="M12 74 L88 74" stroke="#111111" strokeOpacity="0.25" strokeWidth="2" />
-      <path d="M27 40 L73 40" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.5" />
-      <circle cx="30" cy="42" r="3" fill={METAL[1]} />
-      <circle cx="70" cy="42" r="3" fill={METAL[1]} />
+      {/* Plate */}
+      <path d="M6 41 Q6 35 12 35 H108 Q114 35 114 41 V59 Q114 66 107 66 H13 Q6 66 6 59 Z" fill={`url(#${id}h)`} />
+      <path d="M10 62 H110" stroke={dark} strokeOpacity="0.35" strokeWidth="1.5" />
+      <path d="M12 39 H108" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" />
+      {/* Lever tab with its slot */}
+      <path d="M38 32 V12 Q38 4 46 4 H74 Q82 4 82 12 V32 Z" fill={`url(#${id}v)`} />
+      <rect x="51" y="10" width="18" height="6" rx="3" fill={dark} opacity="0.55" />
+      <path d="M42 28 V13 Q42 8 47 8" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Rolled hinge */}
+      <rect x="20" y="27" width="80" height="11" rx="5.5" fill={`url(#${id}r)`} />
+      <rect x="16" y="28.5" width="8" height="8" rx="4" fill={mid} />
+      <rect x="96" y="28.5" width="8" height="8" rx="4" fill={mid} />
     </svg>
   );
 };
