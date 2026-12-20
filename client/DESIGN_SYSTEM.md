@@ -41,7 +41,7 @@ Colour is an accent, never a large flat block.
 | Hero               | Name in `navy`, italic line in black, sky arch fading into the page |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
-| Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills (navy, lime, sky, black, white) |
+| Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills in one soft tonal ramp (navy, lime, sky, pale sky, white gradients; navy text, no black) |
 | Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
 | Section headings   | Black title, italic serif phrase in `navy`                  |
 | About              | White stamp panel (perforated edge) with soft sky and lime light (`.glow`) |
