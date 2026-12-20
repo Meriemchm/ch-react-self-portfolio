@@ -84,7 +84,7 @@ const Hero = () => {
             </Link>
           </div>
 
-          <div className="flex items-center gap-3 text-left">
+          <div className="flex items-center gap-3 text-center sm:text-left">
             <span className="text-sm leading-snug text-ink/65">
               <span className="block tracking-[0.15em] text-navy" role="img" aria-label="Highly rated, five stars">
                 ★★★★★

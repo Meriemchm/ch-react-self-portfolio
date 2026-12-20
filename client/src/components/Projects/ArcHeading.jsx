@@ -25,7 +25,7 @@ const ArcHeading = ({ id }) => {
 
   return (
     <Reveal className="text-center">
-      <svg viewBox="0 0 1000 190" className="mx-auto -mb-4 w-full max-w-5xl overflow-visible" aria-hidden="true">
+      <svg viewBox="0 0 1000 190" className="mx-auto mb-4 w-full max-w-5xl overflow-visible sm:mb-0 lg:-mb-4" aria-hidden="true">
         <path id="projects-arc" d="M 20 180 Q 500 -60 980 180" fill="none" />
         <text ref={textRef} className="note fill-ink text-[42px]">
           <textPath href="#projects-arc" startOffset="0">
