@@ -45,7 +45,7 @@ const CLIPS = [
 
 // A piece of stationery that drops in after the card rises.
 const Fastener = ({ src, at, i }) => (
-  <span className={`absolute z-10 ${at}`}>
+  <span className={`clip-wiggle absolute z-10 ${at}`}>
     <img
       src={src}
       alt=""
@@ -145,8 +145,8 @@ const Hero = () => {
               style={{ "--i": i }}
             >
               <div
-                className="relative"
-                style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
+                className="hero-tilt relative"
+                style={{ "--y": `${FAN[i].y}px`, "--rot": `${FAN[i].rot}deg` }}
               >
                 <div className="relative w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]">
                   <img
