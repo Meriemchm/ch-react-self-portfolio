@@ -7,16 +7,14 @@ import SectionHeading from "../ui/SectionHeading";
 const ORDER = ["frontend", "backend", "languages", "devops", "ai"];
 const groups = ORDER.map((id) => SkillGroups.find((g) => g.id === id)).filter(Boolean);
 
-// Swatch-like pills: colour, tilt and horizontal offset, cycled. Like the
-// Services stamps, every pill rests in one muted sky tint and reveals its own
-// colour on hover: a tonal ramp from navy to paper with lime as the single
-// warm accent. Touch screens (no hover) show the colours straight away.
+// Paper pills with a tilt and horizontal offset, cycled. They stay paper
+// coloured everywhere, with no colour change on hover or on touch.
 const PILLS = [
-  { fill: "bg-[linear-gradient(120deg,#364c84,#5b74b3)]", text: "text-white [@media(hover:hover)]:text-navy [@media(hover:hover)]:group-hover:text-white", rot: -3, x: "sm:ml-0" },
-  { fill: "bg-[linear-gradient(120deg,#e7f1a8,#f4f8d6)]", text: "text-navy", rot: 2, x: "sm:ml-10" },
-  { fill: "bg-[linear-gradient(120deg,#95b1ee,#b9cbf5)]", text: "text-navy", rot: -1.5, x: "sm:ml-4" },
-  { fill: "bg-[linear-gradient(120deg,#dde6fb,#eef3fd)]", text: "text-navy", rot: 3, x: "sm:ml-14" },
-  { fill: "bg-white", text: "text-navy", rot: -2.5, x: "sm:ml-2" },
+  { rot: -3, x: "sm:ml-0" },
+  { rot: 2, x: "sm:ml-10" },
+  { rot: -1.5, x: "sm:ml-4" },
+  { rot: 3, x: "sm:ml-14" },
+  { rot: -2.5, x: "sm:ml-2" },
 ];
 
 // Skill groups as a folder: one tab per group (WAI-ARIA tabs pattern with
@@ -91,12 +89,8 @@ const SkillFolder = () => {
                 style={{ "--rot": `${pill.rot}deg`, "--i": i, zIndex: group.items.length - i }}
               >
                 <span
-                  className={`relative flex w-full max-w-md items-center justify-between gap-4 overflow-hidden rounded-full bg-paper px-6 py-3.5 shadow-soft ring-1 ring-inset ring-navy/10 transition-[transform,color] duration-300 [transform:rotate(var(--rot))] group-hover:[transform:rotate(0deg)_scale(1.03)] md:py-4 ${pill.text}`}
+                  className="relative flex w-full max-w-md items-center justify-between gap-4 overflow-hidden rounded-full bg-paper px-6 py-3.5 shadow-soft ring-1 ring-inset ring-navy/10 text-navy transition-transform duration-300 [transform:rotate(var(--rot))] group-hover:[transform:rotate(0deg)_scale(1.03)] md:py-4"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-0 transition-opacity duration-500 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 ${pill.fill}`}
-                  />
                   <span className="relative text-base font-semibold md:text-lg">{title}</span>
                   <Icon aria-hidden="true" size={20} className="relative shrink-0 opacity-80" />
                 </span>
