@@ -49,10 +49,10 @@ const Navbar = () => {
   const sections = Navlink.filter(({ link }) => link !== "contact");
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] px-3 pt-3 md:px-6 md:pt-4">
+    <header className="fixed inset-x-0 top-0 z-[60] w-full px-3 pt-3 sm:px-6 md:pt-4 lg:px-10">
       <nav
         aria-label="Main"
-        className={`relative z-10 mx-auto flex h-16 max-w-page items-center justify-between rounded-full pl-3 pr-2 transition-[background-color,box-shadow] duration-500 md:pl-4 ${
+        className={`relative z-10 mx-auto flex h-16 w-full max-w-[74rem] items-center justify-between rounded-full pl-3 pr-2 transition-[background-color,box-shadow] duration-500 md:pl-4 ${
           scrolled || open
             ? "border border-ink/10 bg-white/80 shadow-[0_10px_30px_-15px_rgba(30,20,51,0.35)] backdrop-blur-md"
             : "border border-transparent bg-transparent"
@@ -67,8 +67,8 @@ const Navbar = () => {
           className="flex items-center gap-2"
           aria-label="Chami Meriem, back to top"
         >
-          <img src="/icon.png" alt="" width="44" height="44" className="h-11 w-11" />
-          <span className="hidden text-lg font-semibold tracking-tight sm:inline">Chami Meriem</span>
+          <img src="/icon.png" alt="" width="200" height="44" className="h-11 w-11" />
+   
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">

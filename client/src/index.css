@@ -10,6 +10,18 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Never let decorative overflow widen the page on phones: a wider layout
+     viewport stretches the fixed navbar past the screen edge. Set on html
+     only, so the window stays the scroller. `hidden` is the fallback for browsers without `overflow: clip` (Safari < 16). */
+  html {
+    overflow-x: hidden;
+  }
+  @supports (overflow: clip) {
+    html {
+      overflow-x: clip;
+    }
+  }
+
   ::selection {
     @apply bg-primary text-white;
   }
