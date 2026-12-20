@@ -125,6 +125,19 @@
     filter: drop-shadow(0 14px 18px rgb(17 17 17 / 0.12));
   }
 
+  /* Large stamp for whole sections (About, Contact): bigger perforation. */
+  .stamp-lg {
+    --r: 9px;
+  }
+  /* Clips decorations (glows) to the stamp's paper so they never fill the
+     perforation holes. */
+  .stamp-clip {
+    position: absolute;
+    inset: calc(1.5 * var(--r));
+    overflow: hidden;
+    pointer-events: none;
+  }
+
   /* Soft blurred colour light, used sparingly inside panels. */
   .glow {
     @apply pointer-events-none absolute rounded-full blur-3xl;

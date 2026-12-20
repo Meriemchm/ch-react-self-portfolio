@@ -9,9 +9,11 @@ import SocialLinks from "../ui/SocialLinks";
 const About = () => (
   <section id="about" name="about" aria-labelledby="about-title" className="py-4 md:py-6">
     <div className="page-x">
-      <div className="panel relative overflow-hidden border border-ink/[0.07] bg-white px-6 py-16 sm:px-10 md:px-14 md:py-24">
-        <span aria-hidden="true" className="glow -right-24 -top-24 h-96 w-96 bg-sky/30" />
-        <span aria-hidden="true" className="glow -bottom-32 left-1/4 h-80 w-80 bg-lime/40" />
+      <div className="stamp stamp-lg relative px-8 py-16 sm:px-12 md:px-16 md:py-24">
+        <span aria-hidden="true" className="stamp-clip">
+          <span className="glow -right-24 -top-24 h-96 w-96 bg-sky/30" />
+          <span className="glow -bottom-32 left-1/4 h-80 w-80 bg-lime/40" />
+        </span>
         <div className="relative z-10 flex flex-col-reverse items-center gap-14 md:flex-row md:justify-between md:gap-10">
           {/* Text */}
           <Reveal className="flex max-w-xl flex-col items-start">
