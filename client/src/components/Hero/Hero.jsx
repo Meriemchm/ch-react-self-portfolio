@@ -29,18 +29,18 @@ const FAN = [
 ];
 
 
-// Gold stationery pinning each card: a clip on the top edge, and a safety pin
+// Silver stationery pinning each card: a clip on the top edge, and a safety pin
 // on the centre card. Cards 0 and 4 only show from md up.
 const CLIPS = [
   { src: wireBinder, at: "-top-[2.1rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.5rem] md:w-12" },
-  { src: tClip, at: "-top-[0.7rem] left-1/2 w-14 -translate-x-1/2 md:-top-[0.8rem] md:w-16" },
+  { src: tClip, at: "-top-[2.35rem] left-1/2 w-14 -translate-x-1/2 md:-top-[2.7rem] md:w-16" },
   {
     src: wireBinder,
     at: "-top-[2.1rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.5rem] md:w-12",
     pin: "-bottom-4 -left-6 w-14 -rotate-12 md:w-16",
   },
   { src: paperClip, at: "-top-[1rem] left-[28%] w-5 -rotate-6 md:-top-[1.2rem] md:w-6" },
-  { src: tClip, at: "-top-[0.7rem] left-1/2 w-14 -translate-x-1/2 md:-top-[0.8rem] md:w-16" },
+  { src: tClip, at: "-top-[2.35rem] left-1/2 w-14 -translate-x-1/2 md:-top-[2.7rem] md:w-16" },
 ];
 
 // A piece of stationery that drops in after the card rises.
