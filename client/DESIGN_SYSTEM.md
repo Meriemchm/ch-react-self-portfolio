@@ -41,11 +41,11 @@ Colour is an accent, never a large flat block.
 | Hero               | Name in `navy`, italic line in black, sky arch fading into the page |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
-| Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills (navy, lime, sky, black, white); "from mockup to production" flow card below |
+| Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills (navy, lime, sky, black, white) |
 | Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
 | Section headings   | Black title, italic serif phrase in `navy`                  |
-| About              | White panel with soft, blurred sky and lime light (`.glow`) |
-| Contact            | Black panel with soft navy and sky light                    |
+| About              | White stamp panel (perforated edge) with soft sky and lime light (`.glow`) |
+| Contact            | White stamp panel (perforated edge) with soft lime and sky light; form on a paper card |
 | Small details      | Sky badge dot, sky services line (1.5px), sky footer name at 50% |
 | Everything else    | White cards, black pills and buttons, hairline borders      |
 
@@ -70,9 +70,9 @@ Do not:
 | Class / component        | Use                                         |
 | ------------------------ | ------------------------------------------- |
 | `.section`               | Vertical padding of content sections        |
-| `.panel`                 | Large rounded block (white, or black for Contact) |
+| `.panel`                 | Large rounded block (folders)               |
 | `.glow`                  | Soft blurred colour light inside a panel    |
-| `.stamp`                 | Postage stamp with perforated edges (Services) |
+| `.stamp` (+ `.stamp-lg`, `.stamp-clip`) | Postage stamp with perforated edges: Services cards; About and Contact panels with `stamp-lg` |
 | `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
 | `.chip`                  | Technologies and skills                     |
 | `.badge` (+ `.badge-dot`)| White pill with a sky dot                   |

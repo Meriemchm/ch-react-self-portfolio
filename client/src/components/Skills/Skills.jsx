@@ -16,15 +16,6 @@ const PILLS = [
   { tone: "bg-white text-ink ring-1 ring-inset ring-ink/10", rot: -2.5, x: "sm:ml-2" },
 ];
 
-// How a project goes from idea to production, with the tools used at each step.
-const FLOW = [
-  { step: "Design", tools: "Figma" },
-  { step: "Frontend", tools: "React, Next.js" },
-  { step: "API", tools: "NestJS, Express" },
-  { step: "Data", tools: "PostgreSQL, MongoDB" },
-  { step: "Ship", tools: "Docker, VPS" },
-];
-
 // Skill groups as a folder: one tab per group (WAI-ARIA tabs pattern with
 // arrow, Home and End keys); the open group's skills are stacked, tilted
 // pills like colour swatches.
@@ -123,35 +114,6 @@ const Skills = () => (
 
       <SkillFolder />
 
-      {/* How the tools fit together */}
-      <Reveal className="panel relative mt-6 overflow-hidden border border-ink/[0.07] bg-white p-6 md:p-8">
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,#fffdf5_0%,rgba(149,177,238,0.35)_100%)]"
-        />
-        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-          <h3 className="display text-2xl md:text-3xl lg:col-span-3">
-            From mockup <span className="note text-navy">to production</span>
-          </h3>
-          <ol className="relative grid gap-6 sm:grid-cols-5 sm:gap-3 lg:col-span-9">
-            {/* Thin connector line, like the services line */}
-            <span
-              aria-hidden="true"
-              className="absolute left-[5px] top-2 h-[calc(100%-1rem)] w-px bg-sky sm:left-0 sm:right-0 sm:top-[5px] sm:h-px sm:w-full"
-            />
-            {FLOW.map(({ step, tools }) => (
-              <li key={step} className="relative pl-7 sm:pl-0 sm:pt-7">
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-1 h-3 w-3 rounded-full border border-navy bg-white sm:top-0"
-                />
-                <span className="block font-medium">{step}</span>
-                <span className="mt-1 block text-sm text-ink/60">{tools}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Reveal>
     </div>
   </section>
 );
