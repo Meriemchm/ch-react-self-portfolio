@@ -384,9 +384,9 @@
 
 /* File folder, after a paper manila folder: each tab has a rounded top-left
    corner and a long curved shoulder (FolderShoulder) sloping down on its
-   right. The open tab belongs to the back sheet (.folder-back); the content
-   panel is the front sheet laid over it, slightly lower and inset. Closed
-   tabs sit behind in a deeper paper tone. */
+   right. The open tab runs into a single folder sheet (.folder-back) that
+   holds the content (.folder-front). Closed tabs sit behind in a deeper
+   paper tone. */
 .folder-tab {
   --tab-bg: #f3eee0;
   position: relative;
@@ -420,10 +420,10 @@
   stroke-width: 1;
 }
 .folder-back {
-  @apply relative rounded-b-[1.5rem] rounded-tr-[1.5rem] border border-ink/[0.08] bg-white pl-1.5 pt-3 shadow-soft md:rounded-b-block md:rounded-tr-block md:pl-2 md:pt-4;
+  @apply relative rounded-b-[1.5rem] rounded-tr-[1.5rem] border border-ink/[0.08] bg-white shadow-soft md:rounded-b-block md:rounded-tr-block;
 }
 .folder-front {
-  @apply relative -mb-px -mr-px rounded-b-[1.5rem] rounded-t-[0.9rem] border border-ink/[0.08] bg-white shadow-[0_-10px_18px_-16px_rgba(17,17,17,0.35)] md:rounded-b-block md:rounded-t-[1.1rem];
+  @apply relative;
 }
 .menu-item-in {
   animation: menu-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
