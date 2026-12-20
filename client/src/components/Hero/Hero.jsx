@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { CoatedClip, MetalStar, PuffyHeart, SewButton } from "../ui/Stationery";
+import { BinderClip, MetalStar, PuffyHeart, SewButton } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -26,14 +26,14 @@ const FAN = [
 ];
 
 
-// Scrapbook dressing per card, like pastel clipped notes: a coated clip on
+// Scrapbook dressing per card, like a clipped stationery ID card: a chrome binder clip on
 // the top edge and one small charm on a corner. Cards 0 and 4 only show from md up.
 const DRESSING = [
-  { clip: "sky", charm: <MetalStar />, at: "-bottom-3 -left-3 w-7 md:w-9" },
-  { clip: "navy", charm: <SewButton tone="sky" />, at: "-right-3 -top-3 w-7 md:w-9" },
-  { clip: "cream", charm: <PuffyHeart tone="cream" />, at: "-bottom-3 -left-4 w-8 md:w-10" },
-  { clip: "lime", charm: <SewButton tone="navy" />, at: "-bottom-3 -right-3 w-7 md:w-9" },
-  { clip: "sky", charm: <MetalStar />, at: "-right-3 -top-3 w-7 md:w-9" },
+  { charm: <MetalStar />, at: "-bottom-3 -left-3 w-7 md:w-9" },
+  { charm: <SewButton tone="sky" />, at: "-right-3 -top-3 w-7 md:w-9" },
+  { charm: <PuffyHeart tone="cream" />, at: "-bottom-3 -left-4 w-8 md:w-10" },
+  { charm: <SewButton tone="navy" />, at: "-bottom-3 -right-3 w-7 md:w-9" },
+  { charm: <MetalStar />, at: "-right-3 -top-3 w-7 md:w-9" },
 ];
 
 // Clip and charm drop in after the card rises.
@@ -46,11 +46,11 @@ const Dropped = ({ className, i, children }) => (
 );
 
 const CardDressing = ({ i }) => {
-  const { clip, charm, at } = DRESSING[i];
+  const { charm, at } = DRESSING[i];
   return (
     <>
-      <Dropped i={i} className="-top-5 left-1/2 w-12 -translate-x-1/2 md:-top-7 md:w-16">
-        <CoatedClip tone={clip} className="w-full" />
+      <Dropped i={i} className="-top-[2.6rem] left-1/2 w-11 -translate-x-1/2 md:-top-[3.4rem] md:w-14">
+        <BinderClip className="w-full" />
       </Dropped>
       <Dropped i={i + 1} className={at}>
         <span className="block [&>svg]:w-full">{charm}</span>

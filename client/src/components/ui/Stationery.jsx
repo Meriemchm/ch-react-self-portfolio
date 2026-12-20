@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-// Soft scrapbook stationery for the hero cards: pastel coated clips and small
+// Soft scrapbook stationery for the hero cards: a chrome binder clip and small
 // charms (sewing button, metal star, puffy heart). Decorative only
 // (aria-hidden); size each with a width class. Every instance makes its own
 // gradient ids, so several can share the page.
@@ -13,32 +13,49 @@ const COATINGS = {
   cream: ["#ffffff", "#f6f1e2", "#d9d1bb"],
 };
 
-// Bulldog clip with a glossy coloured coating: a ring lever above a wide plate.
-export const CoatedClip = ({ tone = "sky", className = "" }) => {
+// Chrome binder clip with its wire handles folded up, like the one pinning a
+// stationery ID card: a tall double wire loop above a polished clamp.
+export const BinderClip = ({ className = "" }) => {
   const id = useId();
-  const [light, base, shade] = COATINGS[tone] ?? COATINGS.sky;
+  const outer = "M15 50 C19 45 23 41 23 34 L23 14 A9 9 0 0 1 41 14 L41 34 C41 41 45 45 49 50";
+  const inner = "M20 50 C23 46 27 43 27 36 L27 17.5 A5 5 0 0 1 37 17.5 L37 36 C37 43 41 46 44 50";
   return (
-    <svg viewBox="0 0 68 52" aria-hidden="true" className={className}>
+    <svg viewBox="0 0 64 78" aria-hidden="true" className={className}>
       <defs>
-        <linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={light} />
-          <stop offset="0.45" stopColor={base} />
-          <stop offset="1" stopColor={shade} />
+        <linearGradient id={`${id}m`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#7c828c" />
+          <stop offset="0.18" stopColor="#e9ecf0" />
+          <stop offset="0.4" stopColor="#ffffff" />
+          <stop offset="0.6" stopColor="#b4bac3" />
+          <stop offset="0.82" stopColor="#f3f5f8" />
+          <stop offset="1" stopColor="#7c828c" />
+        </linearGradient>
+        <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.5" stopColor="#c3c8d0" />
+          <stop offset="1" stopColor="#6f7580" />
         </linearGradient>
       </defs>
-      {/* Ring lever with its neck */}
+      {/* Wire handles: dark core under a bright highlight reads as chrome */}
+      {[outer, inner].map((d) => (
+        <g key={d} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d={d} stroke="#5f656f" strokeWidth="3.4" />
+          <path d={d} stroke="#eef1f5" strokeWidth="1.8" />
+          <path d={d} stroke="#ffffff" strokeWidth="0.7" transform="translate(-0.5 -0.4)" />
+        </g>
+      ))}
+      {/* Clamp body */}
       <path
-        d="M27 30 L29 22 A11 11 0 1 1 39 22 L41 30 Z M34 7.5 A5 5 0 1 0 34 17.5 A5 5 0 1 0 34 7.5 Z"
-        fill={`url(#${id}c)`}
-        fillRule="evenodd"
+        d="M7 49 H57 Q60 49 60.3 52 L62 72 Q62.3 76 58 76 H6 Q1.7 76 2 72 L3.7 52 Q4 49 7 49 Z"
+        fill={`url(#${id}m)`}
+        stroke="#6f7580"
+        strokeWidth="0.8"
       />
-      <path d="M27.5 9.5 A9 9 0 0 1 34 4.6" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.6" strokeLinecap="round" />
-      {/* Hinge */}
-      <rect x="16" y="26" width="36" height="7" rx="3.5" fill={shade} />
-      {/* Plate */}
-      <rect x="4" y="29" width="60" height="20" rx="7" fill={`url(#${id}c)`} />
-      <rect x="9" y="32" width="50" height="3" rx="1.5" fill="#fff" opacity="0.55" />
-      <path d="M8 45.5 H60" stroke={shade} strokeOpacity="0.6" strokeWidth="1" />
+      {/* Rolled top edge holding the wires */}
+      <rect x="4" y="47" width="56" height="7" rx="3.5" fill={`url(#${id}r)`} stroke="#6f7580" strokeWidth="0.6" />
+      {/* Lip and polish streaks */}
+      <path d="M2.8 69.5 H61.2" stroke="#6f7580" strokeOpacity="0.55" strokeWidth="0.8" />
+      <path d="M12 57 V67 M50 57 V67" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 };
