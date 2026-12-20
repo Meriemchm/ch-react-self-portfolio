@@ -37,7 +37,7 @@ const Services = () => {
               d="M0 120 C 140 -30, 300 20, 290 150 S 180 470, 420 440 S 640 60, 650 30 S 760 -20, 860 200 S 980 520, 1120 420 S 1230 200, 1200 90"
               fill="none"
               stroke="#95B1EE"
-              strokeWidth="1.5"
+              strokeWidth="3"
               vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
             />

@@ -69,6 +69,7 @@ const Navbar = () => {
           aria-label="Chami Meriem, back to top"
         >
           <img src={logo} alt="" width="205" height="117" className="h-8 w-auto md:h-9" />
+          {/* <span className="hidden text-lg font-semibold tracking-tight sm:inline">Chami Meriem</span> */}
    
         </Link>
 
