@@ -3,7 +3,17 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { BinderClip, MetalStar, PuffyHeart, SewButton } from "../ui/Stationery";
+import {
+  ClipboardClip,
+  MetalStar,
+  PaperClip,
+  PuffyHeart,
+  SafetyPin,
+  SewButton,
+  StarPaperClip,
+  TClip,
+  WireBinderClip,
+} from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -26,14 +36,39 @@ const FAN = [
 ];
 
 
-// Scrapbook dressing per card, like a clipped stationery ID card: a chrome binder clip on
-// the top edge and one small charm on a corner. Cards 0 and 4 only show from md up.
+// Stationery dressing per card: a different clip on the top edge and one
+// small charm or pin on a corner. Cards 0 and 4 only show from md up.
 const DRESSING = [
-  { charm: <MetalStar />, at: "-bottom-3 -left-3 w-7 md:w-9" },
-  { charm: <SewButton tone="sky" />, at: "-right-3 -top-3 w-7 md:w-9" },
-  { charm: <PuffyHeart tone="cream" />, at: "-bottom-3 -left-4 w-8 md:w-10" },
-  { charm: <SewButton tone="navy" />, at: "-bottom-3 -right-3 w-7 md:w-9" },
-  { charm: <MetalStar />, at: "-right-3 -top-3 w-7 md:w-9" },
+  {
+    clip: <WireBinderClip />,
+    clipAt: "-top-[2.2rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.7rem] md:w-12",
+    charm: <MetalStar />,
+    at: "-bottom-3 -left-3 w-7 md:w-9",
+  },
+  {
+    clip: <StarPaperClip />,
+    clipAt: "-top-[1.35rem] left-1/2 w-12 -translate-x-1/2 rotate-[8deg] md:-top-[1.6rem] md:w-14",
+    charm: <SewButton tone="sky" />,
+    at: "-right-3 -top-3 w-7 md:w-9",
+  },
+  {
+    clip: <ClipboardClip />,
+    clipAt: "-top-[2.1rem] left-1/2 w-20 -translate-x-1/2 md:-top-[2.5rem] md:w-24",
+    charm: <PuffyHeart tone="cream" />,
+    at: "-bottom-3 -left-4 w-8 md:w-10",
+  },
+  {
+    clip: <TClip />,
+    clipAt: "-top-[0.8rem] left-1/2 w-9 -translate-x-1/2 md:-top-[1rem] md:w-11",
+    charm: <SafetyPin />,
+    at: "-bottom-1 -right-5 w-12 rotate-[-28deg] md:w-16",
+  },
+  {
+    clip: <PaperClip />,
+    clipAt: "-top-[1.3rem] left-[30%] w-5 rotate-[-6deg] md:-top-[1.6rem] md:w-6",
+    charm: <MetalStar />,
+    at: "-right-3 -top-3 w-7 md:w-9",
+  },
 ];
 
 // Clip and charm drop in after the card rises.
@@ -46,11 +81,11 @@ const Dropped = ({ className, i, children }) => (
 );
 
 const CardDressing = ({ i }) => {
-  const { charm, at } = DRESSING[i];
+  const { clip, clipAt, charm, at } = DRESSING[i];
   return (
     <>
-      <Dropped i={i} className="-top-[2.6rem] left-1/2 w-11 -translate-x-1/2 md:-top-[3.4rem] md:w-14">
-        <BinderClip className="w-full" />
+      <Dropped i={i} className={clipAt}>
+        <span className="block [&>svg]:w-full">{clip}</span>
       </Dropped>
       <Dropped i={i + 1} className={at}>
         <span className="block [&>svg]:w-full">{charm}</span>
