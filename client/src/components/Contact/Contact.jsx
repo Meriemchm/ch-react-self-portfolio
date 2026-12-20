@@ -87,7 +87,7 @@ const Contact = () => {
         </Reveal>
 
         <Reveal delay={120} className="relative lg:col-span-7">
-          <div className="rounded-3xl bg-paper/80 p-6 ring-1 ring-ink/[0.06] backdrop-blur-sm sm:p-10">
+          <div className="rounded-3xl bg-paper p-6 ring-1 ring-ink/[0.06] sm:p-10">
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-paper text-2xl text-ink ring-1 ring-ink/10" aria-hidden="true">
