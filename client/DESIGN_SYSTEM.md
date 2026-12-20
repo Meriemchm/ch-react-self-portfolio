@@ -41,6 +41,7 @@ Colour is an accent, never a large flat block.
 | Hero               | Name in `navy`, italic line in black, sky arch fading into the page |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
+| Skills             | Bento grid of white cards with icon tiles (navy on hover) and a "from mockup to production" flow card with a sky fade |
 | Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
 | Section headings   | Black title, italic serif phrase in `navy`                  |
 | About              | White panel with soft, blurred sky and lime light (`.glow`) |
