@@ -4,7 +4,7 @@ import TechBadges from "../ui/TechBadges";
 import ProjectLinks from "./ProjectLinks";
 
 // Panel colour per tab, cycled; the active tab takes the panel's colour.
-const TONES = ["bg-lime", "bg-sky", "bg-white"];
+const TONES = ["bg-sky-soft", "bg-sky", "bg-white"];
 
 // Featured projects as a folder: one tab per project, the open tab's
 // content in the panel below. Follows the WAI-ARIA tabs pattern
@@ -85,7 +85,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
           type="button"
           onClick={() => onOpen(project)}
           aria-label={`View screenshots of ${title}`}
-          className="folder-in group block rounded-3xl bg-white p-2.5 shadow-lift transition-transform duration-500 hover:-rotate-1 lg:col-span-7 lg:rotate-1"
+          className="folder-in group block rounded-3xl border border-ink/10 bg-white p-1 shadow-lift transition-transform duration-500 hover:-rotate-1 lg:col-span-7 lg:rotate-1"
         >
           <img
             src={src[0]}

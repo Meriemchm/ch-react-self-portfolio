@@ -4,7 +4,7 @@ import SectionHeading from "../ui/SectionHeading";
 
 // Skill groups as a stack of numbered rows that shift left and right,
 // each with a coloured number tab.
-const TABS = ["bg-lime", "bg-sky"];
+const TABS = ["bg-sky-soft", "bg-sky"];
 
 const Skills = () => (
   <section id="skills" name="skills" aria-labelledby="skills-title" className="section">
@@ -30,7 +30,7 @@ const Skills = () => (
                   TABS[g % TABS.length]
                 }`}
               >
-                <span className="display text-3xl md:text-4xl">{String(g + 1).padStart(2, "0")}</span>
+                <span className="display text-3xl text-cobalt md:text-4xl">{String(g + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-lg font-medium leading-tight">{label}</span>
                   <span className="note text-lg text-ink/60">{note}</span>
@@ -40,7 +40,7 @@ const Skills = () => (
                 {items.map(({ title, icon: Icon }, i) => (
                   <li key={title} className="pop" style={{ "--i": i }}>
                     <span className="chip group py-1 pl-1 pr-3.5">
-                      <span className="icon-dot h-7 w-7 group-hover:bg-lime">
+                      <span className="icon-dot h-7 w-7 group-hover:bg-cobalt group-hover:text-white">
                         <Icon aria-hidden="true" size={14} />
                       </span>
                       {title}

@@ -23,11 +23,11 @@
   }
 
   ::selection {
-    @apply bg-lime text-ink;
+    @apply bg-cobalt text-white;
   }
 
   :focus-visible {
-    outline: 2px solid #17161c;
+    outline: 2px solid #2d5bc0;
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -55,9 +55,9 @@
     letter-spacing: -0.01em;
   }
 
-  /* Lime marker behind a phrase. */
+  /* Sky marker behind a phrase. */
   .mark {
-    background: linear-gradient(transparent 58%, #e2ec9f 58%, #e2ec9f 92%, transparent 92%);
+    background: linear-gradient(transparent 58%, #b9ceea 58%, #b9ceea 92%, transparent 92%);
     padding: 0 0.08em;
   }
 
@@ -71,7 +71,7 @@
     @apply py-20 md:py-28;
   }
 
-  /* Colour panel: the large rounded block that carries lime or sky. */
+  /* Colour panel: the large rounded block that carries sky or cobalt. */
   .panel {
     @apply rounded-[1.5rem] md:rounded-block;
   }
@@ -89,28 +89,40 @@
     @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-sm text-ink/75;
   }
 
-  /* Badge: a category or status on a lime fill. */
+  /* Badge: a category or status on a soft sky fill. */
   .badge {
-    @apply inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink md:text-sm;
+    @apply inline-flex items-center gap-2 rounded-full bg-sky-soft px-3 py-1 text-xs font-medium text-cobalt md:text-sm;
   }
   .badge-dot::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-ink;
+    @apply h-1.5 w-1.5 rounded-full bg-cobalt;
   }
 
-  /* Text link with an underline that turns lime. */
+  /* Text link with a thin underline. */
   .link {
     @apply underline decoration-ink/25 decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
   }
 
   /* Round icon holder (services, skills). */
   .icon-dot {
-    @apply grid place-items-center rounded-full bg-sky text-ink transition-colors duration-300;
+    @apply grid place-items-center rounded-full bg-sky-soft text-cobalt transition-colors duration-300;
   }
 
   /* Round arrow button used at the end of actions and cards. */
   .arrow-dot {
     @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-300;
+  }
+
+  /* Postage stamp: white paper with perforated edges (transparent holes),
+     and a drop shadow that follows the perforation. */
+  .stamp {
+    --r: 5px;
+    padding: calc(3 * var(--r)) calc(3 * var(--r)) calc(3.4 * var(--r));
+    background:
+      radial-gradient(var(--r), #0000 97%, #fff) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) /
+        calc(3 * var(--r)) calc(3 * var(--r)),
+      linear-gradient(#fff 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+    filter: drop-shadow(0 14px 18px rgb(27 39 72 / 0.14));
   }
 
   .sr-only-focusable:not(:focus) {
@@ -304,7 +316,7 @@
   animation: dialog-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .project-dialog::backdrop {
-  background: rgb(23 22 28 / 0.45);
+  background: rgb(27 39 72 / 0.45);
   backdrop-filter: blur(4px);
 }
 @keyframes folder-in {
@@ -345,7 +357,7 @@
   margin-top: 0.75rem;
 }
 .project-carousel .slick-dots li button:before {
-  color: #17161c;
+  color: #1b2748;
   font-size: 10px;
 }
 .project-carousel .slick-prev,
@@ -355,7 +367,7 @@
   height: 40px;
   border-radius: 9999px;
   background: #fff;
-  box-shadow: 0 0 0 1px rgb(23 22 28 / 0.1), 0 8px 20px -10px rgb(23 22 28 / 0.35);
+  box-shadow: 0 0 0 1px rgb(27 39 72 / 0.1), 0 8px 20px -10px rgb(27 39 72 / 0.35);
 }
 .project-carousel .slick-prev {
   left: 12px;
@@ -365,7 +377,7 @@
 }
 .project-carousel .slick-prev:before,
 .project-carousel .slick-next:before {
-  color: #17161c;
+  color: #1b2748;
   opacity: 1;
   font-size: 22px;
 }
@@ -376,18 +388,18 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f7f3;
+  background: #f4efe6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #bfd2f5;
+  background: #b9ceea;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #17161c;
+  background: #2d5bc0;
 }
 
 input:-webkit-autofill,
 textarea:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
-  -webkit-text-fill-color: #17161c !important;
+  -webkit-text-fill-color: #1b2748 !important;
 }
