@@ -68,7 +68,7 @@ const Navbar = () => {
           className="flex items-center gap-2"
           aria-label="Chami Meriem, back to top"
         >
-          <img src={logo} alt="" width="308" height="235" className="h-9 w-auto md:h-10" />
+          <img src={logo} alt="" width="205" height="117" className="h-8 w-auto md:h-9" />
    
         </Link>
 
