@@ -69,7 +69,7 @@ Do not:
 
 | Class / component        | Use                                         |
 | ------------------------ | ------------------------------------------- |
-| `.section`               | Vertical padding of content sections        |
+| `.section`               | Same vertical padding on every section (py-12, md:py-20), so every gap between sections is 96px on mobile and 160px on desktop. The stack band is the one exception: it sits flush under the hero arch |
 | `.panel`                 | Large rounded block (folders)               |
 | `.glow`                  | Soft blurred colour light inside a panel    |
 | `.stamp` (+ `.stamp-lg`, `.stamp-clip`) | Postage stamp with perforated edges: Services cards; About and Contact panels with `stamp-lg` |

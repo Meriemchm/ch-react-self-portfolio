@@ -8,7 +8,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="overflow-hidden pt-20 md:pt-28">
+    <footer className="overflow-hidden pt-12 md:pt-20">
       <div className="page-x">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">

@@ -23,7 +23,7 @@ const STACK = [
 
 const Experience = () => (
   // Only the scrolling stack band is shown for now.
-  <section id="experience" name="experience" aria-label="Tech stack" className="overflow-hidden py-6 md:py-10">
+  <section id="experience" name="experience" aria-label="Tech stack" className="overflow-hidden pb-12 md:pb-20">
     <div className="border-y border-ink/10 py-4 text-ink md:py-6">
       <Marquee items={STACK} />
     </div>
