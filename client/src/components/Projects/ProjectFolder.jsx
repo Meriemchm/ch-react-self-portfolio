@@ -39,7 +39,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
       <div
         role="tablist"
         aria-label="Featured projects"
-        className="no-scrollbar relative z-[2] flex items-end overflow-x-auto pr-8"
+        className="no-scrollbar relative z-[2] -mb-px flex items-end overflow-x-auto pr-8"
       >
         {projects.map((p, i) => {
           const selected = i === index;
