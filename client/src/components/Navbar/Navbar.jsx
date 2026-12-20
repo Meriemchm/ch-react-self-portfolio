@@ -79,7 +79,7 @@ const Navbar = () => {
                 href={`#${link}`}
                 spy
                 {...scrollProps}
-                activeClass="!bg-lime !text-ink"
+                activeClass="!bg-cobalt !text-white"
                 className="block rounded-full px-4 py-2 text-[15px] font-medium capitalize text-ink/65 transition-colors duration-300 hover:text-ink"
               >
                 {link}

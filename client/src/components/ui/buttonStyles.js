@@ -8,9 +8,9 @@ const base =
 
 const variants = {
   // Main action.
-  solid: "bg-ink text-white hover:bg-ink/85",
-  // Highlighted action on white or sky surfaces.
-  lime: "bg-lime text-ink hover:bg-ink hover:text-white",
+  solid: "bg-ink text-white hover:bg-cobalt",
+  // Light action on the cobalt Contact panel.
+  light: "bg-white text-ink hover:bg-sky-soft",
   // Secondary action.
   outline: "border border-ink/15 text-ink hover:border-ink/40 hover:bg-white",
 };

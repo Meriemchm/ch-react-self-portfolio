@@ -27,8 +27,9 @@ const App = () => {
       <Navbar />
       <main id="main">
         <Hero />
-        <About />
+   
         <Experience />
+             <About />
         <Skills />
         <Services />
         <Projects />

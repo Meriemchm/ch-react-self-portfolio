@@ -1,6 +1,5 @@
 export const Navlink = [
   { id: 6, link: "about" },
-  { id: 7, link: "experience" },
   { id: 2, link: "skills" },
   { id: 3, link: "services" },
   { id: 4, link: "projects" },

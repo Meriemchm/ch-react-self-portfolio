@@ -9,14 +9,14 @@ import SocialLinks from "../ui/SocialLinks";
 const About = () => (
   <section id="about" name="about" aria-labelledby="about-title" className="py-4 md:py-6">
     <div className="page-x">
-      <div className="panel relative overflow-hidden bg-lime px-6 py-16 sm:px-10 md:px-14 md:py-24">
+      <div className="panel relative overflow-hidden bg-sky-soft px-6 py-16 sm:px-10 md:px-14 md:py-24">
         <div className="relative z-10 flex flex-col-reverse items-center gap-14 md:flex-row md:justify-between md:gap-10">
           {/* Text */}
           <Reveal className="flex max-w-xl flex-col items-start">
             <p className="kicker">About me</p>
             <h2 id="about-title" className="display mt-4 text-5xl md:text-7xl">
               <span className="word" style={{ "--i": 0 }}>
-                <span className="note">Hello,</span>
+                <span className="note text-cobalt">Hello,</span>
               </span>{" "}
               <span className="word" style={{ "--i": 1 }}>
                 <span>I’m Chami</span>
@@ -47,7 +47,7 @@ const About = () => (
               aria-hidden="true"
               className="spin-slow pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none opacity-25"
             />
-            <div className="relative z-10 rounded-full bg-white p-2 shadow-lift transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+            <div className="relative z-10 rounded-full bg-white p-1 shadow-lift transition-transform duration-700 ease-out group-hover:scale-[1.03]">
               <img
                 src={personal}
                 alt="Portrait of Chami Meriem"
@@ -64,7 +64,7 @@ const About = () => (
               className="about-plus pointer-events-none absolute -right-2 top-0 z-20 w-10"
             />
             {/* <span className="absolute bottom-[6%] left-[2%] z-20 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium shadow-soft">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ink" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cobalt" />
               Oran, Algeria
             </span> */}
           </Reveal>

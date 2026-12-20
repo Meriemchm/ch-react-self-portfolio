@@ -58,35 +58,35 @@ const Contact = () => {
       className="py-4 md:py-6"
     >
       <div className="page-x">
-      <div className="panel grid gap-12 bg-sky px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:grid-cols-12 lg:gap-10">
+      <div className="panel grid gap-12 bg-cobalt px-6 text-white py-14 sm:px-10 md:px-14 md:py-20 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
-          <p className="kicker">Contact</p>
+          <p className="kicker text-white/70">Contact</p>
           <h2 id="contact-title" className="display mt-4 text-[2.75rem] sm:text-6xl lg:text-7xl">
             <span className="word" style={{ "--i": 0 }}>
               <span>Let&apos;s work</span>
             </span>{" "}
             <span className="word" style={{ "--i": 1 }}>
-              <span className="note">together</span>
+              <span className="note text-sky">together</span>
             </span>
           </h2>
-          <p className="mt-6 max-w-md leading-relaxed text-ink/70 md:text-lg">
+          <p className="mt-6 max-w-md leading-relaxed text-white/75 md:text-lg">
             Tell me about your project, a role, or a question about my work. I usually reply within a
             couple of days.
           </p>
           <a
             href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block break-all text-lg font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink md:text-xl"
+            className="mt-8 inline-block break-all text-lg font-medium underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white md:text-xl"
           >
             {EMAIL}
           </a>
-          <SocialLinks className="mt-8" />
+          <SocialLinks tone="light" className="mt-8" />
         </Reveal>
 
         <Reveal delay={120} className="lg:col-span-7">
-          <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-10">
+          <div className="rounded-3xl bg-white p-6 text-ink shadow-soft sm:p-10">
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-lime text-2xl" aria-hidden="true">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-sky-soft text-2xl text-cobalt" aria-hidden="true">
                   ✓
                 </span>
                 <h3 className="display text-4xl md:text-5xl">Message sent</h3>

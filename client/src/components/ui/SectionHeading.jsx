@@ -22,7 +22,7 @@ const SectionHeading = ({ id, title, intro, note, kicker, className = "" }) => {
             <>
               {" "}
               <span className="word" style={{ "--i": words.length }}>
-                <span className="note">{note}</span>
+                <span className="note text-cobalt">{note}</span>
               </span>
             </>
           )}
