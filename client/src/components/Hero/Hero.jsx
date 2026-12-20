@@ -1,123 +1,125 @@
-import { TypeAnimation } from "react-type-animation";
+import { useState } from "react";
 import { Link } from "react-scroll";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
 
-const ROLES = [
-  "Full-stack developer.",
-  2200,
-  "Frontend developer.",
-  2200,
-  "Master’s in AI.",
-  2200,
-];
+const find = (title) => Projects.find((p) => p.title === title);
 
-// Screenshots shown as cards rising out of the arch, from left to right.
-const CARD_TITLES = ["flexflow", "Pygmalion Agency", "e-commerce", "The Good Spot", "AI. Studio"];
-const cards = CARD_TITLES.map((t) => Projects.find((p) => p.title === t)).filter(Boolean);
-const FAN = [
-  { rot: -6, y: 48 },
-  { rot: -3, y: 14 },
-  { rot: 0, y: 0 },
-  { rot: 3, y: 14 },
-  { rot: 6, y: 48 },
-];
+// What I do, each shown with one real project. On wide screens the cards
+// form an accordion: the hovered or focused card widens.
+const AREAS = [
+  {
+    id: "fullstack",
+    label: "Full-stack apps",
+    text: "Web apps with their APIs and databases, built with Next.js, NestJS and Express and shipped with Docker.",
+    project: find("e-commerce"),
+    tone: "bg-lime",
+  },
+  {
+    id: "websites",
+    label: "Client websites",
+    text: "Fast, polished showcase sites for agencies, studios and small businesses.",
+    project: find("Pygmalion Agency"),
+    tone: "bg-sky",
+  },
+  {
+    id: "ai",
+    label: "AI & data",
+    text: "A Master’s in AI: computer vision, deep learning and data preprocessing.",
+    project: find("AI. Studio"),
+    tone: "bg-white",
+  },
+].filter((area) => area.project);
 
 const Hero = () => {
   const reduced = useReducedMotion();
+  const [active, setActive] = useState(AREAS[0]?.id);
   const scrollProps = { smooth: !reduced, duration: 600, offset: -88 };
 
   return (
-    <section
-      id="home"
-      name="home"
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-mist pt-32 md:pt-40"
-    >
-      <div className="page-x relative z-10 flex flex-col items-center text-center">
-        <p
-          className="hero-line badge badge-dot"
-          style={{ "--delay": "0ms" }}
-        >
+    <section id="home" name="home" aria-labelledby="hero-title" className="pb-20 pt-32 md:pb-28 md:pt-40">
+      <div className="page-x">
+        <p className="hero-line kicker" style={{ "--delay": "0ms" }}>
           Full-stack developer in Oran, Algeria
         </p>
-
-        <h1 id="hero-title" className="mt-7 max-w-5xl">
-          <span
-            className="hero-line display block text-[clamp(2.75rem,8vw,6.25rem)] text-ink"
-            style={{ "--delay": "80ms" }}
-          >
-            Hey, I’m Chami Meriem.
-          </span>
-          <span
-            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,8vw,6.25rem)] text-primary"
-            style={{ "--delay": "180ms" }}
-          >
-            {reduced ? "Full-stack developer." : <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} />}
-          </span>
+        <h1
+          id="hero-title"
+          className="hero-line display mt-5 max-w-[17ch] text-[clamp(2.6rem,5.4vw,4.5rem)] lg:max-w-none"
+          style={{ "--delay": "90ms" }}
+        >
+          Hi, I’m Chami Meriem.
+          <br />I build <span className="mark">clean, scalable</span> web apps.
         </h1>
 
-        <p
-          className="hero-line mt-6 max-w-xl text-base leading-relaxed text-ink/65 md:text-lg"
-          style={{ "--delay": "280ms" }}
-        >
-          “Building clean, scalable and modern applications with a strong focus on performance and
-          user experience.”
-        </p>
-
         <div
-          className="hero-line mt-9 flex flex-col items-center gap-6 sm:flex-row sm:gap-8"
-          style={{ "--delay": "380ms" }}
+          className="hero-line mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+          style={{ "--delay": "200ms" }}
         >
-          <div className="flex items-center gap-2">
+          <p className="max-w-md leading-relaxed text-ink/65 md:text-lg">
+            From the first Figma mockup to the API, the database and the production server.
+            10+ projects delivered over 4+ years.
+          </p>
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
             <Link
               to="contact"
               href="#contact"
               {...scrollProps}
-              className={buttonClasses("solid", "px-7 py-3.5")}
+              className={buttonClasses("solid", "group py-2 pl-6 pr-2")}
             >
               Contact me
-            </Link>
-            <Link to="about" href="#about" {...scrollProps} className={buttonClasses("outline", "border-transparent")}>
-              About me
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-3 text-left">
-            <span className="text-sm leading-snug text-ink/65">
-              <span className="block tracking-[0.15em] text-primary" role="img" aria-label="Highly rated, five stars">
-                ★★★★★
+              <span className="arrow-dot group-hover:translate-x-0.5">
+                <FiArrowRight aria-hidden="true" />
               </span>
-              <span className="font-semibold text-ink">10+ projects delivered</span>, 4+ years of experience
-            </span>
+            </Link>
+            <a href="/CHAMI_Meriem_CV.pdf" target="_blank" rel="noopener noreferrer" className={buttonClasses("outline")}>
+              Download CV
+            </a>
           </div>
         </div>
-      </div>
 
-      {/* Arch with project screenshots rising out of it */}
-      <div className="relative mt-16 h-[13rem] sm:h-[17rem] md:mt-20 md:h-[20rem]" aria-hidden="true">
-        <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
-          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[radial-gradient(120%_70%_at_50%_0%,#7d55d6_0%,#6439BF_35%,#3d2385_100%)]" />
-        </div>
-
-        <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">
-          {cards.map((p, i) => (
+        <ul
+          className="hero-line mt-10 flex flex-col gap-3 md:h-[30rem] md:flex-row md:gap-4"
+          style={{ "--delay": "300ms" }}
+        >
+          {AREAS.map(({ id, label, text, project, tone }) => (
             <li
-              key={p.id}
-              className={`hero-card shrink-0 ${i === 0 || i === 4 ? "hidden md:block" : ""}`}
-              style={{ "--i": i }}
+              key={id}
+              data-active={active === id}
+              onMouseEnter={() => setActive(id)}
+              onFocus={() => setActive(id)}
+              className={`group relative min-h-[22rem] overflow-hidden rounded-[1.5rem] border border-ink/[0.06] md:min-h-0 md:rounded-block md:transition-[flex-grow] md:duration-700 md:ease-[cubic-bezier(0.22,1,0.36,1)] ${tone} ${
+                active === id ? "md:flex-[3.2]" : "md:flex-1"
+              }`}
             >
-              <div
-                className="w-[11rem] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_30px_60px_-25px_rgba(30,20,51,0.55)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
-                style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
+              {/* Collapsed label, read bottom to top */}
+              <span
+                aria-hidden="true"
+                className="absolute bottom-7 left-6 hidden rotate-180 text-2xl font-medium tracking-tight transition-opacity duration-300 [writing-mode:vertical-rl] md:block md:group-data-[active=true]:opacity-0"
               >
-                <img
-                  src={p.src[0]}
-                  alt=""
-                  className="aspect-[4/3] w-full object-cover object-top"
-                />
+                {label}
+              </span>
+
+              <div className="relative z-10 flex flex-col p-6 transition-opacity duration-500 md:p-8 md:opacity-0 md:group-data-[active=true]:opacity-100 md:group-data-[active=true]:delay-200">
+                <h2 className="display text-3xl md:text-4xl">{label}</h2>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink/70 md:text-base">{text}</p>
+                <Link
+                  to="projects"
+                  href="#projects"
+                  {...scrollProps}
+                  className="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium"
+                >
+                  <span className="link capitalize">See {project.title}</span>
+                  <FiArrowUpRight aria-hidden="true" />
+                </Link>
               </div>
+
+              <img
+                src={project.src[0]}
+                alt=""
+                className="absolute -bottom-6 -right-8 w-[78%] max-w-[34rem] rounded-2xl border border-ink/10 object-cover object-top shadow-lift transition-[transform,opacity] duration-700 md:w-[62%] md:translate-y-8 md:opacity-0 md:group-data-[active=true]:translate-y-0 md:group-data-[active=true]:opacity-100"
+              />
             </li>
           ))}
         </ul>

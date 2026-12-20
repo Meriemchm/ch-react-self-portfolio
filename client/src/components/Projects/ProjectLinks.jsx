@@ -15,7 +15,7 @@ const ProjectLinks = ({ project }) => {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className={buttonClasses("accent", "!px-4 !py-2 !text-sm")}
+            className={buttonClasses("solid", "!px-4 !py-2 !text-sm")}
           >
             {label}
             <FiArrowUpRight aria-hidden="true" />

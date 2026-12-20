@@ -29,21 +29,21 @@ const ProjectDialog = ({ project, onClose }) => {
       aria-labelledby="project-dialog-title"
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="project-dialog m-auto w-[min(100%-1.5rem,60rem)] max-h-[92svh] overflow-y-auto rounded-3xl border border-ink/10 bg-white p-0 text-ink shadow-[0_40px_120px_-40px_rgba(30,20,51,0.7)]"
+      className="project-dialog m-auto w-[min(100%-1.5rem,60rem)] max-h-[92svh] overflow-y-auto rounded-3xl border border-ink/10 bg-white p-0 text-ink shadow-[0_40px_120px_-40px_rgba(23,22,28,0.5)]"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-ink/10 bg-white/95 px-6 py-4 backdrop-blur md:px-8">
         <p className="badge">{category}</p>
         <button
           type="button"
           onClick={onClose}
-          className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,color] hover:rotate-90 hover:bg-ink hover:text-white"
+          className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,color] hover:rotate-90 hover:bg-lime"
         >
           <FiX aria-hidden="true" size={20} />
           <span className="sr-only">Close project details</span>
         </button>
       </div>
       <div className="px-6 pb-8 pt-6 md:px-8">
-        <h3 id="project-dialog-title" className="display text-5xl capitalize md:text-7xl">
+        <h3 id="project-dialog-title" className="display text-4xl capitalize md:text-6xl">
           {title}
         </h3>
         <div className="mt-6">

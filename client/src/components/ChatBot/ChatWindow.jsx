@@ -64,7 +64,7 @@ const ChatWindow = ({ onClose }) => {
   return (
     <div className="bg-white shadow-xl rounded-lg w-full h-[30rem] md:w-96 md:h-[35rem] flex flex-col overflow-hidden border m-2 md:m-0">
       {/* Header */}
-      <div className="bg-second flex items-center justify-between px-4 py-2">
+      <div className="bg-sky flex items-center justify-between px-4 py-2">
         <div className="flex items-center gap-2">
           <img src={rebot} alt="bot" className="w-10 h-10" />
           <h3 className="font-semibold">Meriem AI Assistant</h3>
@@ -79,7 +79,7 @@ const ChatWindow = ({ onClose }) => {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 p-4 overflow-y-auto bg-mist space-y-4">
+      <div className="flex-1 p-4 overflow-y-auto bg-paper space-y-4">
         {messages.map((msg, index) => (
           <div
             key={index}
@@ -88,7 +88,7 @@ const ChatWindow = ({ onClose }) => {
             }`}
           >
             {msg.from === "bot" && (
-              <div className="rounded-full bg-second p-1">
+              <div className="rounded-full bg-sky p-1">
                 <img src={rebot_img} alt="bot" className="w-6 h-6" />
               </div>
             )}
@@ -97,7 +97,7 @@ const ChatWindow = ({ onClose }) => {
               className={`p-3 rounded-xl text-sm shadow-md max-w-[70%] ${
                 msg.from === "bot"
                   ? "bg-white border text-ink/80"
-                  : "bg-primary text-white"
+                  : "bg-ink text-white"
               }`}
             >
               {msg.text}
@@ -119,7 +119,7 @@ const ChatWindow = ({ onClose }) => {
         />
         <button
           onClick={handleSend}
-          className="bg-primary hover:scale-105 duration-200 text-white p-2 rounded-full"
+          className="bg-ink hover:scale-105 duration-200 text-white p-2 rounded-full"
         >
           <img src={check} alt="check-icon" />
         </button>

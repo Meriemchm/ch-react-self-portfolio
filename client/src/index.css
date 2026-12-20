@@ -4,15 +4,15 @@
 
 @layer base {
   html {
-    @apply bg-mist text-ink font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     font-variant-numeric: lining-nums;
-    font-optical-sizing: auto;
     -webkit-tap-highlight-color: transparent;
   }
 
   /* Never let decorative overflow widen the page on phones: a wider layout
      viewport stretches the fixed navbar past the screen edge. Set on html
-     only, so the window stays the scroller. `hidden` is the fallback for browsers without `overflow: clip` (Safari < 16). */
+     only, so the window stays the scroller. `hidden` is the fallback for
+     browsers without `overflow: clip` (Safari < 16). */
   html {
     overflow-x: hidden;
   }
@@ -23,11 +23,11 @@
   }
 
   ::selection {
-    @apply bg-primary text-white;
+    @apply bg-lime text-ink;
   }
 
   :focus-visible {
-    outline: 2px solid #6439bf;
+    outline: 2px solid #17161c;
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -39,66 +39,78 @@
     @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
   }
 
-  /* Headline type: clean, tight, sentence case. */
+  /* Headline type: clean, light and tight, sentence case. */
   .display {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.032em;
-    line-height: 1;
+    font-family: "Geist", system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
 
-  /* Italic serif accent (second line of a headline, small asides). */
+  /* Italic serif accent (closing phrase of a heading, small asides). */
   .note {
     font-family: "Instrument Serif", Georgia, serif;
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.01em;
-    line-height: 1;
+  }
+
+  /* Lime marker behind a phrase. */
+  .mark {
+    background: linear-gradient(transparent 58%, #e2ec9f 58%, #e2ec9f 92%, transparent 92%);
+    padding: 0 0.08em;
+  }
+
+  /* Small label above a block (sentence case, not tracked caps). */
+  .kicker {
+    @apply text-sm font-medium text-ink/55;
   }
 
   /* Section rhythm: every section uses the same vertical padding. */
   .section {
-    @apply py-24 md:py-32;
+    @apply py-20 md:py-28;
   }
 
-  /* Card: the one surface used for grouped content on light sections. */
+  /* Colour panel: the large rounded block that carries lime or sky. */
+  .panel {
+    @apply rounded-[1.5rem] md:rounded-block;
+  }
+
+  /* Card: white surface for grouped content. */
   .card {
-    @apply rounded-3xl border border-ink/10 bg-white shadow-soft;
+    @apply rounded-3xl border border-ink/[0.07] bg-white shadow-soft;
   }
-  /* Interactive card: lifts and picks up the accent on hover/focus. */
   .card-hover {
-    @apply transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lift;
-  }
-  /* Card on dark (ink) sections. */
-  .card-dark {
-    @apply rounded-3xl border border-white/10 bg-white/[0.04];
+    @apply transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-lift;
   }
 
   /* Chip: technologies and skills. */
   .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-sm font-medium text-ink/80;
-  }
-  .chip-dark {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-sm font-medium text-white/80;
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1 text-sm text-ink/75;
   }
 
-  /* Badge: a short status or category in the accent colour. */
+  /* Badge: a category or status on a lime fill. */
   .badge {
-    @apply inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary md:text-sm;
+    @apply inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink md:text-sm;
   }
   .badge-dot::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-primary;
+    @apply h-1.5 w-1.5 rounded-full bg-ink;
   }
 
-  /* Text link with an accent underline. */
+  /* Text link with an underline that turns lime. */
   .link {
-    @apply underline decoration-primary/40 decoration-2 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary;
+    @apply underline decoration-ink/25 decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
   }
 
   /* Round icon holder (services, skills). */
   .icon-dot {
-    @apply grid place-items-center rounded-full bg-second text-primary transition-colors duration-300;
+    @apply grid place-items-center rounded-full bg-sky text-ink transition-colors duration-300;
+  }
+
+  /* Round arrow button used at the end of actions and cards. */
+  .arrow-dot {
+    @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink transition-transform duration-300;
   }
 
   .sr-only-focusable:not(:focus) {
@@ -189,26 +201,6 @@
     transform: none;
   }
 }
-@keyframes card-rise {
-  from {
-    opacity: 0;
-    transform: translateY(120px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes arch-rise {
-  from {
-    transform: translateY(30%);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -257,13 +249,6 @@
   animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--delay, 0ms);
 }
-.hero-card {
-  animation: card-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 500ms);
-}
-.hero-arch {
-  animation: arch-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
 .spin-slow {
   animation: spin 22s linear infinite;
 }
@@ -280,7 +265,7 @@
   animation: dialog-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .project-dialog::backdrop {
-  background: rgb(30 20 51 / 0.6);
+  background: rgb(23 22 28 / 0.45);
   backdrop-filter: blur(4px);
 }
 .menu-item-in {
@@ -309,7 +294,7 @@
   margin-top: 0.75rem;
 }
 .project-carousel .slick-dots li button:before {
-  color: #6439bf;
+  color: #17161c;
   font-size: 10px;
 }
 .project-carousel .slick-prev,
@@ -319,7 +304,7 @@
   height: 40px;
   border-radius: 9999px;
   background: #fff;
-  box-shadow: 0 0 0 1px rgb(30 20 51 / 0.12), 0 8px 20px -10px rgb(30 20 51 / 0.4);
+  box-shadow: 0 0 0 1px rgb(23 22 28 / 0.1), 0 8px 20px -10px rgb(23 22 28 / 0.35);
 }
 .project-carousel .slick-prev {
   left: 12px;
@@ -329,7 +314,7 @@
 }
 .project-carousel .slick-prev:before,
 .project-carousel .slick-next:before {
-  color: #1e1433;
+  color: #17161c;
   opacity: 1;
   font-size: 22px;
 }
@@ -340,18 +325,18 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f3fe;
+  background: #f7f7f3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e7d8fd;
+  background: #bfd2f5;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6439bf;
+  background: #17161c;
 }
 
 input:-webkit-autofill,
 textarea:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
-  -webkit-text-fill-color: #1e1433 !important;
+  -webkit-text-fill-color: #17161c !important;
 }

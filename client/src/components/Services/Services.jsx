@@ -3,7 +3,7 @@ import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 
 const Services = () => (
-  <section id="services" name="services" aria-labelledby="services-title" className="section bg-second">
+  <section id="services" name="services" aria-labelledby="services-title" className="section">
     <div className="page-x">
       <SectionHeading
         id="services-title"
@@ -18,13 +18,13 @@ const Services = () => (
             as="li"
             key={id}
             delay={i * 100}
-            className="card card-hover group flex min-h-[19rem] flex-col justify-between p-7"
+            className="card card-hover group flex min-h-[18rem] flex-col justify-between p-7 transition-colors hover:bg-lime"
           >
-            <span className="icon-dot h-14 w-14 group-hover:bg-primary group-hover:text-white [&_svg]:h-6 [&_svg]:w-6">
+            <span className="icon-dot h-12 w-12 group-hover:bg-white [&_svg]:h-5 [&_svg]:w-5">
               {src}
             </span>
             <div>
-              <h3 className="display text-[2rem]">{title.trim()}</h3>
+              <h3 className="display text-2xl">{title.trim()}</h3>
               <p className="mt-3 leading-relaxed text-ink/70">{description}</p>
             </div>
           </Reveal>
