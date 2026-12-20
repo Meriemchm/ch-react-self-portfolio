@@ -1,8 +1,8 @@
 import { Links } from "../../Data/Links";
 
 const tones = {
-  dark: "border-ink/10 bg-white text-ink hover:border-cobalt hover:bg-cobalt hover:text-white",
-  light: "border-white/30 text-white hover:border-white hover:bg-white hover:text-cobalt",
+  dark: "border-ink/10 bg-white text-ink hover:border-navy hover:bg-navy hover:text-white",
+  light: "border-white/30 text-white hover:border-white hover:bg-white hover:text-navy",
 };
 
 const SocialLinks = ({ tone = "dark", className = "" }) => (

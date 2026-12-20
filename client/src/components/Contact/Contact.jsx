@@ -58,7 +58,7 @@ const Contact = () => {
       className="py-4 md:py-6"
     >
       <div className="page-x">
-      <div className="panel grid gap-12 bg-cobalt px-6 text-white py-14 sm:px-10 md:px-14 md:py-20 lg:grid-cols-12 lg:gap-10">
+      <div className="panel grid gap-12 bg-navy px-6 text-white py-14 sm:px-10 md:px-14 md:py-20 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
           <p className="kicker text-white/70">Contact</p>
           <h2 id="contact-title" className="display mt-4 text-[2.75rem] sm:text-6xl lg:text-7xl">
@@ -86,7 +86,7 @@ const Contact = () => {
           <div className="rounded-3xl bg-white p-6 text-ink shadow-soft sm:p-10">
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-sky-soft text-2xl text-cobalt" aria-hidden="true">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-lime text-2xl text-navy" aria-hidden="true">
                   ✓
                 </span>
                 <h3 className="display text-4xl md:text-5xl">Message sent</h3>

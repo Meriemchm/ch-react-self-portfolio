@@ -1,20 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 // "Airmail" design system, see DESIGN_SYSTEM.md.
-// Three colours on cream paper, all from the same blue family:
-//   ink    - deep navy: text and main buttons
-//   cobalt - the accent: italic headline lines, active states, Contact panel
-//   sky    - light blue fills (sky.soft is its paler tint)
-// paper is the page background and white the card surface. Use opacity
-// (ink/60, cobalt/10, ...) for every other shade; do not add new hues.
+// Black ink plus three colours on warm white paper:
+//   ink   - black: text and main buttons
+//   navy  - dark blue accent: italic headline lines, numbers, active nav
+//           item, Contact panel
+//   sky   - light blue fills: hero arch, tabs, services line
+//   lime  - light green fills: About panel, badges, icon holders
+// White is the card surface. Use opacity (ink/60, navy/10, ...) for every
+// other shade; do not add new hues.
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#1B2748",
-        cobalt: "#2D5BC0",
-        sky: { DEFAULT: "#B9CEEA", soft: "#E1E9F5" },
-        paper: "#F4EFE6",
+        ink: "#111111",
+        navy: "#364C84",
+        sky: "#95B1EE",
+        lime: "#E7F1A8",
+        paper: "#FFFDF5",
       },
       fontFamily: {
         display: ['"Geist"', "system-ui", "sans-serif"],
@@ -28,8 +31,8 @@ export default {
         block: "2rem",
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(27,39,72,0.04), 0 18px 40px -28px rgba(27,39,72,0.3)",
-        lift: "0 1px 2px rgba(27,39,72,0.05), 0 30px 60px -30px rgba(27,39,72,0.4)",
+        soft: "0 1px 2px rgba(17,17,17,0.04), 0 18px 40px -28px rgba(17,17,17,0.3)",
+        lift: "0 1px 2px rgba(17,17,17,0.05), 0 30px 60px -30px rgba(17,17,17,0.4)",
       },
     },
   },

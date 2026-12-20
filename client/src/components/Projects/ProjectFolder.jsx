@@ -4,7 +4,7 @@ import TechBadges from "../ui/TechBadges";
 import ProjectLinks from "./ProjectLinks";
 
 // Panel colour per tab, cycled; the active tab takes the panel's colour.
-const TONES = ["bg-sky-soft", "bg-sky", "bg-white"];
+const TONES = ["bg-lime", "bg-sky", "bg-white"];
 
 // Featured projects as a folder: one tab per project, the open tab's
 // content in the panel below. Follows the WAI-ARIA tabs pattern
