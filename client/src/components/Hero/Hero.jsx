@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { BulldogClip, StarSticker, WireClip } from "../ui/Stationery";
+import { CoatedClip, MetalStar, PuffyHeart, SewButton } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -26,42 +26,36 @@ const FAN = [
 ];
 
 
-// Scrapbook dressing per card, like clipped photos: which clip, where on the
-// top edge, its tilt, and an optional star sticker on a corner. Cards 0 and 4
-// only show from md up.
-const WIRE = "-top-9 w-9 md:-top-12 md:w-12";
-const BULLDOG = "-top-6 w-12 md:-top-8 md:w-16";
+// Scrapbook dressing per card, like pastel clipped notes: a sheet of paper
+// behind the card (offset and tilted), a coated clip on the top edge and one
+// small charm on a corner. Cards 0 and 4 only show from md up.
 const DRESSING = [
-  { Clip: WireClip, size: WIRE, left: "50%", rot: -4 },
-  { Clip: BulldogClip, size: BULLDOG, left: "68%", rot: 7, star: "-bottom-3 -left-3 w-7 md:w-9 -rotate-12" },
-  { Clip: WireClip, size: WIRE, left: "50%", rot: 0 },
-  { Clip: BulldogClip, size: BULLDOG, left: "30%", rot: -6, star: "-right-3 -top-3 w-6 md:w-8 rotate-12" },
-  { Clip: WireClip, size: WIRE, left: "46%", rot: 5 },
+  { paper: "paper-gingham", shift: "translate(-12px, 10px) rotate(-4deg)", clip: "sky", charm: <MetalStar />, at: "-bottom-3 -left-3 w-7 md:w-9" },
+  { paper: "bg-lime", shift: "translate(12px, 10px) rotate(3deg)", clip: "navy", charm: <SewButton tone="sky" />, at: "-right-3 -top-3 w-7 md:w-9" },
+  { paper: "paper-gingham-lime", shift: "translate(-12px, 12px) rotate(-3deg)", clip: "cream", charm: <PuffyHeart tone="cream" />, at: "-bottom-3 -left-4 w-8 md:w-10" },
+  { paper: "bg-sky/70", shift: "translate(12px, 8px) rotate(4deg)", clip: "lime", charm: <SewButton tone="navy" />, at: "-bottom-3 -right-3 w-7 md:w-9" },
+  { paper: "paper-gingham", shift: "translate(-10px, 10px) rotate(-3deg)", clip: "sky", charm: <MetalStar />, at: "-right-3 -top-3 w-7 md:w-9" },
 ];
 
+// Clip and charm drop in after the card rises.
+const Dropped = ({ className, i, children }) => (
+  <span className={`absolute z-10 ${className}`}>
+    <span className="fastener-in block [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.16))]" style={{ "--i": i }}>
+      {children}
+    </span>
+  </span>
+);
+
 const CardDressing = ({ i }) => {
-  const { Clip, size, left, rot, star } = DRESSING[i];
+  const { clip, charm, at } = DRESSING[i];
   return (
     <>
-      {/* Clip holding the card, dropped in after it rises */}
-      <span className={`absolute z-10 ${size}`} style={{ left, transform: `translateX(-50%) rotate(${rot}deg)` }}>
-        <span
-          className="fastener-in block [filter:drop-shadow(0_3px_4px_rgba(17,17,17,0.18))]"
-          style={{ "--i": i }}
-        >
-          <Clip className="w-full" />
-        </span>
-      </span>
-      {star && (
-        <span className={`absolute z-10 ${star}`}>
-          <span
-            className="fastener-in block [filter:drop-shadow(0_2px_2px_rgba(17,17,17,0.18))]"
-            style={{ "--i": i + 1 }}
-          >
-            <StarSticker className="w-full" />
-          </span>
-        </span>
-      )}
+      <Dropped i={i} className="-top-5 left-1/2 w-12 -translate-x-1/2 md:-top-7 md:w-16">
+        <CoatedClip tone={clip} className="w-full" />
+      </Dropped>
+      <Dropped i={i + 1} className={at}>
+        <span className="block [&>svg]:w-full">{charm}</span>
+      </Dropped>
     </>
   );
 };
@@ -154,7 +148,12 @@ const Hero = () => {
                 className="relative"
                 style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
               >
-                <div className="w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]">
+                {/* Sheet of paper behind the card */}
+                <div
+                  className={`absolute inset-0 rounded-xl ${DRESSING[i].paper}`}
+                  style={{ transform: DRESSING[i].shift }}
+                />
+                <div className="relative w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]">
                   <img
                     src={p.src[0]}
                     alt=""
