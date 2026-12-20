@@ -29,12 +29,12 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
 
 | Section    | Colour                                                    |
 | ---------- | --------------------------------------------------------- |
-| Hero       | Accordion cards: lime, sky, white                         |
+| Hero       | Lime badge; periwinkle arch with fanned project cards     |
 | About      | Lime panel                                                |
 | Experience | Paper; the current job's dot and the year badges are lime |
-| Skills     | White cards with sky icon holders                         |
-| Services   | White cards that fill with lime on hover                  |
-| Projects   | Sky frames; folders alternate lime and sky                |
+| Skills     | Stacked numbered rows with lime/sky number tabs           |
+| Services   | Staggered white cards with lime/sky pill titles on a sky line |
+| Projects   | Arc text intro; tabbed folder (lime/sky/white); archive folders |
 | Contact    | Sky panel with a white form card                          |
 | Footer     | Paper                                                     |
 
@@ -45,7 +45,7 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
   - `.kicker` is a small sentence-case label above a block. Do not use tracked capitals.
 - **Instrument Serif italic** (`.note`) is used only for the closing phrase of a
   heading ("Skills *my toolbox*") and for short asides.
-- `.mark` puts a lime marker behind a phrase. Use it once per page, in the hero.
+- `.mark` puts a lime marker behind a phrase. Use it at most once per page.
 - Section titles always use `SectionHeading`.
 
 ## Components
@@ -74,8 +74,15 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
 
 ## Motion
 
-- The hero runs one entrance sequence. Its cards widen on hover or focus.
+- The hero runs one entrance sequence: text, then the arch and its cards.
 - Headings reveal word by word.
 - Content fades up once as it scrolls into view.
-- Project folders fly up and straighten on hover.
+- Project folders fly up and straighten on hover. The services line and the
+  timeline draw themselves; the projects arc text drifts.
 - Every animation is turned off under `prefers-reduced-motion`.
+
+## Adapting outside inspiration
+
+When a reference from another site is used, take its layout and interaction,
+then rebuild it with these tokens and components. Never adopt its colours or
+fonts.
