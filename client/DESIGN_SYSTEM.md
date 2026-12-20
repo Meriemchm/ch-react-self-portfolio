@@ -38,7 +38,7 @@ Colour is an accent, never a large flat block.
 
 | Where              | What                                                        |
 | ------------------ | ----------------------------------------------------------- |
-| Hero               | Name in `navy`, italic line in black, sky arch fading into the page. Each screenshot card is pinned by a realistic black binder clip (`assets/Images/binder-clip.webp`, public domain CC0 from OpenClipart via freesvg.org) that drops in after the cards rise |
+| Hero               | Name in `navy`, italic line in black, sky arch fading into the page. Each screenshot card is pinned by realistic gold stationery cut-outs (`assets/Images/clips/`: wire binder clip, T clip, paper clip, safety pin) that drop in after the cards rise |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
 | Skills             | Folder with one tab per group; the skills are stacked, tilted swatch pills. Like the Services stamps, they rest in one muted pale-sky tint and reveal their colour on hover (soft navy, lime, sky, pale sky, white gradients; navy text, no black). Touch screens show the colours straight away |

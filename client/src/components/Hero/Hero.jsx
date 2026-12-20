@@ -3,8 +3,10 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-// Realistic binder clip, public domain (CC0) from OpenClipart via freesvg.org.
-import binderClip from "../../assets/Images/binder-clip.webp";
+import paperClip from "../../assets/Images/clips/paper-clip.webp";
+import safetyPin from "../../assets/Images/clips/safety-pin.webp";
+import tClip from "../../assets/Images/clips/t-clip.webp";
+import wireBinder from "../../assets/Images/clips/wire-binder.webp";
 
 const ROLES = [
   "Full-stack developer.",
@@ -26,6 +28,32 @@ const FAN = [
   { rot: 6, y: 48 },
 ];
 
+
+// Gold stationery pinning each card: a clip on the top edge, and a safety pin
+// on the centre card. Cards 0 and 4 only show from md up.
+const CLIPS = [
+  { src: wireBinder, at: "-top-[2.1rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.5rem] md:w-12" },
+  { src: tClip, at: "-top-[0.7rem] left-1/2 w-14 -translate-x-1/2 md:-top-[0.8rem] md:w-16" },
+  {
+    src: wireBinder,
+    at: "-top-[2.1rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.5rem] md:w-12",
+    pin: "-bottom-4 -left-6 w-14 -rotate-12 md:w-16",
+  },
+  { src: paperClip, at: "-top-[1rem] left-[28%] w-5 -rotate-6 md:-top-[1.2rem] md:w-6" },
+  { src: tClip, at: "-top-[0.7rem] left-1/2 w-14 -translate-x-1/2 md:-top-[0.8rem] md:w-16" },
+];
+
+// A piece of stationery that drops in after the card rises.
+const Fastener = ({ src, at, i }) => (
+  <span className={`absolute z-10 ${at}`}>
+    <img
+      src={src}
+      alt=""
+      className="fastener-in block w-full [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.22))]"
+      style={{ "--i": i }}
+    />
+  </span>
+);
 
 const Hero = () => {
   const reduced = useReducedMotion();
@@ -122,17 +150,8 @@ const Hero = () => {
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />
                 </div>
-                {/* A binder clip pins each card, dropping in after it rises. */}
-                <span className="absolute -top-[2.6rem] left-1/2 z-10 w-11 -translate-x-1/2 md:-top-[3.4rem] md:w-14">
-                  <img
-                    src={binderClip}
-                    alt=""
-                    width="220"
-                    height="301"
-                    className="fastener-in block w-full [filter:drop-shadow(0_4px_4px_rgba(17,17,17,0.25))]"
-                    style={{ "--i": i }}
-                  />
-                </span>
+                <Fastener src={CLIPS[i].src} at={CLIPS[i].at} i={i} />
+                {CLIPS[i].pin && <Fastener src={safetyPin} at={CLIPS[i].pin} i={i + 1} />}
               </div>
             </li>
           ))}
