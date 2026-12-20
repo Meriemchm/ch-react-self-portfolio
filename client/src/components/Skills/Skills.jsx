@@ -52,7 +52,7 @@ const SkillFolder = () => {
       <div
         role="tablist"
         aria-label="Skill groups"
-        className="no-scrollbar relative z-[2] flex items-end overflow-x-auto pr-8"
+        className="no-scrollbar relative z-[2] -mb-px flex items-end overflow-x-auto pr-8"
       >
         {groups.map((g, i) => {
           const selected = i === index;
@@ -90,14 +90,10 @@ const SkillFolder = () => {
           className="folder-front grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14"
         >
           <div key={`text-${group.id}`} className="folder-in lg:col-span-5">
-            <span className="display text-sm text-navy">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+  
             <h3 className="display mt-2 text-4xl md:text-6xl">{group.label}</h3>
             <p className="note mt-2 text-2xl text-navy">{group.note}</p>
-            <p className="mt-6 text-sm text-ink/55">
-              {group.items.length} tools
-            </p>
+  
           </div>
 
           <ul

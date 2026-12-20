@@ -391,6 +391,7 @@
   --tab-bg: #e8eefc; /* sky #95b1ee, softened on paper */
   position: relative;
   margin-right: 1.4rem;
+  margin-bottom: 1px; /* closed tabs stop above the sheet's top border */
   background-color: var(--tab-bg);
   border: 1px solid rgb(17 17 17 / 0.08);
   border-right: 0;
@@ -400,7 +401,7 @@
 }
 .folder-tab[aria-selected="true"] {
   --tab-bg: #ffffff;
-  margin-bottom: -1px; /* covers the back sheet's top border: tab and sheet are one shape */
+  margin-bottom: 0; /* the tab row overlaps the sheet by 1px, so the open tab covers its top border */
 }
 .folder-tab-shoulder {
   position: absolute;
