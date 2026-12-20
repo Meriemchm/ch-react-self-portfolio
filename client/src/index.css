@@ -4,13 +4,14 @@
 
 @layer base {
   html {
-    @apply bg-six text-black font-sans antialiased;
+    @apply bg-six text-ink font-sans antialiased;
     font-variant-numeric: lining-nums;
+    font-optical-sizing: auto;
     -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
-    @apply bg-third text-black;
+    @apply bg-third text-ink;
   }
 
   :focus-visible {
@@ -26,6 +27,31 @@
     @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
   }
 
+  /* Heavy condensed display type (Bricolage Grotesque, wdth 75). */
+  .display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.88;
+  }
+
+  /* Hand-written note. */
+  .note {
+    @apply font-script text-coral;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  /* Faint grid paper. */
+  .grid-paper {
+    background-image:
+      linear-gradient(rgba(100, 57, 191, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(100, 57, 191, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
   /* Row of half circles drawn above a section, in the section's colour. */
   .scallop-top {
     position: relative;
@@ -37,13 +63,24 @@
     right: 0;
     top: -23px;
     height: 24px;
-    background-image: radial-gradient(
-      circle at 24px 24px,
-      var(--scallop-color) 23.5px,
-      transparent 24px
-    );
+    background-image: radial-gradient(circle at 24px 24px, var(--scallop-color) 23.5px, transparent 24px);
     background-size: 48px 24px;
     background-repeat: repeat-x;
+    pointer-events: none;
+  }
+
+  /* Strip of translucent tape stuck across the top of a card. */
+  .tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 112px;
+    height: 30px;
+    transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+    background: rgba(233, 247, 158, 0.75);
+    border-left: 2px dashed rgba(30, 20, 51, 0.08);
+    border-right: 2px dashed rgba(30, 20, 51, 0.08);
+    box-shadow: 0 1px 2px rgba(30, 20, 51, 0.12);
     pointer-events: none;
   }
 
@@ -54,8 +91,8 @@
 
 /* ---------- Motion ---------- */
 
-/* Scroll reveal: content is visible by default and only hidden once JS
-   has confirmed motion is allowed, so nothing is lost without JS. */
+/* Scroll reveal: content is visible by default and only hidden once JS has
+   confirmed motion is allowed (html.reveal-ready), so nothing is lost. */
 .reveal-ready .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -69,11 +106,76 @@
   transform: none;
 }
 
-/* Hero entrance: one orchestrated sequence on page load. */
+/* Documents fly up from below, rotated, then settle. */
+.reveal-ready .reveal.reveal-doc {
+  transform: translateY(160px) rotate(var(--from-rot, 9deg)) scale(0.94);
+  transition:
+    opacity 0.7s ease-out,
+    transform 1s cubic-bezier(0.34, 1.4, 0.5, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready .reveal.reveal-doc.is-visible {
+  transform: none;
+}
+
+/* Skill stickers pop in. */
+.reveal-ready .reveal .pop {
+  opacity: 0;
+  transform: scale(0.6) rotate(-10deg);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.55s cubic-bezier(0.34, 1.6, 0.5, 1);
+  transition-delay: calc(var(--i, 0) * 45ms + 150ms);
+}
+.reveal-ready .reveal.is-visible .pop {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headings: each word slides up from behind a mask. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.word > span {
+  display: inline-block;
+}
+.reveal-ready .reveal .word > span {
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-ready .reveal.is-visible .word > span {
+  transform: none;
+}
+
+/* Timeline line draws downwards. */
+.reveal-ready .reveal .draw-y {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.reveal-ready .reveal.is-visible .draw-y {
+  transform: none;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
     transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes letter-up {
+  from {
+    opacity: 0;
+    transform: translateY(70%) rotate(8deg);
   }
   to {
     opacity: 1;
@@ -88,16 +190,6 @@
     transform: translate(-50%, 0);
   }
 }
-@keyframes arch-rise {
-  from {
-    opacity: 0;
-    transform: translateY(48px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -106,7 +198,7 @@
     opacity: 1;
   }
 }
-@keyframes blob-turn {
+@keyframes spin {
   to {
     transform: rotate(360deg);
   }
@@ -114,6 +206,15 @@
 @keyframes float-y {
   50% {
     transform: translateY(-10px) rotate(8deg);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(var(--rot, -8deg));
+  }
+  50% {
+    transform: rotate(calc(var(--rot, -8deg) + 6deg));
   }
 }
 @keyframes marquee {
@@ -124,7 +225,7 @@
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: translateY(40px) rotate(-2deg) scale(0.97);
   }
   to {
     opacity: 1;
@@ -146,17 +247,22 @@
   animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--delay, 0ms);
 }
+.hero-letter {
+  display: inline-block;
+  animation: letter-up 0.8s cubic-bezier(0.34, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 150ms);
+}
 .hero-sun {
   animation: sun-rise 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
-.hero-arch {
-  animation: arch-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-}
 .hero-side {
-  animation: fade-in 1.2s ease-out 0.6s both;
+  animation: fade-in 1.2s ease-out 0.8s both;
 }
-.about-blob {
-  animation: blob-turn 40s linear infinite;
+.spin-slow {
+  animation: spin 22s linear infinite;
+}
+.wiggle {
+  animation: wiggle 4s ease-in-out infinite;
 }
 .about-plus {
   animation: float-y 5s ease-in-out infinite;
@@ -168,10 +274,10 @@
   animation-play-state: paused;
 }
 .project-dialog[open] {
-  animation: dialog-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dialog-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .project-dialog::backdrop {
-  background: rgb(0 0 0 / 0.6);
+  background: rgb(30 20 51 / 0.6);
   backdrop-filter: blur(4px);
 }
 .menu-item-in {
@@ -188,7 +294,8 @@
     transition-duration: 0.01ms !important;
   }
   .marquee-track,
-  .about-blob,
+  .spin-slow,
+  .wiggle,
   .about-plus {
     animation: none !important;
   }
@@ -209,8 +316,8 @@
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  background: #fff;
-  box-shadow: 0 0 0 1px #000;
+  background: #fbf5ec;
+  box-shadow: 0 0 0 1.5px #1e1433;
 }
 .project-carousel .slick-prev {
   left: 12px;
@@ -220,7 +327,7 @@
 }
 .project-carousel .slick-prev:before,
 .project-carousel .slick-next:before {
-  color: #000;
+  color: #1e1433;
   opacity: 1;
   font-size: 22px;
 }
@@ -231,7 +338,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f2f2;
+  background: #f3e9da;
 }
 ::-webkit-scrollbar-thumb {
   background: #e7d8fd;
@@ -244,5 +351,5 @@
 input:-webkit-autofill,
 textarea:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
-  -webkit-text-fill-color: #000 !important;
+  -webkit-text-fill-color: #1e1433 !important;
 }

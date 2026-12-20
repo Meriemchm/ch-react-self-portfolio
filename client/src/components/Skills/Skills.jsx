@@ -1,41 +1,49 @@
-import { Techs } from "../../Data/Techs";
+import { SkillGroups } from "../../Data/Techs";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 
-const GROUPS = [
-  { type: "programming languages", label: "Languages" },
-  { type: "framework", label: "Frameworks" },
-  { type: "database & backend", label: "Databases and backend" },
-  { type: "others", label: "Tools and deployment" },
-];
+// Rotations used for the stickers, cycled so the board looks hand-placed.
+const TILTS = [-3, 2, -1.5, 3, -2.5, 1.5, 0];
 
 const Skills = () => (
-  <section id="skills" name="skills" aria-labelledby="skills-title" className="bg-six py-24 md:py-32">
+  <section id="skills" name="skills" aria-labelledby="skills-title" className="grid-paper bg-six py-24 md:py-32">
     <div className="page-x">
       <SectionHeading
         id="skills-title"
         title="Skills"
-        intro="The tools I use from the first mockup to the production server."
+        note="my toolbox"
+        intro="From the first Figma mockup to the API, the database and the production server."
       />
 
-      <div className="mt-16 border-t border-black/15">
-        {GROUPS.map(({ type, label }, i) => (
+      <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SkillGroups.map(({ id, label, note, items }, g) => (
           <Reveal
-            key={type}
-            delay={i * 60}
-            className="grid gap-6 border-b border-black/15 py-8 md:grid-cols-12 md:gap-8 md:py-10"
+            key={id}
+            delay={g * 90}
+            className={`relative rounded-[1.75rem] border-2 border-ink bg-white p-6 shadow-sticker md:p-7 ${
+              id === "backend" ? "lg:row-span-2" : ""
+            }`}
           >
-            <h3 className="text-lg font-semibold md:col-span-3 md:pt-4">{label}</h3>
-            <ul className="flex flex-wrap gap-x-6 gap-y-5 md:col-span-9">
-              {Techs.filter((t) => t.type === type).map(({ id, title, child, style }) => (
-                <li key={id} className="group flex w-[6.5rem] flex-col items-center gap-3 text-center">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="display text-3xl">{label}</h3>
+              <span className="note -rotate-3 text-2xl">{note}</span>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {items.map(({ title, icon: Icon }, i) => (
+                <li
+                  key={title}
+                  className="pop"
+                  style={{ "--i": i }}
+                >
                   <span
-                    className={`grid h-16 w-16 place-items-center rounded-full transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-8deg] [&_svg]:h-7 [&_svg]:w-7 ${style}`}
-                    aria-hidden="true"
+                    className="group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-six py-1.5 pl-1.5 pr-4 text-sm font-semibold transition-[transform,background-color] duration-300 hover:!rotate-0 hover:bg-third"
+                    style={{ transform: `rotate(${TILTS[(i + g) % TILTS.length]}deg)` }}
                   >
-                    {child}
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-six transition-colors duration-300 group-hover:bg-primary">
+                      <Icon aria-hidden="true" size={16} />
+                    </span>
+                    {title}
                   </span>
-                  <span className="text-sm font-medium capitalize">{title}</span>
                 </li>
               ))}
             </ul>

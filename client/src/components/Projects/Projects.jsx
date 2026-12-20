@@ -2,7 +2,6 @@ import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { MenuItem } from "../../Data/MenuItem";
 import { Projects as ProjectData } from "../../Data/Projects";
-import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
 import ProjectDialog from "./ProjectDialog";
 import ProjectFeature from "./ProjectFeature";
@@ -30,6 +29,7 @@ const Projects = () => {
         <SectionHeading
           id="projects-title"
           title="Projects"
+          note="selected work"
           intro="Client websites, full-stack platforms and APIs. Open any project for screenshots and links."
         />
 
@@ -39,19 +39,21 @@ const Projects = () => {
           ))}
         </div>
 
-        <Reveal className="mt-28 md:mt-36">
-          <h3 className="mb-8 font-display text-3xl md:text-4xl">More projects</h3>
-          <ProjectIndex projects={others} onOpen={setSelected} />
-        </Reveal>
+        <div className="mt-28 md:mt-40">
+          <SectionHeading title="More projects" note="from the archive" />
+          <div className="mt-16">
+            <ProjectIndex projects={others} onOpen={setSelected} />
+          </div>
+        </div>
 
         <a
           href="https://github.com/Meriemchm"
           target="_blank"
           rel="noreferrer"
-          className="group mt-12 inline-flex items-center gap-3 text-lg font-semibold"
+          className="group mt-20 inline-flex items-center gap-3 text-lg font-semibold"
         >
           <FaGithub size={28} aria-hidden="true" />
-          <span className="underline decoration-primary decoration-2 underline-offset-4 group-hover:text-primary">
+          <span className="underline decoration-coral decoration-2 underline-offset-4 group-hover:text-primary">
             More on my GitHub
           </span>
         </a>

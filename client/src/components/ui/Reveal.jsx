@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 
-// Fades its content in once it scrolls into view. Visibility is driven by
-// CSS (.reveal / .is-visible), and only applies when <html> has
-// .reveal-ready, which main.jsx sets when reduced motion is off.
-const Reveal = ({ as: Tag = "div", delay = 0, className = "", children, ...props }) => {
+// Animates its content in once it scrolls into view. Visibility is driven by
+// CSS (.reveal / .is-visible) and only applies when <html> has .reveal-ready,
+// which main.jsx sets when reduced motion is off.
+// variant "up" (default) fades and rises; "doc" flies up rotated and settles.
+const Reveal = ({ as: Tag = "div", delay = 0, variant = "up", className = "", style, children, ...props }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -20,7 +21,7 @@ const Reveal = ({ as: Tag = "div", delay = 0, className = "", children, ...props
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -29,8 +30,8 @@ const Reveal = ({ as: Tag = "div", delay = 0, className = "", children, ...props
   return (
     <Tag
       ref={ref}
-      className={`reveal ${className}`}
-      style={delay ? { "--reveal-delay": `${delay}ms` } : undefined}
+      className={`reveal ${variant === "doc" ? "reveal-doc" : ""} ${className}`}
+      style={{ ...(delay ? { "--reveal-delay": `${delay}ms` } : null), ...style }}
       {...props}
     >
       {children}
