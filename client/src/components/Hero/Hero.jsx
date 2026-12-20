@@ -64,7 +64,7 @@ const Hero = () => {
       id="home"
       name="home"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pt-32 md:pt-40"
+      className="relative overflow-x-clip pt-32 md:pt-40"
     >
       <div className="page-x relative z-10 flex flex-col items-center text-center">
         {/* <p
@@ -128,9 +128,14 @@ const Hero = () => {
 
       {/* Arch with project screenshots rising out of it */}
       <div className="relative mt-16 h-[13rem] sm:h-[17rem] md:mt-20 md:h-[20rem]" aria-hidden="true">
-        <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
-          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#95b1ee_0%,#c7d6f6_45%,#fffdf5_92%)]" />
+        {/* The arch is clipped to this box; the cards' shadows are not */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
+            <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#95b1ee_0%,#c7d6f6_45%,#fffdf5_92%)]" />
+          </div>
         </div>
+        {/* Fades the arch into the paper so the band below never cuts it off */}
+        <div className="absolute inset-x-0 -bottom-px h-24 bg-gradient-to-b from-paper/0 to-paper md:h-32" />
 
         <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">
           {cards.map((p, i) => (
