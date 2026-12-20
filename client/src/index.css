@@ -67,8 +67,10 @@
   }
 
   /* Section rhythm: every section uses the same vertical padding. */
+  /* Every section uses the same vertical padding, so the gap between any two
+     sections (bottom of one plus top of the next) is always the same. */
   .section {
-    @apply py-20 md:py-28;
+    @apply py-12 md:py-20;
   }
 
   /* Colour panel: the large rounded block that carries sky or navy. */

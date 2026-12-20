@@ -7,7 +7,7 @@ import Reveal from "../ui/Reveal";
 import SocialLinks from "../ui/SocialLinks";
 
 const About = () => (
-  <section id="about" name="about" aria-labelledby="about-title" className="py-4 md:py-6">
+  <section id="about" name="about" aria-labelledby="about-title" className="section">
     <div className="page-x">
       <div className="stamp stamp-lg relative px-8 py-16 sm:px-12 md:px-16 md:py-24">
         <span aria-hidden="true" className="stamp-clip">

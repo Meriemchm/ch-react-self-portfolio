@@ -11,7 +11,7 @@ import SocialLinks from "../ui/SocialLinks";
 const FORM_ENDPOINT = "https://formspree.io/f/xojpavnj";
 
 const fieldClasses =
-  "w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
+  "w-full rounded-2xl resize-none border border-ink/10 bg-white px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
   "focus:border-ink/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky/60 disabled:opacity-50 aria-[invalid=true]:border-red-600";
 
 const Contact = () => {
@@ -55,7 +55,7 @@ const Contact = () => {
       id="contact"
       name="contact"
       aria-labelledby="contact-title"
-      className="py-4 md:py-6"
+      className="section"
     >
       <div className="page-x">
       <div className="stamp stamp-lg relative grid gap-12 px-8 py-16 sm:px-12 md:px-16 md:py-20 lg:grid-cols-12 lg:gap-10">
@@ -117,7 +117,7 @@ const Contact = () => {
                         {label}
                       </label>
                       {categorie === "textarea" ? (
-                        <textarea rows={5} className="resize-y" {...common} />
+                        <textarea rows={5} className="resize-none" {...common} />
                       ) : (
                         <input type={type} autoComplete={autoComplete} {...common} />
                       )}
