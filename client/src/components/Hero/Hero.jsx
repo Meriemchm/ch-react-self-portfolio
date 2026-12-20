@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { BinderClip } from "../ui/Stationery";
+import { BulldogClip, StarSticker, WireClip } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -25,6 +25,46 @@ const FAN = [
   { rot: 6, y: 48 },
 ];
 
+
+// Scrapbook dressing per card, like clipped photos: which clip, where on the
+// top edge, its tilt, and an optional star sticker on a corner. Cards 0 and 4
+// only show from md up.
+const WIRE = "-top-9 w-9 md:-top-12 md:w-12";
+const BULLDOG = "-top-6 w-12 md:-top-8 md:w-16";
+const DRESSING = [
+  { Clip: WireClip, size: WIRE, left: "50%", rot: -4 },
+  { Clip: BulldogClip, size: BULLDOG, left: "68%", rot: 7, star: "-bottom-3 -left-3 w-7 md:w-9 -rotate-12" },
+  { Clip: WireClip, size: WIRE, left: "50%", rot: 0 },
+  { Clip: BulldogClip, size: BULLDOG, left: "30%", rot: -6, star: "-right-3 -top-3 w-6 md:w-8 rotate-12" },
+  { Clip: WireClip, size: WIRE, left: "46%", rot: 5 },
+];
+
+const CardDressing = ({ i }) => {
+  const { Clip, size, left, rot, star } = DRESSING[i];
+  return (
+    <>
+      {/* Clip holding the card, dropped in after it rises */}
+      <span className={`absolute z-10 ${size}`} style={{ left, transform: `translateX(-50%) rotate(${rot}deg)` }}>
+        <span
+          className="fastener-in block [filter:drop-shadow(0_3px_4px_rgba(17,17,17,0.18))]"
+          style={{ "--i": i }}
+        >
+          <Clip className="w-full" />
+        </span>
+      </span>
+      {star && (
+        <span className={`absolute z-10 ${star}`}>
+          <span
+            className="fastener-in block [filter:drop-shadow(0_2px_2px_rgba(17,17,17,0.18))]"
+            style={{ "--i": i + 1 }}
+          >
+            <StarSticker className="w-full" />
+          </span>
+        </span>
+      )}
+    </>
+  );
+};
 
 const Hero = () => {
   const reduced = useReducedMotion();
@@ -121,15 +161,7 @@ const Hero = () => {
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />
                 </div>
-                {/* Small silver binder clip holding the card, dropped in after it rises */}
-                <span className="absolute -top-3 left-1/2 z-10 -ml-5 w-10 md:-top-4 md:-ml-6 md:w-12">
-                  <span
-                    className="fastener-in block [filter:drop-shadow(0_2px_2px_rgba(17,17,17,0.14))]"
-                    style={{ "--i": i }}
-                  >
-                    <BinderClip className="w-full" />
-                  </span>
-                </span>
+                <CardDressing i={i} />
               </div>
             </li>
           ))}
