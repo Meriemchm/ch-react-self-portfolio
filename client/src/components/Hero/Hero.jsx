@@ -3,7 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
-import { CoatedClip, MetalStar, PuffyHeart, SewButton } from "../ui/Stationery";
+import { ClipboardClip } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -25,40 +25,6 @@ const FAN = [
   { rot: 6, y: 48 },
 ];
 
-
-// Scrapbook dressing per card, like pastel clipped notes: a sheet of paper
-// behind the card (offset and tilted), a coated clip on the top edge and one
-// small charm on a corner. Cards 0 and 4 only show from md up.
-const DRESSING = [
-  { paper: "paper-gingham", shift: "translate(-12px, 10px) rotate(-4deg)", clip: "sky", charm: <MetalStar />, at: "-bottom-3 -left-3 w-7 md:w-9" },
-  { paper: "bg-lime", shift: "translate(12px, 10px) rotate(3deg)", clip: "navy", charm: <SewButton tone="sky" />, at: "-right-3 -top-3 w-7 md:w-9" },
-  { paper: "paper-gingham-lime", shift: "translate(-12px, 12px) rotate(-3deg)", clip: "cream", charm: <PuffyHeart tone="cream" />, at: "-bottom-3 -left-4 w-8 md:w-10" },
-  { paper: "bg-sky/70", shift: "translate(12px, 8px) rotate(4deg)", clip: "lime", charm: <SewButton tone="navy" />, at: "-bottom-3 -right-3 w-7 md:w-9" },
-  { paper: "paper-gingham", shift: "translate(-10px, 10px) rotate(-3deg)", clip: "sky", charm: <MetalStar />, at: "-right-3 -top-3 w-7 md:w-9" },
-];
-
-// Clip and charm drop in after the card rises.
-const Dropped = ({ className, i, children }) => (
-  <span className={`absolute z-10 ${className}`}>
-    <span className="fastener-in block [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.16))]" style={{ "--i": i }}>
-      {children}
-    </span>
-  </span>
-);
-
-const CardDressing = ({ i }) => {
-  const { clip, charm, at } = DRESSING[i];
-  return (
-    <>
-      <Dropped i={i} className="-top-5 left-1/2 w-12 -translate-x-1/2 md:-top-7 md:w-16">
-        <CoatedClip tone={clip} className="w-full" />
-      </Dropped>
-      <Dropped i={i + 1} className={at}>
-        <span className="block [&>svg]:w-full">{charm}</span>
-      </Dropped>
-    </>
-  );
-};
 
 const Hero = () => {
   const reduced = useReducedMotion();
@@ -148,11 +114,6 @@ const Hero = () => {
                 className="relative"
                 style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
               >
-                {/* Sheet of paper behind the card */}
-                <div
-                  className={`absolute inset-0 rounded-xl ${DRESSING[i].paper}`}
-                  style={{ transform: DRESSING[i].shift }}
-                />
                 <div className="relative w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]">
                   <img
                     src={p.src[0]}
@@ -160,7 +121,15 @@ const Hero = () => {
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />
                 </div>
-                <CardDressing i={i} />
+                {/* Clipboard clip holding the card, dropped in after it rises */}
+                <span className="absolute -top-4 left-1/2 z-10 w-16 -translate-x-1/2 md:-top-5 md:w-24">
+                  <span
+                    className="fastener-in block [filter:drop-shadow(0_3px_4px_rgba(17,17,17,0.14))]"
+                    style={{ "--i": i }}
+                  >
+                    <ClipboardClip className="w-full" />
+                  </span>
+                </span>
               </div>
             </li>
           ))}
