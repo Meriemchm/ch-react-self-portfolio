@@ -29,11 +29,11 @@ const FAN = [
 ];
 
 
-// Silver stationery pinning each card: a clip on the top edge, and a safety pin
+// Silver stationery pinning the cards: a clip on the top edge (none on card 1), and a safety pin
 // on the centre card. Cards 0 and 4 only show from md up.
 const CLIPS = [
-  { src: wireBinder, at: "-top-[2.1rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.5rem] md:w-12" },
-  { src: tClip, at: "-top-[2.35rem] left-1/2 w-14 -translate-x-1/2 md:-top-[2.7rem] md:w-16" },
+  { src: wireBinder, at: "-top-[2.1rem] left-[30%] w-10 -rotate-[24deg] md:-top-[2.5rem] md:w-12" },
+  {},
   {
     src: wireBinder,
     at: "-top-[2.1rem] left-1/2 w-10 -translate-x-1/2 md:-top-[2.5rem] md:w-12",
@@ -150,7 +150,7 @@ const Hero = () => {
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />
                 </div>
-                <Fastener src={CLIPS[i].src} at={CLIPS[i].at} i={i} />
+                {CLIPS[i].src && <Fastener src={CLIPS[i].src} at={CLIPS[i].at} i={i} />}
                 {CLIPS[i].pin && <Fastener src={safetyPin} at={CLIPS[i].pin} i={i + 1} />}
               </div>
             </li>
