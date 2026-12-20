@@ -1,11 +1,9 @@
 import { useRef, useState } from "react";
+import FolderShoulder from "../ui/FolderShoulder";
 import Reveal from "../ui/Reveal";
 import TechBadges from "../ui/TechBadges";
 import ProjectLinks from "./ProjectLinks";
 import wireBinder from "../../assets/Images/clips/wire-binder.webp";
-
-// Panel colour per tab, cycled; the active tab takes the panel's colour.
-const TONES = ["bg-white"];
 
 // Featured projects as a folder: one tab per project, the open tab's
 // content in the panel below. Follows the WAI-ARIA tabs pattern
@@ -16,7 +14,6 @@ const ProjectFolder = ({ projects, onOpen }) => {
   const project = projects[index];
   if (!project) return null;
   const { title, category, description, techs, src } = project;
-  const tone = TONES[index % TONES.length];
 
   const select = (i) => {
     const next = (i + projects.length) % projects.length;
@@ -42,7 +39,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
       <div
         role="tablist"
         aria-label="Featured projects"
-        className="no-scrollbar relative z-[2] flex items-end overflow-x-auto"
+        className="no-scrollbar relative z-[2] flex items-end overflow-x-auto pr-8"
       >
         {projects.map((p, i) => {
           const selected = i === index;
@@ -58,25 +55,26 @@ const ProjectFolder = ({ projects, onOpen }) => {
               tabIndex={selected ? 0 : -1}
               onClick={() => setIndex(i)}
               onKeyDown={onKeyDown}
-              className={`folder-tab -mr-1 shrink-0 whitespace-nowrap px-6 text-sm font-medium capitalize transition-[padding,color] duration-300 sm:px-8 ${
+              style={{ zIndex: selected ? projects.length + 1 : projects.length - i }}
+              className={`folder-tab shrink-0 whitespace-nowrap px-5 text-sm font-medium capitalize sm:px-7 ${
                 selected
                   ? "pb-4 pt-3"
                   : "pb-2.5 pt-2 text-ink/55 hover:pb-3.5 hover:text-ink"
               }`}
             >
               {p.title}
+              <FolderShoulder />
             </button>
           );
         })}
       </div>
 
-      <div className="relative">
-        <span aria-hidden="true" className="folder-sheet hidden lg:block" />
+      <div className="folder-back">
         <div
           id="folder-panel"
           role="tabpanel"
           aria-labelledby={`folder-tab-${project.id}`}
-          className={`panel relative !rounded-tl-none grid gap-10 border border-ink/[0.07] p-6 shadow-soft transition-colors duration-500 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14 ${tone}`}
+          className="folder-front grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14"
         >
           {/* Re-keyed so the content fades in on every tab change */}
           <div key={`text-${project.id}`} className="folder-in lg:col-span-5">

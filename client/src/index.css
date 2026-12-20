@@ -382,46 +382,48 @@
   animation: folder-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* File folder tab: a trapezoid with slanted sides, drawn by a tilted
-   pseudo-element so the label stays upright. The open tab is white and runs
-   into the panel; closed tabs sit behind in a deeper paper tone. */
+/* File folder, after a paper manila folder: each tab has a rounded top-left
+   corner and a long curved shoulder (FolderShoulder) sloping down on its
+   right. The open tab belongs to the back sheet (.folder-back); the content
+   panel is the front sheet laid over it, slightly lower and inset. Closed
+   tabs sit behind in a deeper paper tone. */
 .folder-tab {
+  --tab-bg: #f3eee0;
   position: relative;
-  isolation: isolate;
-  --tab-bg: #f5f0e1;
-}
-.folder-tab::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  margin-right: 1.4rem;
   background-color: var(--tab-bg);
-  border: 1px solid rgb(17 17 17 / 0.07);
+  border: 1px solid rgb(17 17 17 / 0.08);
+  border-right: 0;
   border-bottom: 0;
-  border-radius: 0.9rem 0.9rem 0 0;
-  transform: perspective(48px) rotateX(5deg);
-  transform-origin: bottom;
-  transition: background-color 0.3s;
+  border-top-left-radius: 0.9rem;
+  transition: background-color 0.3s, padding 0.3s, color 0.3s;
 }
 .folder-tab[aria-selected="true"] {
   --tab-bg: #ffffff;
-  z-index: 2;
+  margin-bottom: -1px; /* covers the back sheet's top border: tab and sheet are one shape */
 }
-.folder-tab[aria-selected="true"]::before {
-  bottom: -1px; /* covers the panel's top border so tab and panel are one shape */
-}
-
-/* A second sheet peeking out of the folder behind the panel's top-right. */
-.folder-sheet {
+.folder-tab-shoulder {
   position: absolute;
-  top: -1.5rem;
-  right: 2rem;
-  width: 30%;
-  height: 5rem;
-  border-radius: 1.25rem 1.25rem 0 0;
-  border: 1px solid rgb(54 76 132 / 0.12);
-  background: linear-gradient(180deg, #e3eafb, #eef3fd);
-  transform: rotate(1.6deg);
+  top: -1px;
+  left: 100%;
+  width: 2rem;
+  height: calc(100% + 1px);
+  overflow: visible;
+}
+.folder-tab-shoulder path {
+  fill: var(--tab-bg);
+  transition: fill 0.3s;
+}
+.folder-tab-shoulder .edge {
+  fill: none;
+  stroke: rgb(17 17 17 / 0.08);
+  stroke-width: 1;
+}
+.folder-back {
+  @apply relative rounded-b-[1.5rem] rounded-tr-[1.5rem] border border-ink/[0.08] bg-white pl-1.5 pt-3 shadow-soft md:rounded-b-block md:rounded-tr-block md:pl-2 md:pt-4;
+}
+.folder-front {
+  @apply relative -mb-px -mr-px rounded-b-[1.5rem] rounded-t-[0.9rem] border border-ink/[0.08] bg-white shadow-[0_-10px_18px_-16px_rgba(17,17,17,0.35)] md:rounded-b-block md:rounded-t-[1.1rem];
 }
 .menu-item-in {
   animation: menu-item-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
