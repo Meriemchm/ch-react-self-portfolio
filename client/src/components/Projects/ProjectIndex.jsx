@@ -24,7 +24,7 @@ const ProjectIndex = ({ projects, onOpen }) => (
             className="stamp group block w-full text-left transition-transform duration-500 ease-out [transform:rotate(var(--tilt))] hover:[transform:rotate(0deg)_translateY(-10px)] focus-visible:[transform:rotate(0deg)_translateY(-10px)]"
             style={{ "--tilt": `${tilt}deg` }}
           >
-            <span className="block overflow-hidden border border-ink/10 bg-lime">
+            <span className="block overflow-hidden border border-ink/10 bg-paper">
               <img
                 src={project.src[0]}
                 alt=""

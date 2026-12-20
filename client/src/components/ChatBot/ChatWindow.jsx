@@ -64,7 +64,7 @@ const ChatWindow = ({ onClose }) => {
   return (
     <div className="bg-white shadow-xl rounded-lg w-full h-[30rem] md:w-96 md:h-[35rem] flex flex-col overflow-hidden border m-2 md:m-0">
       {/* Header */}
-      <div className="bg-sky flex items-center justify-between px-4 py-2">
+      <div className="bg-paper border-b border-ink/10 flex items-center justify-between px-4 py-2">
         <div className="flex items-center gap-2">
           <img src={rebot} alt="bot" className="w-10 h-10" />
           <h3 className="font-semibold">Meriem AI Assistant</h3>
@@ -88,7 +88,7 @@ const ChatWindow = ({ onClose }) => {
             }`}
           >
             {msg.from === "bot" && (
-              <div className="rounded-full bg-sky p-1">
+              <div className="rounded-full bg-paper p-1">
                 <img src={rebot_img} alt="bot" className="w-6 h-6" />
               </div>
             )}

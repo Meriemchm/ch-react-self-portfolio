@@ -37,7 +37,7 @@ const ChatBubble = () => {
           )}
           <button
             onClick={() => setIsOpen(true)}
-            className="bg-lime text-ink p-2 rounded-full shadow-lg hover:scale-105 duration-200 transition-all"
+            className="bg-white text-ink p-2 ring-1 ring-ink/10 rounded-full shadow-lg hover:scale-105 duration-200 transition-all"
             aria-label="Ouvrir le chat"
           >
             <img

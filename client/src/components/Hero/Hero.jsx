@@ -98,7 +98,7 @@ const Hero = () => {
       {/* Arch with project screenshots rising out of it */}
       <div className="relative mt-16 h-[13rem] sm:h-[17rem] md:mt-20 md:h-[20rem]" aria-hidden="true">
         <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
-          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#7f9fe6_0%,#95b1ee_45%,#d3defa_100%)]" />
+          <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#95b1ee_0%,#c7d6f6_45%,#fffdf5_92%)]" />
         </div>
 
         <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">

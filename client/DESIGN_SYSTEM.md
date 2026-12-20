@@ -31,20 +31,24 @@ Other rules:
 - Text is only ever `ink` or `navy` on light surfaces, and white on the navy panel.
 - `sky` and `lime` are fills only.
 
-### Colour lives in panels, not sections
+### Use colour sparingly
 
-Every section sits on `paper`. Colour appears only in rounded panels and cards:
+The page is about 80% neutral (paper and white), 15% black, and 5% colour.
+Colour is an accent, never a large flat block.
 
-| Section     | Colour                                                         |
-| ----------- | -------------------------------------------------------------- |
-| Hero        | Lime badge, navy italic line, sky arch with fanned project cards |
-| Stack band  | Paper with hairline rules                                      |
-| About       | Lime panel                                                     |
-| Skills      | Stacked numbered rows with lime/sky tabs and navy numbers      |
-| Services    | Staggered white cards with lime/navy pill titles on a sky line |
-| Projects    | Arc text intro; tabbed folder (lime/sky/white); stamp archive  |
-| Contact     | Navy panel with a white form card                              |
-| Footer      | Paper, with the name in sky                                    |
+| Where              | What                                                        |
+| ------------------ | ----------------------------------------------------------- |
+| Hero               | The one colour moment: a sky arch that fades into the page; navy italic line |
+| Headings           | The italic serif phrase in `navy`                           |
+| About              | White panel with soft, blurred sky and lime light (`.glow`) |
+| Contact            | Black panel with soft navy and sky light                    |
+| Small details      | Sky badge dot, sky services line (1.5px), sky footer name at 50% |
+| Everything else    | White cards, black pills and buttons, hairline borders      |
+
+Do not:
+
+- Fill a whole panel, tab or pill with lime, sky or navy.
+- Alternate colours between cards.
 
 ## Type
 
@@ -62,12 +66,13 @@ Every section sits on `paper`. Colour appears only in rounded panels and cards:
 | Class / component        | Use                                         |
 | ------------------------ | ------------------------------------------- |
 | `.section`               | Vertical padding of content sections        |
-| `.panel`                 | Large rounded colour block (lime or navy) |
+| `.panel`                 | Large rounded block (white, or black for Contact) |
+| `.glow`                  | Soft blurred colour light inside a panel    |
 | `.stamp`                 | Postage stamp with perforated edges (project archive) |
 | `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
 | `.chip`                  | Technologies and skills                     |
-| `.badge` (+ `.badge-dot`)| Category or status on lime              |
-| `.icon-dot`              | Lime circle holding a navy icon       |
+| `.badge` (+ `.badge-dot`)| White pill with a sky dot                   |
+| `.icon-dot`              | Paper circle with a hairline ring; black on hover |
 | `.arrow-dot`             | White arrow circle inside a dark button     |
 | `.link`                  | Inline link with a thin underline           |
 | `buttonClasses(variant)` | `solid` (ink), `light` (on navy), `outline` |
