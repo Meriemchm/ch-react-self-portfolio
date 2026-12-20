@@ -41,7 +41,7 @@ Colour is an accent, never a large flat block.
 | Hero               | Name in `navy`, italic line in black, sky arch fading into the page |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
-| Services           | The four cards are lime, with black pill titles             |
+| Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
 | Section headings   | Black title, italic serif phrase in `navy`                  |
 | About              | White panel with soft, blurred sky and lime light (`.glow`) |
 | Contact            | Black panel with soft navy and sky light                    |
@@ -50,7 +50,7 @@ Colour is an accent, never a large flat block.
 
 Do not:
 
-- Fill a whole panel or tab with colour. The exceptions are lime on buttons and on the four Services cards.
+- Fill a whole panel or tab with colour. The exception is lime on buttons.
 - Alternate colours between cards.
 
 ## Type
@@ -71,6 +71,7 @@ Do not:
 | `.section`               | Vertical padding of content sections        |
 | `.panel`                 | Large rounded block (white, or black for Contact) |
 | `.glow`                  | Soft blurred colour light inside a panel    |
+| `.stamp`                 | Postage stamp with perforated edges (Services) |
 | `.card` + `.card-hover`  | White card with a hairline border and soft shadow; lifts on hover |
 | `.chip`                  | Technologies and skills                     |
 | `.badge` (+ `.badge-dot`)| White pill with a sky dot                   |
