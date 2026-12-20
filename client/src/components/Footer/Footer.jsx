@@ -12,7 +12,7 @@ const Footer = () => {
       <div className="page-x">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <p className="note mb-4 -rotate-3 text-4xl" aria-hidden="true">thanks for scrolling!</p>
+            <p className="note mb-3 text-4xl text-second" aria-hidden="true">Thanks for scrolling.</p>
             <p className="max-w-sm text-2xl leading-snug">
               Full-stack web developer based in Oran, Algeria. Open to freelance projects and new roles.
             </p>
@@ -48,7 +48,7 @@ const Footer = () => {
 
       <p
         aria-hidden="true"
-        className="display select-none whitespace-nowrap text-center text-third text-[16.5vw] translate-y-[14%]"
+        className="display select-none whitespace-nowrap text-center text-third text-[13.5vw] translate-y-[18%]"
       >
         Chami Meriem
       </p>
