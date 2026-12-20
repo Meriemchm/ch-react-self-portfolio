@@ -3,6 +3,7 @@ import { Link } from "react-scroll";
 import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
+import { BinderClip, PaperClip, PushPin, Tape } from "../ui/Stationery";
 
 const ROLES = [
   "Full-stack developer.",
@@ -22,6 +23,16 @@ const FAN = [
   { rot: 0, y: 0 },
   { rot: 3, y: 14 },
   { rot: 6, y: 48 },
+];
+
+// One piece of stationery holding each card: position on the card, tilt,
+// and the drawing. Cards 0 and 4 only show from md up.
+const FASTENERS = [
+  { pos: "-right-7 top-1 w-24 md:w-28", rot: 38, el: <Tape color="#e7f1a8" className="w-full" /> },
+  { pos: "left-[44%] -top-5 w-6 md:w-8", rot: 14, el: <PushPin color="#95b1ee" shade="#364c84" className="w-full" /> },
+  { pos: "left-1/2 -top-7 -ml-8 w-16 md:-top-8 md:-ml-10 md:w-20", rot: 0, el: <BinderClip color="#364c84" className="w-full" /> },
+  { pos: "right-10 -top-7 w-4 md:w-5", rot: 6, el: <PaperClip className="w-full" /> },
+  { pos: "right-[40%] -top-5 w-6 md:w-8", rot: -12, el: <PushPin color="#e7f1a8" shade="#8f9c45" className="w-full" /> },
 ];
 
 const Hero = () => {
@@ -109,14 +120,29 @@ const Hero = () => {
               style={{ "--i": i }}
             >
               <div
-                className="w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]"
+                className="relative"
                 style={{ transform: `translateY(${FAN[i].y}px) rotate(${FAN[i].rot}deg)` }}
               >
-                <img
-                  src={p.src[0]}
-                  alt=""
-                  className="aspect-[4/3] w-full rounded-xl object-cover object-top"
-                />
+                <div className="w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]">
+                  <img
+                    src={p.src[0]}
+                    alt=""
+                    className="aspect-[4/3] w-full rounded-xl object-cover object-top"
+                  />
+                </div>
+                {FASTENERS[i] && (
+                  <span
+                    className={`absolute z-10 ${FASTENERS[i].pos}`}
+                    style={{ transform: `rotate(${FASTENERS[i].rot}deg)` }}
+                  >
+                    <span
+                      className="fastener-in block [filter:drop-shadow(0_3px_3px_rgba(17,17,17,0.22))]"
+                      style={{ "--i": i }}
+                    >
+                      {FASTENERS[i].el}
+                    </span>
+                  </span>
+                )}
               </div>
             </li>
           ))}
