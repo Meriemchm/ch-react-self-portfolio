@@ -14,7 +14,7 @@ const ProjectLinks = ({ project }) => {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:bg-black"
+            className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-primary px-4 py-2 text-sm font-semibold text-white transition-[background-color,box-shadow] duration-300 hover:shadow-[3px_3px_0_0_#1E1433]"
           >
             {label}
             <FiArrowUpRight aria-hidden="true" />
@@ -28,7 +28,7 @@ const ProjectLinks = ({ project }) => {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-black px-4 py-2 text-sm font-semibold transition-colors duration-300 hover:bg-black hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold transition-colors duration-300 hover:bg-ink hover:text-six"
           >
             <AiFillGithub aria-hidden="true" size={18} />
             {label}

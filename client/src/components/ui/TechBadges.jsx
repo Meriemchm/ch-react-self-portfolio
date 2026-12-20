@@ -5,8 +5,8 @@ const TechBadges = ({ techs, tone = "dark" }) => (
         key={tech}
         className={`rounded-full border px-3 py-1 text-xs font-semibold md:text-sm ${
           tone === "light"
-            ? "border-white/30 text-white/90"
-            : "border-black/20 bg-white text-black/80"
+            ? "border-six/25 text-six/85"
+            : "border-ink/20 bg-white text-ink/80"
         }`}
       >
         {tech.trim()}

@@ -54,8 +54,8 @@ const Navbar = () => {
         aria-label="Main"
         className={`relative z-10 mx-auto flex h-16 max-w-page items-center justify-between rounded-full pl-3 pr-2 transition-[background-color,box-shadow] duration-500 md:pl-4 ${
           scrolled || open
-            ? "bg-white/85 shadow-[0_0_0_1px_rgba(0,0,0,0.08)] backdrop-blur-md"
-            : "bg-transparent"
+            ? "border-2 border-ink bg-six/90 backdrop-blur-md"
+            : "border-2 border-transparent bg-transparent"
         }`}
       >
         <Link
@@ -68,7 +68,7 @@ const Navbar = () => {
           aria-label="Chami Meriem, back to top"
         >
           <img src="/icon.png" alt="" width="44" height="44" className="h-11 w-11" />
-          <span className="hidden font-display text-lg sm:inline">Chami Meriem</span>
+          <span className="display hidden text-2xl sm:inline">Chami Meriem</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -79,8 +79,8 @@ const Navbar = () => {
                 href={`#${link}`}
                 spy
                 {...scrollProps}
-                activeClass="!bg-second !text-black"
-                className="block rounded-full px-4 py-2 text-[15px] font-medium capitalize text-black/70 transition-colors duration-300 hover:text-black"
+                activeClass="!bg-ink !text-six"
+                className="block rounded-full px-4 py-2 text-[15px] font-semibold capitalize text-ink/70 transition-colors duration-300 hover:text-ink"
               >
                 {link}
               </Link>
@@ -102,7 +102,7 @@ const Navbar = () => {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="relative grid h-12 w-12 place-items-center rounded-full bg-black text-white lg:hidden"
+          className="relative grid h-12 w-12 place-items-center rounded-full bg-ink text-six lg:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           <span
@@ -123,7 +123,7 @@ const Navbar = () => {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 flex flex-col justify-between bg-second px-6 pb-10 pt-28 lg:hidden"
+          className="fixed inset-0 flex flex-col justify-between bg-second grid-paper px-6 pb-10 pt-28 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {Navlink.map(({ id, link }, i) => (
@@ -131,14 +131,14 @@ const Navbar = () => {
                 <a
                   href={`#${link}`}
                   onClick={(e) => goTo(e, link)}
-                  className="block py-2 font-display text-4xl capitalize sm:text-5xl"
+                  className="display block py-1 text-6xl sm:text-7xl"
                 >
                   {link}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="text-sm text-black/60">Full-stack web developer, Oran, Algeria</p>
+          <p className="note -rotate-2 text-3xl">Full-stack developer, Oran</p>
         </div>
       )}
     </header>

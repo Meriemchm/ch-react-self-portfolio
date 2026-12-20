@@ -5,6 +5,7 @@ import plus from "../../assets/Icons/plus.svg";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import SocialLinks from "../ui/SocialLinks";
+import Starburst from "../ui/Starburst";
 
 const About = () => (
   <section
@@ -15,27 +16,24 @@ const About = () => (
   >
     <div className="page-x relative z-10 flex flex-col-reverse items-center gap-14 md:flex-row md:justify-evenly md:gap-10">
       {/* Text */}
-      <Reveal className="flex max-w-xl flex-col items-start gap-2">
+      <Reveal className="flex max-w-xl flex-col items-start">
         <SocialLinks />
-        <p className="pt-8 text-3xl font-semibold uppercase tracking-wide text-primary md:text-4xl">
-          Hello,
-        </p>
-        <h2 id="about-title" className="font-display text-4xl leading-tight md:text-6xl">
-          i&apos;m Chami Meriem
+        <p className="note mt-10 -rotate-3 text-5xl md:text-6xl">Hello,</p>
+        <h2 id="about-title" className="display mt-1 text-6xl text-ink md:text-8xl">
+          <span className="word" style={{ "--i": 0 }}>
+            <span>i&apos;m Chami</span>
+          </span>{" "}
+          <span className="word" style={{ "--i": 1 }}>
+            <span className="text-primary">Meriem</span>
+          </span>
         </h2>
-        <span aria-hidden="true" className="my-5 h-1 w-16 rounded-full bg-primary" />
-        <p className="max-w-md text-base leading-relaxed text-black/80 md:text-lg">
+        <p className="mt-6 max-w-md text-base leading-relaxed text-ink/80 md:text-lg">
           Passionate about computer science, I hold a Master’s degree in Artificial Intelligence.
           I enjoy designing efficient and innovative solutions. Thanks to my freelance experience,
           I am autonomous, detail-oriented, and fully committed to every project, with a constant
           focus on delivering high-quality work and continuously learning.
         </p>
-        <Button
-          href="/CHAMI_Meriem_CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8"
-        >
+        <Button href="/CHAMI_Meriem_CV.pdf" target="_blank" rel="noopener noreferrer" className="mt-8">
           Download My CV
         </Button>
       </Reveal>
@@ -46,9 +44,9 @@ const About = () => (
           src={circle}
           alt=""
           aria-hidden="true"
-          className="about-blob pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none"
+          className="spin-slow pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none"
         />
-        <div className="relative z-10 rounded-full bg-white/50 p-2 shadow-[0_30px_60px_-30px_rgba(100,57,191,0.6)] backdrop-blur-sm transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+        <div className="relative z-10 rounded-full border-2 border-ink bg-six p-2 shadow-[8px_8px_0_0_#6439BF] transition-transform duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.03]">
           <img
             src={personal}
             alt="Portrait of Chami Meriem"
@@ -64,13 +62,17 @@ const About = () => (
           aria-hidden="true"
           className="about-plus pointer-events-none absolute -right-2 top-0 z-20 w-10"
         />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-[8%] left-[2%] z-20 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[0_8px_24px_-12px_rgba(0,0,0,0.35)]"
+        <Starburst
+          points={14}
+          fill="fill-third"
+          className="wiggle absolute -bottom-2 left-0 z-20 h-24 w-24 drop-shadow-[3px_3px_0_#1E1433] md:h-28 md:w-28"
         >
-          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary" />
-          Oran, Algeria
-        </span>
+          <span className="block text-[11px] font-bold uppercase leading-tight text-ink md:text-xs">
+            Oran,
+            <br />
+            Algeria
+          </span>
+        </Starburst>
       </Reveal>
     </div>
 

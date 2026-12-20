@@ -11,7 +11,7 @@ import SocialLinks from "../ui/SocialLinks";
 const FORM_ENDPOINT = "https://formspree.io/f/xojpavnj";
 
 const fieldClasses =
-  "w-full rounded-2xl border border-black/25 bg-white px-4 py-3 text-black placeholder-black/40 transition-colors " +
+  "w-full rounded-2xl border-2 border-ink/20 bg-white px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
   "focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 aria-[invalid=true]:border-red-600";
 
 const Contact = () => {
@@ -60,16 +60,24 @@ const Contact = () => {
     >
       <div className="page-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-5">
-          <h2 id="contact-title" className="font-display text-[2.5rem] leading-[0.95] sm:text-6xl lg:text-7xl">
-            Let&apos;s work together
+          <p className="note -rotate-3 text-4xl md:text-5xl" aria-hidden="true">
+            say hi!
+          </p>
+          <h2 id="contact-title" className="display mt-2 text-[3.6rem] sm:text-7xl lg:text-[6.5rem]">
+            <span className="word" style={{ "--i": 0 }}>
+              <span>Let&apos;s work</span>
+            </span>{" "}
+            <span className="word" style={{ "--i": 1 }}>
+              <span className="text-primary">together</span>
+            </span>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-black/75">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/75">
             Tell me about your project, a role, or a question about my work. I usually reply within a
             couple of days.
           </p>
           <a
             href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block break-all text-lg font-semibold underline decoration-primary decoration-2 underline-offset-4 hover:text-primary md:text-xl"
+            className="mt-8 inline-block break-all text-lg font-semibold underline decoration-coral decoration-2 underline-offset-4 hover:text-primary md:text-xl"
           >
             {EMAIL}
           </a>
@@ -77,14 +85,15 @@ const Contact = () => {
         </Reveal>
 
         <Reveal delay={120} className="lg:col-span-7">
-          <div className="rounded-[2rem] border border-black bg-white p-6 shadow-[10px_10px_0_0_#6439BF] sm:p-10">
+          <div className="relative rounded-[1.75rem] border-2 border-ink bg-six p-6 shadow-[10px_10px_0_0_#1E1433] sm:p-10">
+            <span className="tape" style={{ "--tape-rot": "4deg" }} aria-hidden="true" />
             {formState === "success" ? (
               <div role="status" className="flex min-h-[24rem] flex-col items-start justify-center gap-5">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-third text-2xl" aria-hidden="true">
                   ✓
                 </span>
-                <h3 className="font-display text-3xl md:text-4xl">Message sent</h3>
-                <p className="text-black/70">Thank you for reaching out. I&apos;ll get back to you soon.</p>
+                <h3 className="display text-5xl md:text-6xl">Message sent</h3>
+                <p className="text-ink/70">Thank you for reaching out. I&apos;ll get back to you soon.</p>
                 <button type="button" onClick={() => setFormState("idle")} className={buttonClasses("outline")}>
                   Send another message
                 </button>
