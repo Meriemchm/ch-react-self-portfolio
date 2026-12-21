@@ -2,8 +2,8 @@ import { CgWebsite } from "react-icons/cg";
 import { IoQrCodeOutline } from "react-icons/io5";
 import { MdOutlineQueryStats } from "react-icons/md";
 import { PiAppWindowLight } from "react-icons/pi";
-import portfolioImage from "../assets/Images/ad-1.webp";
-import webAppImage from "../assets/Images/home-store-page.webp";
+import portfolioImage from "../assets/Images/service-showcase-site.webp";
+import webAppImage from "../assets/Images/service-web-app.webp";
 import menuImage from "../assets/Images/service-digital-menu.webp";
 import stockImage from "../assets/Images/service-stock-manager.webp";
 

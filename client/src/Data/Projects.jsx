@@ -20,6 +20,10 @@ import thegoodspot_2 from "../assets/Images/thegoodspot-2.webp";
 import thegoodspot_3 from "../assets/Images/thegoodspot-3.webp";
 import yashome_1 from "../assets/Images/yashome-1.webp";
 import yashome_2 from "../assets/Images/yashome-2.webp";
+import yashome_3 from "../assets/Images/yashome-3.webp";
+import yashome_4 from "../assets/Images/yashome-4.webp";
+import yashome_5 from "../assets/Images/yashome-5.webp";
+import yashome_6 from "../assets/Images/yashome-6.webp";
 import riff_1 from "../assets/Images/riff-promotion-1.webp";
 import riff_2 from "../assets/Images/riff-promotion-2.webp";
 
@@ -144,12 +148,12 @@ export const Projects = [
   },
   {
     id: 10,
-    src: [yashome_1, yashome_2],
+    src: [yashome_1, yashome_2, yashome_3, yashome_4, yashome_5, yashome_6],
     title: "YasHome",
     description:
-      "A real estate platform for Algeria where visitors search properties for sale or rent, explore new residential developments city by city, and publish their own listings from an account.",
-    techs: ["Next.js", "Tailwind CSS", "Redux Toolkit", "Zod"],
-    category: "Real estate platform",
+      "A real estate platform for Algeria where visitors search properties for sale or rent, explore new residential developments city by city, and publish their own listings from an account. I worked across the full stack: the Next.js interface, the NestJS API, the SQL database and its migrations, and the Docker deployment.",
+    techs: ["Next.js", "NestJS", "SQL migrations", "Docker", "Tailwind CSS", "Redux Toolkit", "Zod"],
+    category: "Full-stack real estate platform",
     featured: true,
     hcode: "",
     hdemo: "https://yas-home.com",

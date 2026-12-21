@@ -1,7 +1,6 @@
 import personal from "../../assets/Images/personal.jpg";
 import vector from "../../assets/Icons/vector.svg";
 import circle from "../../assets/Icons/circle.svg";
-import plus from "../../assets/Icons/plus.svg";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import SocialLinks from "../ui/SocialLinks";
