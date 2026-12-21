@@ -32,6 +32,23 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Graph paper behind the whole page, like a school notebook. It scrolls with
+     the content (not `fixed`, which is slow on phones). Cards and stamps are
+     opaque and sit on top of it. */
+  html {
+    --grid-cell: 2.5rem;
+    --grid-line: rgb(149 177 238 / 0.15); /* sky */
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-cell) var(--grid-cell);
+    background-position: top center;
+  }
+  @media (min-width: 768px) {
+    html {
+      --grid-cell: 3.5rem;
+    }
+  }
+
   /* Never let decorative overflow widen the page on phones: a wider layout
      viewport stretches the fixed navbar past the screen edge. Set on html
      only, so the window stays the scroller. `hidden` is the fallback for
@@ -202,6 +219,12 @@
       linear-gradient(#000 0 0) 0 0 / 100% 7px no-repeat,
       repeating-linear-gradient(90deg, #000 0 9px, #0000 9px 17px) 0 7px / 100% 8px no-repeat,
       linear-gradient(#000 0 0) 0 15px / 100% 100% no-repeat;
+  }
+
+  /* Hero arch: fades to nothing over its last 8rem. */
+  .hero-arch-fade {
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 8rem);
+    mask-image: linear-gradient(to top, transparent, #000 8rem);
   }
 
   /* Soft blurred colour light, used sparingly inside panels. */

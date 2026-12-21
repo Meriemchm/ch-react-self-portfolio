@@ -147,14 +147,13 @@ const Hero = () => {
 
       {/* Arch with project screenshots rising out of it */}
       <div className="relative mt-16 h-[13rem] sm:h-[17rem] md:mt-20 md:h-[20rem]" aria-hidden="true">
-        {/* The arch is clipped to this box; the cards' shadows are not */}
-        <div className="absolute inset-0 overflow-hidden">
+        {/* The arch is clipped to this box and fades out at the bottom, so the
+            page grid shows through; the cards' shadows are not clipped */}
+        <div className="hero-arch-fade absolute inset-0 overflow-hidden">
           <div className="absolute left-1/2 top-10 w-[150vw] -translate-x-1/2 sm:top-14 md:top-16 md:w-[min(1500px,118vw)]">
             <div className="hero-arch aspect-[2/1] rounded-t-full bg-[linear-gradient(180deg,#95b1ee_0%,#c7d6f6_45%,#fffdf5_92%)]" />
           </div>
         </div>
-        {/* Fades the arch into the paper so the band below never cuts it off */}
-        <div className="absolute inset-x-0 -bottom-px h-24 bg-gradient-to-b from-paper/0 to-paper md:h-32" />
 
         <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">
           {cards.map((src, i) => (
