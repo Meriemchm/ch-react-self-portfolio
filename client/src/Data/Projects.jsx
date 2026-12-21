@@ -18,6 +18,10 @@ import pygmalion_2 from "../assets/Images/pygmalion-2.webp";
 import thegoodspot_1 from "../assets/Images/thegoodspot-1.webp";
 import thegoodspot_2 from "../assets/Images/thegoodspot-2.webp";
 import thegoodspot_3 from "../assets/Images/thegoodspot-3.webp";
+import yashome_1 from "../assets/Images/yashome-1.webp";
+import yashome_2 from "../assets/Images/yashome-2.webp";
+import riff_1 from "../assets/Images/riff-promotion-1.webp";
+import riff_2 from "../assets/Images/riff-promotion-2.webp";
 
 export const Projects = [
   {
@@ -137,5 +141,29 @@ export const Projects = [
     featured: true,
     hcode: "",
     hdemo: "https://www.thegoodspot.co/fr",
+  },
+  {
+    id: 10,
+    src: [yashome_1, yashome_2],
+    title: "YasHome",
+    description:
+      "A real estate platform for Algeria where visitors search properties for sale or rent, explore new residential developments city by city, and publish their own listings from an account.",
+    techs: ["Next.js", "Tailwind CSS", "Redux Toolkit", "Zod"],
+    category: "Real estate platform",
+    featured: true,
+    hcode: "",
+    hdemo: "https://yas-home.com",
+  },
+  {
+    id: 12,
+    src: [riff_1, riff_2],
+    title: "Riff Promotion",
+    description:
+      "A showcase website for Riff Promotion, a property developer in Oran. It presents each residence, such as Al Amwaj and Maqam Al Safwa, on its own page with the project's details and construction status.",
+    techs: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
+    category: "Client website",
+    featured: true,
+    hcode: "",
+    hdemo: "https://www.riffpromotion.com",
   },
 ];

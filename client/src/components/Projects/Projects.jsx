@@ -13,10 +13,7 @@ const ProjectDialog = lazy(loadDialog);
 
 // Display order follows Data/MenuItem.jsx.
 const ordered = MenuItem.map(({ title }) => ProjectData.find((p) => p.title === title)).filter(Boolean);
-const featured = ordered
-  .filter((p) => p.featured)
-  // The e-commerce platform leads the selection.
-  .sort((a, b) => (b.category.includes("e-commerce") ? 1 : 0) - (a.category.includes("e-commerce") ? 1 : 0));
+const featured = ordered.filter((p) => p.featured);
 const others = ordered.filter((p) => !p.featured);
 
 const Projects = () => {
