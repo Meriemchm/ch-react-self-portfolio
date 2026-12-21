@@ -61,12 +61,7 @@ const About = () => (
                 className="aspect-square w-full rounded-full object-cover"
               />
             </div>
-            <img
-              src={plus}
-              alt=""
-              aria-hidden="true"
-              className="about-plus pointer-events-none absolute -right-2 top-0 z-20 w-10"
-            />
+   
             {/* <span className="absolute bottom-[6%] left-[2%] z-20 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium shadow-soft">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sky" />
               Oran, Algeria
