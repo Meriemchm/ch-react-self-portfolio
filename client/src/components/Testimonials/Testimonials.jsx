@@ -74,7 +74,7 @@ const Note = ({ review, look }) => (
 
 // Client reviews as paper notes, two sheets each, held by a pin or a clip.
 const Testimonials = () => (
-  <section id="testimonials" aria-labelledby="testimonials-title" className="section">
+  <section id="testimonials" name="testimonials" aria-labelledby="testimonials-title" className="section">
     <div className="page-x">
       <SectionHeading
         id="testimonials-title"

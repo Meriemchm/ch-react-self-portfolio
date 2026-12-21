@@ -35,7 +35,7 @@ const ProjectDialog = ({ project, onClose }) => {
       aria-labelledby="project-dialog-title"
       onClose={handleClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="project-dialog m-auto w-[min(100%-1.5rem,60rem)] max-h-[92svh] overflow-y-auto rounded-3xl border border-ink/10 bg-white p-0 text-ink shadow-[0_40px_120px_-40px_rgba(23,22,28,0.5)]"
+      className="project-dialog no-scrollbar m-auto w-[min(100%-1.5rem,60rem)] max-h-[92svh] overflow-y-auto rounded-3xl border border-ink/10 bg-white p-0 text-ink shadow-[0_40px_120px_-40px_rgba(23,22,28,0.5)]"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-ink/10 bg-white/95 px-6 py-4 backdrop-blur lite:bg-white lite:backdrop-blur-none md:px-8">
         <p className="badge">{category}</p>

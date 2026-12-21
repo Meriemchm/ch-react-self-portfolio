@@ -139,7 +139,7 @@ export const Projects = [
     src: [thegoodspot_1, thegoodspot_2, thegoodspot_3],
     title: "The Good Spot",
     description:
-      "A full-featured showcase website for The Good Spot, an innovative coliving residence located in Nanterre near Paris. The platform presents private suites, thoughtfully designed communal spaces, modern amenities, and an integrated 3D virtual tour, delivering a warm, flexible, and connected living experience.",
+      "The Good Spot, a coliving residence in Nanterre near Paris, needed a showcase website that makes it easy to get in touch. I designed and built it, with a 3D virtual tour, a contact page where future residents can apply and a direct WhatsApp link, then put it online on Hostinger. The client received a complete, working website.",
     techs: ["Next.js", "Tailwind CSS", "Matterport 3D", "Framer Motion"],
     category: "Client website",
     featured: true,

@@ -655,7 +655,7 @@
   background: #364c84;
 }
 
-/* Horizontal strips that scroll by swipe (folder tab rows): no visible bar. */
+/* Scrolls without a visible bar: folder tab rows, project dialog. */
 .no-scrollbar {
   scrollbar-width: none;
 }

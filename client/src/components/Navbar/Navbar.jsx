@@ -125,22 +125,23 @@ const Navbar = () => {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 flex flex-col justify-between bg-paper px-6 pb-10 pt-28 lg:hidden"
+          className="fixed inset-0 flex flex-col justify-between no-scrollbar overflow-y-auto bg-paper px-6 pb-6 pt-24 lg:hidden"
         >
+          {/* As large as the screen width and height allow for six links */}
           <ul className="flex flex-col gap-1">
             {Navlink.map(({ id, link }, i) => (
               <li key={id} className="menu-item-in" style={{ "--delay": `${i * 60}ms` }}>
                 <a
                   href={`#${link}`}
                   onClick={(e) => goTo(e, link)}
-                  className="display block py-1.5 text-5xl capitalize sm:text-6xl"
+                  className="display block py-1.5 text-[clamp(2.25rem,min(15.5vw,(100svh-17rem)/6.12),6rem)] capitalize"
                 >
                   {link}
                 </a>
               </li>
             ))}
           </ul>
-          <p className="script text-3xl">Full-stack developer, Oran</p>
+          <p className="script mt-3 whitespace-nowrap text-[min(8.6vw,3rem)] leading-tight">Full-stack developer, Oran</p>
         </div>
       )}
     </header>
