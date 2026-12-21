@@ -65,6 +65,8 @@ Do not:
   phrase of a heading ("Skills *my toolbox*"). Never for small text or words in capitals.
 - **Instrument Serif italic** (`.note`) is used for technical words (stack band, projects arc),
   service titles and small labels.
+- In `SectionHeading` that phrase is a small note (`.heading-note`): about half the title size,
+  level with the title and tilted by -7deg.
 - `.mark` puts a sky marker behind a phrase. Use it at most once per page.
 - The script line of a heading is set in `navy`.
 - Section titles always use `SectionHeading`.

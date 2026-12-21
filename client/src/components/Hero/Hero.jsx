@@ -102,7 +102,7 @@ const Hero = () => {
           className="hero-line mt-6 max-w-xl text-base leading-relaxed text-ink/65 md:text-lg"
           style={{ "--delay": "280ms" }}
         >
-          “Building clean, scalable and modern applications with a strong focus on performance and
+          “Building clean and modern applications with a strong focus on performance and
           user experience.”
         </p>
 

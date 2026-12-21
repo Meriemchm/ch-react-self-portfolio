@@ -278,6 +278,17 @@
   padding: 0.2em 0.2em 0.4em 0.35em;
   margin: -0.2em -0.2em -0.4em -0.35em;
 }
+/* Script phrase beside a section title: smaller and tilted, level with it,
+   like a note added by hand. Goes below the title when there is no room. */
+.heading-note {
+  position: relative;
+  top: -0.1em;
+  left: 0.4em;
+  font-size: 0.56em;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+  transform-origin: 0 100%;
+}
 .reveal-ready .reveal .word > span {
   transform: translateY(105%);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
