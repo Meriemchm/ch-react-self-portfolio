@@ -88,7 +88,7 @@ const Hero = () => {
             className="hero-line display block text-[clamp(2.75rem,7.5vw,6rem)] text-navy"
             style={{ "--delay": "80ms" }}
           >
-            Hey, I’m Chami Meriem.
+            Chami Meriem.
           </span>
           <span
             className="hero-line script mt-2 block min-h-[1.15em] text-[clamp(1.9rem,min(10vw,1rem+6vw),6rem)] leading-[1.15] text-ink"
