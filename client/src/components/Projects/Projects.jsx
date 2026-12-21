@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { MenuItem } from "../../Data/MenuItem";
 import { Projects as ProjectData } from "../../Data/Projects";
 import SectionHeading from "../ui/SectionHeading";
-import ProjectDialog from "./ProjectDialog";
 import ArcHeading from "./ArcHeading";
 import ProjectFolder from "./ProjectFolder";
 import ProjectIndex from "./ProjectIndex";
+
+// The dialog brings the carousel library with it, so it is loaded after the page.
+const loadDialog = () => import("./ProjectDialog");
+const ProjectDialog = lazy(loadDialog);
 
 // Display order follows Data/MenuItem.jsx.
 const ordered = MenuItem.map(({ title }) => ProjectData.find((p) => p.title === title)).filter(Boolean);
@@ -18,6 +21,17 @@ const others = ordered.filter((p) => !p.featured);
 
 const Projects = () => {
   const [selected, setSelected] = useState(null);
+
+  // Fetch the dialog once the page has loaded, so the first click is instant.
+  useEffect(() => {
+    const preload = () => loadDialog().catch(() => {});
+    if (document.readyState === "complete") {
+      preload();
+      return undefined;
+    }
+    window.addEventListener("load", preload, { once: true });
+    return () => window.removeEventListener("load", preload);
+  }, []);
 
   return (
     <section
@@ -53,7 +67,11 @@ const Projects = () => {
         </a>
       </div>
 
-      <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+      {selected && (
+        <Suspense fallback={null}>
+          <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+        </Suspense>
+      )}
     </section>
   );
 };

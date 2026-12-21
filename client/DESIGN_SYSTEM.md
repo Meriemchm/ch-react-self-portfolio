@@ -101,6 +101,8 @@ Do not:
 - Content fades up once as it scrolls into view.
 - Archive cards fly up; the screenshot sharpens and the note lifts on hover; the scribble draws itself. The services line and the
   timeline draw themselves; the projects arc text drifts.
+- Looping animations use CSS `transform` or `opacity` only, so the GPU runs them.
+  Never loop SVG `<animate>` on text, or animate inside an element with a `filter`.
 - Every animation is turned off under `prefers-reduced-motion`.
 
 ## Adapting outside inspiration

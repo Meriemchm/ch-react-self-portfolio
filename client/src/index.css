@@ -1,3 +1,19 @@
+/* Self-hosted (latin subset), so the first paint does not wait on Google. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./assets/fonts/geist-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -116,10 +132,20 @@
   }
 
   /* Postage stamp: white paper with perforated edges (transparent holes),
-     and a drop shadow that follows the perforation. */
+     and a drop shadow that follows the perforation. The paper is a
+     pseudo-element so the filter is not redrawn when the content animates. */
   .stamp {
     --r: 5px;
+    position: relative;
+    isolation: isolate;
     padding: calc(3 * var(--r)) calc(3 * var(--r)) calc(3.4 * var(--r));
+  }
+  .stamp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background:
       radial-gradient(var(--r), #0000 97%, #fff) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) /
         calc(3 * var(--r)) calc(3 * var(--r)),
@@ -294,6 +320,11 @@
     transform: translateY(-10px) rotate(8deg);
   }
 }
+@keyframes arc-drift {
+  to {
+    transform: rotate(var(--arc-angle));
+  }
+}
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -372,6 +403,13 @@
 }
 .spin-slow {
   animation: spin 22s linear infinite;
+}
+/* Projects arc text: turns around the centre of its circle, (500, 1080) in
+   the "0 8 1000 190" viewBox. */
+.arc-drift {
+  transform-origin: 50% calc(1072 / 190 * 100%);
+  animation: arc-drift 40s linear infinite;
+  will-change: transform;
 }
 .about-plus {
   animation: float-y 5s ease-in-out infinite;
@@ -478,6 +516,7 @@
   .fastener-in,
   .clip-wiggle,
   .spin-slow,
+  .arc-drift,
   .about-plus {
     animation: none !important;
   }

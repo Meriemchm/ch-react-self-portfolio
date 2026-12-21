@@ -1,8 +1,12 @@
 import { TypeAnimation } from "react-type-animation";
 import { Link } from "react-scroll";
-import { Projects } from "../../Data/Projects";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
+import flexflow from "../../assets/Images/hero/flexflow.webp";
+import pygmalion from "../../assets/Images/hero/pygmalion-1.webp";
+import adminDash from "../../assets/Images/hero/admin-dash.webp";
+import theGoodSpot from "../../assets/Images/hero/thegoodspot-1.webp";
+import aiStudio from "../../assets/Images/hero/ai-studio.webp";
 import paperClip from "../../assets/Images/clips/paper-clip.webp";
 import safetyPin from "../../assets/Images/clips/safety-pin.webp";
 import tClip from "../../assets/Images/clips/t-clip.webp";
@@ -18,8 +22,8 @@ const ROLES = [
 ];
 
 // Screenshots shown as cards rising out of the arch, from left to right.
-const CARD_TITLES = ["flexflow", "Pygmalion Agency", "e-commerce", "The Good Spot", "AI. Studio"];
-const cards = CARD_TITLES.map((t) => Projects.find((p) => p.title === t)).filter(Boolean);
+// Small 4:3 crops (608x456) of the project screenshots, to keep the hero light.
+const cards = [flexflow, pygmalion, adminDash, theGoodSpot, aiStudio];
 const FAN = [
   { rot: -6, y: 48 },
   { rot: -3, y: 14 },
@@ -138,9 +142,9 @@ const Hero = () => {
         <div className="absolute inset-x-0 -bottom-px h-24 bg-gradient-to-b from-paper/0 to-paper md:h-32" />
 
         <ul className="absolute inset-x-0 top-0 flex justify-center gap-3 px-4 sm:gap-5">
-          {cards.map((p, i) => (
+          {cards.map((src, i) => (
             <li
-              key={p.id}
+              key={src}
               className={`hero-card shrink-0 ${i === 0 || i === 4 ? "hidden md:block" : ""}`}
               style={{ "--i": i }}
             >
@@ -150,7 +154,7 @@ const Hero = () => {
               >
                 <div className="relative w-[11rem] overflow-hidden rounded-2xl border border-ink/10 bg-white p-1 shadow-[0_30px_60px_-25px_rgba(17,17,17,0.45)] sm:w-[15rem] md:w-[16rem] lg:w-[19rem]">
                   <img
-                    src={p.src[0]}
+                    src={src}
                     alt=""
                     className="aspect-[4/3] w-full rounded-xl object-cover object-top"
                   />

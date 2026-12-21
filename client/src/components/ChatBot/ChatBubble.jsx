@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import rebot from "../../assets/Icons/rebot.gif";
+import rebot from "../../assets/Icons/rebot.webp";
 import ChatWindow from "./ChatWindow";
 
 const ChatBubble = () => {

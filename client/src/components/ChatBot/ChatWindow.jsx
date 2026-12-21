@@ -1,5 +1,5 @@
 import { useState } from "react";
-import rebot from "../../assets/Icons/rebot.gif";
+import rebot from "../../assets/Icons/rebot.webp";
 import rebot_img from "../../assets/Icons/rebot.svg";
 import times from "../../assets/Icons/times.svg";
 import check from "../../assets/Icons/check.svg";
