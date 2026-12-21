@@ -44,7 +44,7 @@ export const Projects = [
     src: [AdminDash, AdminDashLight, HomeStore],
     title: "e-commerce",
     description:
-      "I developed a full-stack e-commerce platform with Next.js, featuring two sides: an Admin Dashboard for managing products, inventory, and orders, and a Storefront for customers to browse and purchase items. The database layer runs on MySQL containerized with Docker, making the development environment portable, consistent, and easy to deploy.",
+      "A full-stack e-commerce platform in two parts: a storefront where customers browse and buy, and an admin dashboard to manage products, inventory and orders. I built both with Next.js, on a MySQL database that runs in Docker.",
     techs: ["Next.js", "MySQL", "Prisma ORM", "Docker"],
     category: "Full-stack e-commerce",
     featured: true,
@@ -127,7 +127,7 @@ export const Projects = [
     src: [pygmalion_1, pygmalion_2],
     title: "Pygmalion Agency",
     description:
-      "A modern and elegant website built for Pygmalion Agency, a creative marketing and communication agency based in Belgium. The platform showcases their complete range of services—including digital strategy, content creation, artistic direction, and high-impact video production—with a clean, responsive layout and dynamic visual presentation.",
+      "Pygmalion Agency, a creative marketing and communication agency in Belgium, needed a showcase website for its services, from digital strategy to video production. I took care of everything: the design, the development and the deployment. The website is now online.",
     techs: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
     category: "Client website",
     featured: true,
@@ -151,7 +151,7 @@ export const Projects = [
     src: [yashome_1, yashome_2, yashome_3, yashome_4, yashome_5, yashome_6],
     title: "YasHome",
     description:
-      "A real estate platform for Algeria where visitors search properties for sale or rent, explore new residential developments city by city, and publish their own listings from an account. I worked across the full stack: the Next.js interface, the NestJS API, the SQL database and its migrations, and the Docker deployment.",
+      "A real estate platform for Algeria where visitors search properties for sale or rent, explore new residential developments and publish their own listings. I gave it a complete new identity and added new features on both the Next.js interface and the NestJS API. I also handle the SQL database and its migrations, the maintenance and the Docker deployment on a VPS.",
     techs: ["Next.js", "NestJS", "SQL migrations", "Docker", "Tailwind CSS", "Redux Toolkit", "Zod"],
     category: "Full-stack real estate platform",
     featured: true,
@@ -163,9 +163,9 @@ export const Projects = [
     src: [riff_1, riff_2],
     title: "Riff Promotion",
     description:
-      "A showcase website for Riff Promotion, a property developer in Oran. It presents each residence, such as Al Amwaj and Maqam Al Safwa, on its own page with the project's details and construction status.",
+      "Riff Promotion is a property developer in Oran. Its website presents each residence, such as Al Amwaj and Maqam Al Safwa, with the project's details and construction status. I maintain the website: I make the updates and put each new version online.",
     techs: ["Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
-    category: "Client website",
+    category: "Client website, maintenance",
     featured: true,
     hcode: "",
     hdemo: "https://www.riffpromotion.com",
