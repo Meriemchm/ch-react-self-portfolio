@@ -20,6 +20,12 @@ const ProjectDialog = ({ project, onClose }) => {
     };
   }, [project]);
 
+  // The close event fires late: StrictMode closes and reopens the dialog on
+  // mount, so ignore the event when the dialog is open again.
+  const handleClose = () => {
+    if (ref.current && !ref.current.open) onClose();
+  };
+
   if (!project) return null;
   const { title, category, description, techs, src } = project;
 
@@ -27,7 +33,7 @@ const ProjectDialog = ({ project, onClose }) => {
     <dialog
       ref={ref}
       aria-labelledby="project-dialog-title"
-      onClose={onClose}
+      onClose={handleClose}
       onClick={(e) => e.target === ref.current && onClose()}
       className="project-dialog m-auto w-[min(100%-1.5rem,60rem)] max-h-[92svh] overflow-y-auto rounded-3xl border border-ink/10 bg-white p-0 text-ink shadow-[0_40px_120px_-40px_rgba(23,22,28,0.5)]"
     >

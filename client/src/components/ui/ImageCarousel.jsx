@@ -15,7 +15,7 @@ const ImageCarousel = ({ images, title }) => {
 
   return (
     <div className="project-carousel">
-      <Slider dots infinite speed={500} slidesToShow={1} slidesToScroll={1} arrows adaptiveHeight>
+      <Slider dots infinite speed={500} slidesToShow={1} slidesToScroll={1} arrows={false} adaptiveHeight>
         {images.map((img, idx) => (
           <div key={img}>
             <img
