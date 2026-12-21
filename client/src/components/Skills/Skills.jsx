@@ -72,7 +72,7 @@ const SkillFolder = () => {
               className={`folder-tab shrink-0 whitespace-nowrap px-5 text-sm font-medium sm:px-7 ${
                 selected
                   ? "pb-4 pt-3"
-                  : "pb-2.5 pt-2 text-ink/55 hover:pb-3.5 hover:text-ink"
+                  : "pb-2.5 pt-2 text-ink/65 hover:pb-3.5 hover:text-ink"
               }`}
             >
               {g.label}

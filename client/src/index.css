@@ -97,7 +97,7 @@
 
   /* Small label above a block (sentence case, not tracked caps). */
   .kicker {
-    @apply text-sm font-medium text-ink/55;
+    @apply text-sm font-medium text-ink/65;
   }
 
   /* Section rhythm: every section uses the same vertical padding. */

@@ -115,12 +115,12 @@ const Hero = () => {
               to="contact"
               href="#contact"
               {...scrollProps}
-              className={buttonClasses("solid", "px-7 py-3.5")}
+              className={buttonClasses("solid", "whitespace-nowrap px-7 py-3.5")}
             >
               Contact me
             </Link>
-            <Link to="about" href="#about" {...scrollProps} className={buttonClasses("outline", "border-transparent")}>
-              About me
+            <Link to="projects" href="#projects" {...scrollProps} className={buttonClasses("outline", "whitespace-nowrap border-transparent")}>
+              See my work
             </Link>
           </div>
 

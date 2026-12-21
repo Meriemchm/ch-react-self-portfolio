@@ -11,8 +11,8 @@ import SocialLinks from "../ui/SocialLinks";
 const FORM_ENDPOINT = "https://formspree.io/f/xojpavnj";
 
 const fieldClasses =
-  "w-full rounded-2xl resize-none border border-ink/10 bg-white px-4 py-3 text-ink placeholder-ink/40 transition-colors " +
-  "focus:border-ink/40 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky/60 disabled:opacity-50 aria-[invalid=true]:border-red-600";
+  "w-full rounded-2xl resize-none border border-ink/10 bg-white px-4 py-3 text-ink placeholder-ink/65 transition-colors " +
+  "focus:border-navy focus:bg-white focus:outline-none focus:ring-4 focus:ring-sky/60 disabled:opacity-50 aria-[invalid=true]:border-red-600";
 
 const Contact = () => {
   // idle | submitting | success | error

@@ -38,9 +38,9 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 py-6 text-sm text-ink/50 sm:flex-row sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 py-6 text-sm  sm:flex-row sm:justify-between">
           <p>© {year} Chami Meriem</p>
-          <Link to="home" href="#home" smooth={!reduced} duration={800} className="transition-colors hover:text-ink">
+          <Link to="home" href="#home" smooth={!reduced} duration={800} className="transition-colors hover:text-ink text-navy">
             Back to top
           </Link>
         </div>
