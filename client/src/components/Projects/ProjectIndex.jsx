@@ -3,12 +3,23 @@ import Reveal from "../ui/Reveal";
 // Slight entry tilt of each card, cycled.
 const TILTS = [-3, 2.5, -2, 3, -2.5, 2];
 
-// Scribble drawn across the corner of the note (draws itself on reveal).
-const Scribble = () => (
+// Scribble placement per card, cycled so it looks hand-placed: some cards
+// have it straight, some rotated on another corner, some not at all (null).
+const SCRIBBLES = [
+  "-bottom-5 -left-6",
+  null,
+  "-right-8 -top-3 rotate-[35deg]",
+  "-bottom-6 -right-7 -rotate-[20deg]",
+  null,
+  "-left-16 bottom-8 rotate-[75deg]",
+];
+
+// Scribble drawn across the edge of the note (draws itself on reveal).
+const Scribble = ({ at }) => (
   <svg
     viewBox="0 0 120 60"
     aria-hidden="true"
-    className="pointer-events-none absolute -bottom-5 -left-6 z-20 hidden w-24 sm:block md:w-28"
+    className={`pointer-events-none absolute z-20 hidden w-24 sm:block md:w-28 ${at}`}
   >
     <path
       className="draw-path"
@@ -63,7 +74,7 @@ const ProjectIndex = ({ projects, onOpen }) => (
               </span>
               <span className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/60">{project.description}</span>
             </span>
-            <Scribble />
+            {SCRIBBLES[i % SCRIBBLES.length] && <Scribble at={SCRIBBLES[i % SCRIBBLES.length]} />}
           </Reveal>
           <span className="sr-only">Open details of {project.title}</span>
         </button>
