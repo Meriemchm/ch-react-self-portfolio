@@ -29,6 +29,7 @@ export default {
         display: ['"Geist"', "system-ui", "sans-serif"],
         sans: ['"Geist"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
         serif: ['"Instrument Serif"', "Georgia", "serif"],
+        script: ['"Parisienne"', '"Brush Script MT"', "cursive"],
       },
       maxWidth: {
         page: "76rem",

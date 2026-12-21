@@ -13,6 +13,13 @@
   font-display: swap;
   src: url("./assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Parisienne";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/parisienne-latin.woff2") format("woff2");
+}
 
 @tailwind base;
 @tailwind components;
@@ -63,7 +70,18 @@
     line-height: 1.02;
   }
 
-  /* Italic serif accent (closing phrase of a heading, small asides). */
+  /* Script accent: hero line and closing phrase of a heading. The font has
+     one thin weight: the hairline stroke makes it a little bolder. Keep the
+     letter-spacing at 0, or the joined letters come apart. Not for small text
+     or words in capitals (REST, API), which are hard to read in it. */
+  .script {
+    font-family: "Parisienne", "Brush Script MT", cursive;
+    font-weight: 400;
+    letter-spacing: 0;
+    -webkit-text-stroke: 0.014em currentColor;
+  }
+
+  /* Italic serif for small asides, labels and technical words. */
   .note {
     font-family: "Instrument Serif", Georgia, serif;
     font-style: italic;
@@ -254,10 +272,19 @@
 .word > span {
   display: inline-block;
 }
+/* Script letters reach far outside their line box: a larger mask, pulled back
+   by the same margins so the layout does not move. */
+.word-script {
+  padding: 0.2em 0.2em 0.4em 0.35em;
+  margin: -0.2em -0.2em -0.4em -0.35em;
+}
 .reveal-ready .reveal .word > span {
   transform: translateY(105%);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-ready .reveal .word-script > span {
+  transform: translateY(150%);
 }
 .reveal-ready .reveal.is-visible .word > span {
   transform: none;

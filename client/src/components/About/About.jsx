@@ -23,8 +23,8 @@ const About = () => {
           <Reveal className="flex max-w-xl flex-col items-start">
             <p className="kicker">About me</p>
             <h2 id="about-title" className="display mt-4 text-5xl md:text-7xl">
-              <span className="word" style={{ "--i": 0 }}>
-                <span className="note text-navy">Hello,</span>
+              <span className="word word-script" style={{ "--i": 0 }}>
+                <span className="script text-navy">Hello,</span>
               </span>{" "}
               <span className="word" style={{ "--i": 1 }}>
                 <span>I’m Chami</span>

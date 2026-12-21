@@ -12,7 +12,7 @@ const Footer = () => {
       <div className="page-x">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <p className="note mb-3 text-4xl" aria-hidden="true">Thanks for scrolling.</p>
+            <p className="script mb-3 text-4xl" aria-hidden="true">Thanks for scrolling.</p>
             <p className="max-w-sm text-xl leading-snug text-ink/75">
               Full-stack web developer based in Oran, Algeria. Open to freelance projects and new roles.
             </p>

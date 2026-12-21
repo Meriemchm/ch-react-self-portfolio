@@ -69,8 +69,8 @@ const Contact = () => {
             <span className="word" style={{ "--i": 0 }}>
               <span>Let&apos;s work</span>
             </span>{" "}
-            <span className="word" style={{ "--i": 1 }}>
-              <span className="note text-navy">together</span>
+            <span className="word word-script" style={{ "--i": 1 }}>
+              <span className="script text-navy">together</span>
             </span>
           </h2>
           <p className="mt-6 max-w-md leading-relaxed text-ink/70 md:text-lg">

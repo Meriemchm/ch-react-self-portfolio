@@ -91,7 +91,7 @@ const Hero = () => {
             Hey, I’m Chami Meriem.
           </span>
           <span
-            className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-ink"
+            className="hero-line script mt-2 block min-h-[1.15em] text-[clamp(1.9rem,min(10vw,1rem+6vw),6rem)] leading-[1.15] text-ink"
             style={{ "--delay": "180ms" }}
           >
             {typing ? <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} /> : "Full-stack developer."}

@@ -16,7 +16,7 @@ component classes (`.card`, `.panel`, `.glow` and the others below) are in
 | Token   | Hex       | Role                                                        |
 | ------- | --------- | ----------------------------------------------------------- |
 | `ink`   | `#111111` | Black: text and main buttons                                |
-| `navy`  | `#364C84` | Dark blue accent: italic headline lines, numbers, active nav item, Contact panel, selection |
+| `navy`  | `#364C84` | Dark blue accent: script headline lines, numbers, active nav item, Contact panel, selection |
 | `sky`   | `#95B1EE` | Light blue fills: hero arch, tabs, services line, marker    |
 | `lime`  | `#E7F1A8` | Light green fills: About panel, badges, icon holders, tabs  |
 
@@ -39,13 +39,13 @@ Colour is an accent, never a large flat block.
 
 | Where              | What                                                        |
 | ------------------ | ----------------------------------------------------------- |
-| Hero               | Name in `navy`, italic line in black, sky arch fading into the page. Each screenshot card is pinned by realistic silver stationery cut-outs (`assets/Images/clips/`: wire binder clip, T clip, paper clip, safety pin) that drop in after the cards rise |
+| Hero               | Name in `navy`, script line in black, sky arch fading into the page. Each screenshot card is pinned by realistic silver stationery cut-outs (`assets/Images/clips/`: wire binder clip, T clip, paper clip, safety pin) that drop in after the cards rise |
 | Buttons            | Main actions are lime pills with black text (black on hover) |
 | Stack band         | Large italic serif words in black with sky stars            |
 | Skills             | Folder with one tab per group; the skills are stacked, tilted pills in the paper colour with navy text. No colour change on hover or touch; hover only straightens the tilt |
 | Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
 | Testimonials       | Fiverr reviews on white paper notes, each over a second sheet (white, pale sky or pale lime) and held by a navy push pin or a silver clip; sky quote marks, black rating pill |
-| Section headings   | Black title, italic serif phrase in `navy`                  |
+| Section headings   | Black title, script phrase in `navy`                  |
 | About              | White stamp panel (perforated edge) with soft sky and lime light (`.glow`) |
 | Contact            | White stamp panel (perforated edge) with soft lime and sky light; form on a paper card |
 | Small details      | Sky badge dot, sky services line (1.5px), sky footer name at 50% |
@@ -61,10 +61,12 @@ Do not:
 - **Geist** is used for everything.
   - `.display` is the headline style: weight 500, tight letter-spacing, sentence case.
   - `.kicker` is a small sentence-case label above a block. Do not use tracked capitals.
-- **Instrument Serif italic** (`.note`) is used only for the closing phrase of a
-  heading ("Skills *my toolbox*") and for short asides.
+- **Parisienne**, a script font (`.script`), is used for the hero typing line and the closing
+  phrase of a heading ("Skills *my toolbox*"). Never for small text or words in capitals.
+- **Instrument Serif italic** (`.note`) is used for technical words (stack band, projects arc),
+  service titles and small labels.
 - `.mark` puts a sky marker behind a phrase. Use it at most once per page.
-- The italic serif line of a heading is set in `navy`.
+- The script line of a heading is set in `navy`.
 - Section titles always use `SectionHeading`.
 
 ## Components

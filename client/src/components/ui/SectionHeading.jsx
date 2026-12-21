@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Reveal from "./Reveal";
 
 // Section title: a light sans headline whose words slide up from a mask,
-// with an optional italic serif continuation (`note`).
+// with an optional script continuation (`note`).
 const SectionHeading = ({ id, title, intro, note, kicker, className = "" }) => {
   const words = title.split(" ");
   return (
@@ -21,8 +21,8 @@ const SectionHeading = ({ id, title, intro, note, kicker, className = "" }) => {
           {note && (
             <>
               {" "}
-              <span className="word" style={{ "--i": words.length }}>
-                <span className="note text-navy">{note}</span>
+              <span className="word word-script" style={{ "--i": words.length }}>
+                <span className="script text-navy">{note}</span>
               </span>
             </>
           )}

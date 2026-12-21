@@ -54,7 +54,7 @@ const ArcHeading = ({ id }) => {
         </svg>
       </div>
       <h2 id={id} className="display mx-auto max-w-3xl text-[2.5rem] sm:text-5xl lg:text-6xl">
-        Here are some of the <span className="note">projects</span> I’ve brought to life…
+        Here are some of the <span className="script ml-[0.12em]">projects</span> I’ve brought to life…
       </h2>
       <p className="mx-auto mt-5 max-w-lg leading-relaxed text-ink/60">
         Client websites, full-stack platforms and APIs. Open any project for screenshots and links.

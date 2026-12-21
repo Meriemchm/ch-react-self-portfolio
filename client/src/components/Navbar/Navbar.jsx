@@ -140,7 +140,7 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <p className="note text-3xl">Full-stack developer, Oran</p>
+          <p className="script text-3xl">Full-stack developer, Oran</p>
         </div>
       )}
     </header>
