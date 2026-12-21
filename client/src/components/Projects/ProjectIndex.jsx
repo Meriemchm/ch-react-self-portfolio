@@ -61,7 +61,7 @@ const ProjectIndex = ({ projects, onOpen }) => (
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
 
           {/* Taped note */}
-          <Reveal as="span" className="relative z-10 block w-full max-w-sm">
+          <Reveal as="span" className="reveal-static-lite relative z-10 block w-full max-w-sm">
             <span className="relative block bg-white px-6 pb-6 pt-7 text-center shadow-lift transition-transform duration-500 group-hover:-translate-y-1.5 sm:px-8">
               <span
                 aria-hidden="true"

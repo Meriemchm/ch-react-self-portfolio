@@ -132,25 +132,33 @@
   }
 
   /* Postage stamp: white paper with perforated edges (transparent holes),
-     and a drop shadow that follows the perforation. The paper is a
-     pseudo-element so the filter is not redrawn when the content animates. */
+     and a soft shadow that shows through them. The shadow is a plain
+     box-shadow on its own box, set back behind the holes: same look as a
+     drop-shadow filter, but cheap enough for phones. */
   .stamp {
     --r: 5px;
     position: relative;
     isolation: isolate;
     padding: calc(3 * var(--r)) calc(3 * var(--r)) calc(3.4 * var(--r));
   }
-  .stamp::before {
+  .stamp::before,
+  .stamp::after {
     content: "";
     position: absolute;
-    inset: 0;
     z-index: -1;
     pointer-events: none;
+  }
+  .stamp::after {
+    inset: var(--r);
+    z-index: -2;
+    box-shadow: 0 14px 36px rgb(17 17 17 / 0.12);
+  }
+  .stamp::before {
+    inset: 0;
     background:
       radial-gradient(var(--r), #0000 97%, #fff) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) /
         calc(3 * var(--r)) calc(3 * var(--r)),
       linear-gradient(#fff 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
-    filter: drop-shadow(0 14px 18px rgb(17 17 17 / 0.12));
   }
 
   /* Large stamp for whole sections (About, Contact): bigger perforation. */
@@ -421,7 +429,8 @@
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
-.marquee-track.is-paused,
+/* Set by useOnScreen: loops stop while they are scrolled away. */
+.is-paused,
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -498,8 +507,10 @@
   stroke: rgb(17 17 17 / 0.08);
   stroke-width: 1;
 }
+/* The top-right corner is square on phones: the tab row scrolls past it there,
+   and a rounded corner would leave a gap under the tabs. */
 .folder-back {
-  @apply relative rounded-b-[1.5rem] rounded-tr-[1.5rem] border border-ink/[0.08] bg-white shadow-soft md:rounded-b-block md:rounded-tr-block;
+  @apply relative rounded-b-[1.5rem] border border-ink/[0.08] bg-white shadow-soft md:rounded-b-block md:rounded-tr-block;
 }
 .folder-front {
   @apply relative;
@@ -529,18 +540,26 @@
 
 /* ---------- Lite mode ---------- */
 
-/* Phones and touch screens: content shows without reveals (see main.jsx) and
-   nothing here is redrawn while scrolling. Same query as `lite:`. */
+/* Phones and touch screens: same animations as desktop, tuned for a fast
+   finger scroll. Shorter moves and no stagger between blocks, since they are
+   stacked and arrive one by one. Same query as `lite:`. */
 @media (max-width: 767px), (pointer: coarse) {
-  .spin-slow,
-  .arc-drift {
-    animation: none;
-    will-change: auto;
+  .reveal-ready .reveal {
+    transform: translateY(20px);
+    transition-duration: 0.55s;
+    transition-delay: 0ms;
   }
-  /* A plain shadow instead of a filter over the whole section. */
-  .stamp::before {
-    filter: none;
-    box-shadow: 0 12px 28px -8px rgb(17 17 17 / 0.16);
+  .reveal-ready .reveal.reveal-doc {
+    transform: translateY(56px) rotate(var(--from-rot, 9deg)) scale(0.96);
+    transition-duration: 0.5s, 0.75s;
+    transition-delay: 0ms;
+  }
+  /* One of two nested reveals: only the other one moves here, as fading a
+     block inside a fading block is the costliest thing to draw. */
+  .reveal-ready .reveal.reveal-static-lite {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
   .project-dialog::backdrop {
     backdrop-filter: none;

@@ -10,8 +10,8 @@
 // other shade; do not add new hues.
 
 // Phones and touch screens: `lite:` switches off effects that make scrolling
-// slow there (blurs, filters, blend modes). Keep in sync with LITE_QUERY in
-// src/lib/liteQuery.js and the "Lite mode" block in src/index.css.
+// slow there (blurs, filters, blend modes). Keep in sync with the "Lite mode"
+// block in src/index.css.
 const LITE = "@media (max-width: 767px), (pointer: coarse)";
 
 export default {

@@ -23,7 +23,7 @@ const Services = () => {
           intro="What I can build for you as a freelancer."
         />
 
-        <Reveal as="div" className="relative mt-20">
+        <Reveal as="div" className="reveal-static-lite relative mt-20">
           {/* Wavy line behind the cards, drawn on reveal */}
           <svg
             aria-hidden="true"

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import useOnScreen from "../../hooks/useOnScreen";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import Reveal from "../ui/Reveal";
 
@@ -17,6 +18,8 @@ const CIRCLE = `M 20 180 A ${RADIUS} ${RADIUS} 0 0 1 980 1980 A ${RADIUS} ${RADI
 const ArcHeading = ({ id }) => {
   const reduced = useReducedMotion();
   const textRef = useRef(null);
+  const arcRef = useRef(null);
+  const onScreen = useOnScreen(arcRef);
   // Angle covered by one repetition of the text, so the loop is seamless.
   const [angle, setAngle] = useState(0);
 
@@ -35,12 +38,13 @@ const ArcHeading = ({ id }) => {
   return (
     <Reveal className="text-center">
       <div
+        ref={arcRef}
         className="mx-auto mb-4 aspect-[1000/190] w-full max-w-5xl overflow-hidden [clip-path:inset(0_2%)] sm:mb-0 lg:-mb-4"
         aria-hidden="true"
       >
         <svg
           viewBox="0 8 1000 190"
-          className={`block w-full overflow-visible ${!reduced && angle > 0 ? "arc-drift" : ""}`}
+          className={`block w-full overflow-visible ${!reduced && angle > 0 ? "arc-drift" : ""} ${onScreen ? "" : "is-paused"}`}
           style={{ "--arc-angle": `${-angle}deg` }}
         >
           <path id="projects-arc" d={CIRCLE} fill="none" />

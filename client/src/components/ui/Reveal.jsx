@@ -24,7 +24,8 @@ const Reveal = ({ as: Tag = "div", delay = 0, variant = "up", className = "", st
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      // Threshold 0: a tall block must not wait for a share of its height.
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 }
     );
     observer.observe(node);
     return () => observer.disconnect();

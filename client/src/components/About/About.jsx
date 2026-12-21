@@ -1,11 +1,16 @@
+import { useRef } from "react";
 import personal from "../../assets/Images/personal.jpg";
 import vector from "../../assets/Icons/vector.svg";
 import circle from "../../assets/Icons/circle.svg";
+import useOnScreen from "../../hooks/useOnScreen";
 import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import SocialLinks from "../ui/SocialLinks";
 
-const About = () => (
+const About = () => {
+  const circleRef = useRef(null);
+  const circleOnScreen = useOnScreen(circleRef);
+  return (
   <section id="about" name="about" aria-labelledby="about-title" className="section">
     <div className="page-x">
       <div className="stamp stamp-lg relative px-6 py-14 sm:px-12 sm:py-16 md:px-16 md:py-24">
@@ -45,10 +50,11 @@ const About = () => (
           {/* Photo with decorations */}
           <Reveal delay={150} className="group relative w-[min(72vw,20rem)] md:w-[22rem] lg:w-[24rem]">
             <img
+              ref={circleRef}
               src={circle}
               alt=""
               aria-hidden="true"
-              className="spin-slow pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none opacity-25"
+              className={`spin-slow pointer-events-none absolute -left-[8%] top-[4%] z-0 w-[112%] max-w-none opacity-25 ${circleOnScreen ? "" : "is-paused"}`}
             />
             <div className="relative z-10 rounded-full bg-white p-1 shadow-lift transition-transform duration-700 ease-out group-hover:scale-[1.03]">
               <img
@@ -77,6 +83,7 @@ const About = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default About;
