@@ -102,7 +102,7 @@ const Testimonials = () => (
         href={fiverr}
         target="_blank"
         rel="noreferrer"
-        className="mt-20 inline-flex items-center gap-2 text-lg font-semibold md:mt-28"
+        className="mt-20 inline-flex min-h-11 items-center gap-2 text-lg font-semibold md:mt-28"
       >
         <span className="link">Read all reviews on Fiverr</span>
         <FiArrowUpRight aria-hidden="true" />

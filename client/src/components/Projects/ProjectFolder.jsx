@@ -58,8 +58,8 @@ const ProjectFolder = ({ projects, onOpen }) => {
               style={{ zIndex: selected ? projects.length + 1 : projects.length - i }}
               className={`folder-tab shrink-0 whitespace-nowrap px-5 text-sm font-medium capitalize sm:px-7 ${
                 selected
-                  ? "pb-4 pt-3"
-                  : "pb-2.5 pt-2 text-ink/65 hover:pb-3.5 hover:text-ink"
+                  ? "pb-5 pt-3.5"
+                  : "py-3 text-ink/65 hover:pb-4 hover:text-ink"
               }`}
             >
               {p.title}
@@ -91,7 +91,7 @@ const ProjectFolder = ({ projects, onOpen }) => {
               <button
                 type="button"
                 onClick={() => onOpen(project)}
-                className="link px-4 py-2 text-sm font-medium"
+                className="link min-h-11 px-4 py-2 text-sm font-medium"
               >
                 Screenshots ({src.length})
               </button>

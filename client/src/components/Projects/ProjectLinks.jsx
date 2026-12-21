@@ -15,7 +15,7 @@ const ProjectLinks = ({ project }) => {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className={buttonClasses("solid", "!px-4 !py-2 !text-sm")}
+            className={buttonClasses("solid", "min-h-11 !px-4 !py-2 !text-sm")}
           >
             {label}
             <FiArrowUpRight aria-hidden="true" />
@@ -29,7 +29,7 @@ const ProjectLinks = ({ project }) => {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className={buttonClasses("outline", "!px-4 !py-2 !text-sm")}
+            className={buttonClasses("outline", "min-h-11 !px-4 !py-2 !text-sm")}
           >
             <AiFillGithub aria-hidden="true" size={18} />
             {label}

@@ -55,7 +55,7 @@ const Projects = () => {
           href="https://github.com/Meriemchm"
           target="_blank"
           rel="noreferrer"
-          className="group mt-20 inline-flex items-center gap-3 text-lg font-semibold"
+          className="group mt-16 inline-flex min-h-11 items-center gap-3 text-lg font-semibold"
         >
           <FaGithub size={28} aria-hidden="true" />
           <span className="link">

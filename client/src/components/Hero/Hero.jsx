@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { Link } from "react-scroll";
 import useOnScreen from "../../hooks/useOnScreen";
@@ -14,14 +14,9 @@ import safetyPin from "../../assets/Images/clips/safety-pin.webp";
 import tClip from "../../assets/Images/clips/t-clip.webp";
 import wireBinder from "../../assets/Images/clips/wire-binder.webp";
 
-const ROLES = [
-  "Full-stack developer.",
-  2200,
-  "Frontend developer.",
-  2200,
-  "Master’s in AI.",
-  2200,
-];
+const ROLE = "Full-stack developer.";
+// Typed once, ending on the main role.
+const ROLES = [ROLE, 1200, "Frontend developer.", 1200, "Master’s in AI.", 1200, ROLE, 800];
 
 // Screenshots shown as cards rising out of the arch, from left to right.
 // Small 4:3 crops (608x456) of the project screenshots, to keep the hero light.
@@ -64,8 +59,13 @@ const Fastener = ({ src, at, i }) => (
 const Hero = () => {
   const reduced = useReducedMotion();
   const titleRef = useRef(null);
-  // The typing effect stops once the title is scrolled away.
-  const typing = useOnScreen(titleRef) && !reduced;
+  // The typing effect plays once. It also ends when the title is scrolled away.
+  const [typed, setTyped] = useState(false);
+  const titleOnScreen = useOnScreen(titleRef);
+  const typing = !typed && !reduced;
+  useEffect(() => {
+    if (!titleOnScreen) setTyped(true);
+  }, [titleOnScreen]);
   const scrollProps = { smooth: !reduced, duration: 600, offset: -88 };
 
   return (
@@ -94,7 +94,17 @@ const Hero = () => {
             className="hero-line script mt-2 block min-h-[1.15em] text-[clamp(1.9rem,min(10vw,1rem+6vw),6rem)] leading-[1.15] text-ink"
             style={{ "--delay": "180ms" }}
           >
-            {typing ? <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} /> : "Full-stack developer."}
+            {typing ? (
+              <>
+                {/* Screen readers get the role once, not letter by letter */}
+                <span className="sr-only">{ROLE}</span>
+                <span aria-hidden="true">
+                  <TypeAnimation sequence={[...ROLES, () => setTyped(true)]} speed={50} />
+                </span>
+              </>
+            ) : (
+              ROLE
+            )}
           </span>
         </h1>
 

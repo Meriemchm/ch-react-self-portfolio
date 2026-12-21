@@ -65,7 +65,7 @@ const Navbar = () => {
           {...scrollProps}
           offset={0}
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2"
+          className="flex min-h-11 items-center gap-2"
           aria-label="Chami Meriem, back to top"
         >
           <img src={logo} alt="" width="205" height="117" className="h-8 w-auto md:h-9" />
@@ -82,7 +82,7 @@ const Navbar = () => {
                 spy
                 {...scrollProps}
                 activeClass="!bg-ink !text-white"
-                className="block rounded-full px-4 py-2 text-[15px] font-medium capitalize text-ink/65 transition-colors duration-300 hover:text-ink"
+                className="flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium capitalize text-ink/65 transition-colors duration-300 hover:text-ink"
               >
                 {link}
               </Link>
@@ -94,7 +94,7 @@ const Navbar = () => {
           to="contact"
           href="#contact"
           {...scrollProps}
-          className={buttonClasses("solid", "hidden !py-2.5 lg:inline-flex")}
+          className={buttonClasses("solid", "hidden min-h-11 !py-2.5 lg:inline-flex")}
         >
           Contact me
         </Link>

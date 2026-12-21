@@ -1,4 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { buttonClasses } from "../ui/buttonStyles";
 import Reveal from "../ui/Reveal";
+
+// Phones show this many projects first, then a "show more" button.
+const PHONE_LIMIT = 3;
 
 // Slight entry tilt of each card, cycled.
 const TILTS = [-3, 2.5, -2, 3, -2.5, 2];
@@ -19,7 +24,7 @@ const Scribble = ({ at }) => (
   <svg
     viewBox="0 0 120 60"
     aria-hidden="true"
-    className={`pointer-events-none absolute z-20 hidden w-24 sm:block md:w-28 ${at}`}
+    className={`pointer-events-none absolute z-20 hidden w-28 lg:block ${at}`}
   >
     <path
       className="draw-path"
@@ -33,54 +38,79 @@ const Scribble = ({ at }) => (
   </svg>
 );
 
-// The remaining projects: the screenshot fills the card and a white note,
-// taped on top, carries the category, title, stack and a short description.
-const ProjectIndex = ({ projects, onOpen }) => (
-  <ul className="grid gap-8 md:grid-cols-2">
-    {projects.map((project, i) => (
-      <Reveal
-        as="li"
-        key={project.id}
-        variant="doc"
-        delay={(i % 2) * 140}
-        style={{ "--from-rot": `${TILTS[i % TILTS.length]}deg` }}
-      >
+// The remaining projects: the screenshot fills the card and a white note, taped
+// on top, carries the category, title, stack and a short description. On phones and
+// tablets the note is smaller, sits along the bottom and leaves the description out, so
+// the screenshot stays visible.
+const ProjectIndex = ({ projects, onOpen }) => {
+  const [expanded, setExpanded] = useState(false);
+  const firstExtra = useRef(null);
+
+  // The button disappears once used: move the focus to the first new project.
+  useEffect(() => {
+    if (expanded) firstExtra.current?.focus({ preventScroll: true });
+  }, [expanded]);
+
+  return (
+    <>
+      <ul className="grid gap-8 md:grid-cols-2">
+        {projects.map((project, i) => (
+          <Reveal
+            as="li"
+            key={project.id}
+            variant="doc"
+            delay={(i % 2) * 140}
+            className={i >= PHONE_LIMIT && !expanded ? "max-md:hidden" : ""}
+            style={{ "--from-rot": `${TILTS[i % TILTS.length]}deg` }}
+          >
+            <button
+              ref={i === PHONE_LIMIT ? firstExtra : undefined}
+              type="button"
+              onClick={() => onOpen(project)}
+              className="group relative flex aspect-[5/4] w-full items-end justify-center overflow-hidden rounded-3xl border border-ink/10 bg-paper p-4 text-left sm:aspect-[16/11] lg:items-center lg:p-8"
+            >
+              {/* Screenshot as the backdrop */}
+              <img
+                src={project.src[0]}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-[transform,filter,opacity] duration-700 lite:transition-none lg:scale-105 lg:opacity-80 lg:blur-[2px] lg:group-hover:scale-110 lg:group-hover:opacity-100 lg:group-hover:blur-0 lg:lite:blur-none"
+              />
+              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
+
+              {/* Taped note */}
+              <Reveal as="span" className="reveal-static-lite relative z-10 block w-full max-w-xs lg:max-w-sm">
+                <span className="relative block bg-white px-5 pb-4 pt-5 text-center shadow-lift transition-transform duration-500 group-hover:-translate-y-1.5 lg:px-8 lg:pb-6 lg:pt-7">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-sky/50 backdrop-blur-sm lite:backdrop-blur-none"
+                  />
+                  <span className="note block text-lg leading-tight text-navy lg:leading-7">{project.category}</span>
+                  <span className="display mt-1 block text-2xl capitalize leading-tight lg:mt-2 lg:text-4xl lg:leading-tight">{project.title}</span>
+                  <span className="mt-2 block text-xs font-semibold text-ink/70 lg:mt-3">
+                    {project.techs.slice(0, 3).join(" · ")}
+                  </span>
+                  <span className="mt-3 hidden text-sm leading-relaxed text-ink/60 lg:line-clamp-2">{project.description}</span>
+                </span>
+                {SCRIBBLES[i % SCRIBBLES.length] && <Scribble at={SCRIBBLES[i % SCRIBBLES.length]} />}
+              </Reveal>
+              <span className="sr-only">Open details of {project.title}</span>
+            </button>
+          </Reveal>
+        ))}
+      </ul>
+      {!expanded && projects.length > PHONE_LIMIT && (
         <button
           type="button"
-          onClick={() => onOpen(project)}
-          className="group relative grid w-full place-items-center overflow-hidden rounded-3xl border border-ink/[0.07] bg-paper px-5 py-16 text-left sm:aspect-[16/11] sm:p-8"
+          onClick={() => setExpanded(true)}
+          className={buttonClasses("outline", "mt-8 w-full md:hidden")}
         >
-          {/* Screenshot as the backdrop */}
-          <img
-            src={project.src[0]}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-80 blur-[2px] lite:blur-none lite:transition-none transition-[transform,filter,opacity] duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:blur-0"
-          />
-          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
-
-          {/* Taped note */}
-          <Reveal as="span" className="reveal-static-lite relative z-10 block w-full max-w-sm">
-            <span className="relative block bg-white px-6 pb-6 pt-7 text-center shadow-lift transition-transform duration-500 group-hover:-translate-y-1.5 sm:px-8">
-              <span
-                aria-hidden="true"
-                className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-sky/50 backdrop-blur-sm lite:backdrop-blur-none"
-              />
-              <span className="note block text-lg text-navy">{project.category}</span>
-              <span className="display mt-2 block text-3xl capitalize leading-tight md:text-4xl">{project.title}</span>
-              <span className="mt-3 block text-xs font-semibold text-ink/70">
-                {project.techs.slice(0, 3).join(" · ")}
-              </span>
-              <span className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/60">{project.description}</span>
-            </span>
-            {SCRIBBLES[i % SCRIBBLES.length] && <Scribble at={SCRIBBLES[i % SCRIBBLES.length]} />}
-          </Reveal>
-          <span className="sr-only">Open details of {project.title}</span>
+          Show {projects.length - PHONE_LIMIT} more projects
         </button>
-      </Reveal>
-    ))}
-  </ul>
-);
+      )}
+    </>
+  );
+};
 
 export default ProjectIndex;

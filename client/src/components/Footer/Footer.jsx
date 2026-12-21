@@ -19,7 +19,7 @@ const Footer = () => {
             <SocialLinks className="mt-8" />
           </div>
           <nav aria-label="Footer" className="md:col-span-6 md:justify-self-end">
-            <ul className="grid grid-cols-2 gap-x-12 gap-y-3">
+            <ul className="grid grid-cols-2 gap-x-12">
               {Navlink.map(({ id, link }) => (
                 <li key={id}>
                   <Link
@@ -28,7 +28,7 @@ const Footer = () => {
                     smooth={!reduced}
                     duration={600}
                     offset={-88}
-                    className="capitalize text-ink/60 transition-colors hover:text-ink"
+                    className="inline-flex min-h-11 min-w-11 items-center capitalize text-ink/60 transition-colors hover:text-ink"
                   >
                     {link}
                   </Link>
@@ -38,9 +38,9 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 py-6 text-sm  sm:flex-row sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-ink/10 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Chami Meriem</p>
-          <Link to="home" href="#home" smooth={!reduced} duration={800} className="transition-colors hover:text-ink text-navy">
+          <Link to="home" href="#home" smooth={!reduced} duration={800} className="inline-flex min-h-11 w-fit items-center transition-colors hover:text-ink text-navy">
             Back to top
           </Link>
         </div>

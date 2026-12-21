@@ -32,7 +32,7 @@ Other rules:
 - Text is only ever `ink` or `navy` on light surfaces, and white on the navy panel.
 - `sky` and `lime` are fills only.
 - Small labels use `ink/65`. Text is never lighter than `ink/60`: below that it falls under the 4.5:1 contrast minimum.
-- Form fields have an `ink/50` border, so they stand out from the card. Decorative hairlines stay at `ink/10`.
+- Contact form fields keep the `ink/10` hairline; the chat field uses `ink/50`. Both turn navy on focus.
 
 ### Use colour sparingly
 
@@ -90,6 +90,7 @@ Do not:
 | `.link`                  | Inline link with a thin underline           |
 | `buttonClasses(variant)` | `solid` (lime, black text), `light` (on dark), `outline` |
 | `ChatBubble`, `ChatWindow` | AI assistant: lime round button (slides away on phones while scrolling down); `rounded-3xl` white window, paper message area, black bubbles for the visitor |
+| Archive card (`ProjectIndex`) | Softened screenshot with a taped note in the middle: category, title, stack and two lines of description. Below 1024px: sharp screenshot and a smaller note along the bottom without the description. Phones show three cards before a "Show more" button |
 
 ### Other rules
 
@@ -98,6 +99,7 @@ Do not:
   - `rounded-3xl` for cards and dialogs.
   - `rounded-2xl` / `rounded-xl` for images.
   - `rounded-full` for buttons, chips and badges.
+- Tap areas are at least 44px high (`min-h-11`), also for text links.
 - Borders are always thin: 1px hairlines (`border-ink/10`). Image frames are at most `p-1`.
   No thick outlines, thick coloured frames or offset shadows.
 - Shadows: `shadow-soft` at rest, `shadow-lift` on hover.
@@ -107,8 +109,10 @@ Do not:
 - The hero runs one entrance sequence: text, then the arch and its cards.
 - Headings reveal word by word.
 - Content fades up once as it scrolls into view.
-- Archive cards fly up; the screenshot sharpens and the note lifts on hover; the scribble draws itself. The services line and the
-  timeline draw themselves; the projects arc text drifts.
+- Archive cards fly up; the screenshot sharpens and the note lifts on hover; the scribble draws itself. The services line
+  and the timeline draw themselves; the projects arc text slides for 5 seconds, then rests.
+- The hero typing line plays once and ends on the main role.
+- Only the stack band and the circle around the portrait loop. The pause button under the band stops both.
 - Looping animations use CSS `transform` or `opacity` only, so the GPU runs them.
   Never loop SVG `<animate>` on text, or animate inside an element with a `filter`.
 - Phones and touch screens keep every animation, with shorter and quicker reveals (the "Lite mode"

@@ -383,6 +383,9 @@
   }
 }
 @keyframes arc-drift {
+  from {
+    transform: rotate(calc(var(--arc-angle) + 14deg));
+  }
   to {
     transform: rotate(var(--arc-angle));
   }
@@ -466,12 +469,11 @@
 .spin-slow {
   animation: spin 22s linear infinite;
 }
-/* Projects arc text: turns around the centre of its circle, (500, 1080) in
+/* Projects arc text: slides in once, then rests. It turns around the centre of its circle, (500, 1080) in
    the "0 8 1000 190" viewBox. */
 .arc-drift {
   transform-origin: 50% calc(1072 / 190 * 100%);
-  animation: arc-drift 40s linear infinite;
-  will-change: transform;
+  animation: arc-drift 5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 .about-plus {
   animation: float-y 5s ease-in-out infinite;
@@ -479,8 +481,11 @@
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
-/* Set by useOnScreen: loops stop while they are scrolled away. */
+/* Set by useOnScreen: loops stop while they are scrolled away. The visitor can
+   also stop them all with the button under the stack band (.motion-paused). */
 .is-paused,
+.motion-paused .marquee-track,
+.motion-paused .spin-slow,
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -621,7 +626,15 @@
   position: static;
   margin-top: 0.75rem;
 }
+.project-carousel .slick-dots li,
+.project-carousel .slick-dots li button {
+  width: 2rem;
+  height: 2.75rem;
+  margin: 0;
+}
 .project-carousel .slick-dots li button:before {
+  width: 2rem;
+  line-height: 2.75rem;
   color: #111111;
   font-size: 10px;
 }

@@ -75,7 +75,7 @@ const Services = () => {
                     smooth={!reduced}
                     duration={600}
                     offset={-88}
-                    className="mt-4 inline-flex w-fit items-center gap-1.5 px-1 text-sm font-medium"
+                    className="mt-2 inline-flex min-h-11 w-fit items-center gap-1.5 px-1 text-sm font-medium"
                   >
                     <span className="link">Ask about it</span>
                     <FiArrowUpRight aria-hidden="true" />

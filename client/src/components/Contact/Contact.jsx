@@ -79,7 +79,7 @@ const Contact = () => {
           </p>
           <a
             href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block break-words text-base font-medium sm:text-lg underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink md:text-xl"
+            className="mt-6 inline-block break-words py-2.5 text-base font-medium sm:text-lg underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink md:text-xl"
           >
             {EMAIL}
           </a>

@@ -12,15 +12,17 @@ const RADIUS = 1020;
 const CIRCLE = `M 20 180 A ${RADIUS} ${RADIUS} 0 0 1 980 1980 A ${RADIUS} ${RADIUS} 0 0 1 20 180`;
 
 // Section intro: a line of text running along an arc above a centred
-// heading. The text drifts along the curve unless reduced motion is on: the
-// whole circle turns with a CSS transform (.arc-drift), which the GPU handles.
+// heading. The text slides along the curve for a few seconds, then rests,
+// unless reduced motion is on: the whole circle turns with a CSS transform
+// (.arc-drift), which the GPU handles.
 // Do not animate startOffset instead, it re-lays out every letter per frame.
 const ArcHeading = ({ id }) => {
   const reduced = useReducedMotion();
   const textRef = useRef(null);
   const arcRef = useRef(null);
   const onScreen = useOnScreen(arcRef);
-  // Angle covered by one repetition of the text, so the loop is seamless.
+  // Angle covered by one repetition of the text, so it comes to rest on
+  // the same words it would show without the animation.
   const [angle, setAngle] = useState(0);
 
   useEffect(() => {
