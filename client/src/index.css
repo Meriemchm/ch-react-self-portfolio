@@ -504,11 +504,9 @@
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
-/* Set by useOnScreen: loops stop while they are scrolled away. The visitor can
-   also stop them all with the button under the stack band (.motion-paused). */
+/* Set by useOnScreen: loops stop while they are scrolled away.
+   The stack band also stops under the mouse. */
 .is-paused,
-.motion-paused .marquee-track,
-.motion-paused .spin-slow,
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }

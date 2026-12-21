@@ -219,9 +219,9 @@ Paper settles into place, then stays still.
   fades up, archive cards and reviews fly up, and lines draw themselves.
 - **The hero role line** types once and ends on the main role. **The arc text** slides for 5 seconds,
   then rests.
-- **Only two things loop:** the stack band and the circle around the portrait. The pause button under
-  the band stops both (`.motion-paused`), and they stop when off screen (`useOnScreen`). Any new loop
-  must do the same.
+- **Only two things loop:** the stack band and the circle around the portrait. Both stop when
+  off screen (`useOnScreen`) and with reduced motion, and the band stops under the mouse. Any new loop
+  must stop off screen too. Known gap: there is no pause button (WCAG 2.2.2), by choice.
 
 | Kind | Duration |
 | ---- | -------- |
