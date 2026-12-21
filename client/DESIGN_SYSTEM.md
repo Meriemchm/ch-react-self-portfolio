@@ -44,6 +44,7 @@ Colour is an accent, never a large flat block.
 | Stack band         | Large italic serif words in black with sky stars            |
 | Skills             | Folder with one tab per group; the skills are stacked, tilted pills in the paper colour with navy text. No colour change on hover or touch; hover only straightens the tilt |
 | Services           | Four postage stamps (`.stamp`): sky picture area, navy icon, italic title and number |
+| Testimonials       | Fiverr reviews on white paper notes, each over a second sheet (white, pale sky or pale lime) and held by a navy push pin or a silver clip; sky quote marks, black rating pill |
 | Section headings   | Black title, italic serif phrase in `navy`                  |
 | About              | White stamp panel (perforated edge) with soft sky and lime light (`.glow`) |
 | Contact            | White stamp panel (perforated edge) with soft lime and sky light; form on a paper card |

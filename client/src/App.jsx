@@ -6,6 +6,7 @@ import Experience from "./components/Experience/Experience";
 import Skills from "./components/Skills/Skills";
 import Services from "./components/Services/Services";
 import Projects from "./components/Projects/Projects";
+import Testimonials from "./components/Testimonials/Testimonials";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
 import ChatBubble from "./components/ChatBot/ChatBubble";
@@ -33,6 +34,7 @@ const App = () => {
         <Skills />
         <Services />
         <Projects />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />
