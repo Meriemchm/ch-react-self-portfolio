@@ -1,7 +1,7 @@
 import { Links } from "../../Data/Links";
 
 const tones = {
-  dark: "border-ink/10 bg-white text-ink hover:border-ink hover:bg-ink hover:text-white",
+  dark: "border-ink/10 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white",
   light: "border-white/30 text-white hover:border-white hover:bg-white hover:text-navy",
 };
 

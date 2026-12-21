@@ -9,6 +9,8 @@ const base =
 const variants = {
   // Main action: light green with black text, black on hover.
   solid: "bg-lime text-ink hover:bg-ink hover:text-white",
+  // Contact form submit and "Visit live site": navy with white text, black on hover.
+  navy: "bg-navy text-white hover:bg-ink",
   // Light action on the navy Contact panel.
   light: "bg-white text-ink hover:bg-white/85",
   // Secondary action.

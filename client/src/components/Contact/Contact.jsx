@@ -137,7 +137,7 @@ const Contact = () => {
                 )}
 
                 <div className="sm:col-span-2">
-                  <button type="submit" disabled={submitting} className={buttonClasses("solid", "w-full sm:w-auto")}>
+                  <button type="submit" disabled={submitting} className={buttonClasses("navy", "w-full sm:w-auto")}>
                     {submitting ? "Sending…" : "Send message"}
                   </button>
                 </div>
