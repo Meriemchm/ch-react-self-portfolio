@@ -1,7 +1,12 @@
+import { useRef } from "react";
+import useOnScreen from "../../hooks/useOnScreen";
+
 // Infinite horizontal text band. The list is rendered twice so the CSS
 // animation can loop at -50%; the copy is hidden from assistive tech. The
 // line height and padding keep italic descenders (g, y, p) inside the clip.
 const Marquee = ({ items, className = "" }) => {
+  const ref = useRef(null);
+  const onScreen = useOnScreen(ref);
   const row = (hidden) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((item) => (
@@ -16,8 +21,8 @@ const Marquee = ({ items, className = "" }) => {
   );
 
   return (
-    <div className={`marquee overflow-hidden py-2 ${className}`}>
-      <div className="marquee-track flex w-max">
+    <div ref={ref} className={`marquee overflow-hidden py-2 ${className}`}>
+      <div className={`marquee-track flex w-max ${onScreen ? "" : "is-paused"}`}>
         {row(false)}
         {row(true)}
       </div>

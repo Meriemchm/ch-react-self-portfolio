@@ -8,6 +8,12 @@
 //   lime  - light green fills: About panel, badges, icon holders
 // White is the card surface. Use opacity (ink/60, navy/10, ...) for every
 // other shade; do not add new hues.
+
+// Phones and touch screens: `lite:` switches off effects that make scrolling
+// slow there (blurs, filters, blend modes). Keep in sync with LITE_QUERY in
+// src/lib/liteQuery.js and the "Lite mode" block in src/index.css.
+const LITE = "@media (max-width: 767px), (pointer: coarse)";
+
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
@@ -36,5 +42,5 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [({ addVariant }) => addVariant("lite", LITE)],
 };

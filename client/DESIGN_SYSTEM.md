@@ -103,6 +103,9 @@ Do not:
   timeline draw themselves; the projects arc text drifts.
 - Looping animations use CSS `transform` or `opacity` only, so the GPU runs them.
   Never loop SVG `<animate>` on text, or animate inside an element with a `filter`.
+- Lite mode, on phones and touch screens: no scroll reveals, blurs, filters or blend modes. Use the
+  `lite:` Tailwind variant to switch an effect off there.
+- Loops stop when they leave the screen (`useOnScreen`).
 - Every animation is turned off under `prefers-reduced-motion`.
 
 ## Adapting outside inspiration

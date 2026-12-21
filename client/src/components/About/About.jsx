@@ -10,8 +10,8 @@ const About = () => (
     <div className="page-x">
       <div className="stamp stamp-lg relative px-6 py-14 sm:px-12 sm:py-16 md:px-16 md:py-24">
         <span aria-hidden="true" className="stamp-clip">
-          <span className="glow -right-24 -top-24 h-96 w-96 bg-sky/30" />
-          <span className="glow -bottom-32 left-1/4 h-80 w-80 bg-lime/40" />
+          <span className="glow -right-24 -top-24 h-96 w-96 [--glow:rgb(149_177_238/0.3)]" />
+          <span className="glow -bottom-32 left-1/4 h-80 w-80 [--glow:rgb(231_241_168/0.4)]" />
         </span>
         <div className="relative z-10 flex flex-col-reverse items-center gap-14 md:flex-row md:justify-between md:gap-10">
           {/* Text */}

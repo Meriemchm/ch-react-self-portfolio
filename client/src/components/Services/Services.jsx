@@ -57,7 +57,7 @@ const Services = () => {
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-top mix-blend-multiply grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:mix-blend-normal"
+                      className="h-full w-full object-cover object-top mix-blend-multiply grayscale lite:mix-blend-normal lite:grayscale-0 lite:transition-none transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0 group-hover:mix-blend-normal"
                     />
                     {/* Icon badge, like the value printed on a stamp */}
                     <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-white text-navy shadow-soft [&_svg]:h-4 [&_svg]:w-4">

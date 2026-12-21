@@ -55,7 +55,7 @@ const Navbar = () => {
         aria-label="Main"
         className={`relative z-10 mx-auto flex h-16 w-full max-w-[74rem] items-center justify-between rounded-full pl-3 pr-2 transition-[background-color,box-shadow] duration-500 md:pl-4 ${
           scrolled || open
-            ? "border border-ink/10 bg-white/80 shadow-[0_10px_30px_-15px_rgba(30,20,51,0.35)] backdrop-blur-md"
+            ? "border border-ink/10 bg-white/80 shadow-[0_10px_30px_-15px_rgba(30,20,51,0.35)] backdrop-blur-md lite:bg-white lite:backdrop-blur-none"
             : "border border-transparent bg-transparent"
         }`}
       >

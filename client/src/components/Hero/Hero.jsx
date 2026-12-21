@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { Link } from "react-scroll";
+import useOnScreen from "../../hooks/useOnScreen";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { buttonClasses } from "../ui/buttonStyles";
 import flexflow from "../../assets/Images/hero/flexflow.webp";
@@ -61,6 +63,9 @@ const Fastener = ({ src, at, i }) => (
 
 const Hero = () => {
   const reduced = useReducedMotion();
+  const titleRef = useRef(null);
+  // The typing effect stops once the title is scrolled away.
+  const typing = useOnScreen(titleRef) && !reduced;
   const scrollProps = { smooth: !reduced, duration: 600, offset: -88 };
 
   return (
@@ -78,7 +83,7 @@ const Hero = () => {
           Full-stack developer in Oran, Algeria
         </p> */}
 
-        <h1 id="hero-title" className="mt-7 max-w-5xl">
+        <h1 ref={titleRef} id="hero-title" className="mt-7 max-w-5xl">
           <span
             className="hero-line display block text-[clamp(2.75rem,7.5vw,6rem)] text-navy"
             style={{ "--delay": "80ms" }}
@@ -89,7 +94,7 @@ const Hero = () => {
             className="hero-line note block min-h-[1.1em] text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-ink"
             style={{ "--delay": "180ms" }}
           >
-            {reduced ? "Full-stack developer." : <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} />}
+            {typing ? <TypeAnimation sequence={ROLES} speed={50} repeat={Infinity} /> : "Full-stack developer."}
           </span>
         </h1>
 

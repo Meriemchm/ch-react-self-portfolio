@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import rebot from "../../assets/Icons/rebot.webp";
+import rebotStill from "../../assets/Icons/rebot.svg";
+import { LITE_QUERY } from "../../lib/liteQuery";
 import ChatWindow from "./ChatWindow";
 
 const ChatBubble = () => {
@@ -40,11 +42,15 @@ const ChatBubble = () => {
             className="bg-[#e9efac] text-ink p-2 ring-1 ring-ink/10 rounded-full shadow-lg hover:scale-105 duration-200 transition-all"
             aria-label="Ouvrir le chat"
           >
-            <img
-              src={rebot}
-              alt="rebot"
-              className="md:w-16 md:h-16 w-12 h-12"
-            />
+            {/* Still picture on phones: the animated one is decoded non-stop */}
+            <picture>
+              <source media={LITE_QUERY} srcSet={rebotStill} />
+              <img
+                src={rebot}
+                alt="rebot"
+                className="md:w-16 md:h-16 w-12 h-12"
+              />
+            </picture>
           </button>
         </div>
       )}

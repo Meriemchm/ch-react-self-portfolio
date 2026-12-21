@@ -56,7 +56,7 @@ const ProjectIndex = ({ projects, onOpen }) => (
             alt=""
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-80 blur-[2px] transition-[transform,filter,opacity] duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:blur-0"
+            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-80 blur-[2px] lite:blur-none lite:transition-none transition-[transform,filter,opacity] duration-700 group-hover:scale-110 group-hover:opacity-100 group-hover:blur-0"
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
 
@@ -65,7 +65,7 @@ const ProjectIndex = ({ projects, onOpen }) => (
             <span className="relative block bg-white px-6 pb-6 pt-7 text-center shadow-lift transition-transform duration-500 group-hover:-translate-y-1.5 sm:px-8">
               <span
                 aria-hidden="true"
-                className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-sky/50 backdrop-blur-sm"
+                className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-sky/50 backdrop-blur-sm lite:backdrop-blur-none"
               />
               <span className="note block text-lg text-navy">{project.category}</span>
               <span className="display mt-2 block text-3xl capitalize leading-tight md:text-4xl">{project.title}</span>

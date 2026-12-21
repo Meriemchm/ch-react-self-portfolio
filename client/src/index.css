@@ -168,7 +168,11 @@
 
   /* Soft blurred colour light, used sparingly inside panels. */
   .glow {
-    @apply pointer-events-none absolute rounded-full blur-3xl;
+    @apply pointer-events-none absolute;
+    /* A gradient, not a blur filter: same look, almost free to draw. The
+       scale covers the area the blur used to spread over. */
+    background: radial-gradient(closest-side, var(--glow) 20%, transparent);
+    transform: scale(1.3);
   }
 
   .sr-only-focusable:not(:focus) {
@@ -417,6 +421,7 @@
 .marquee-track {
   animation: marquee 38s linear infinite;
 }
+.marquee-track.is-paused,
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -519,6 +524,26 @@
   .arc-drift,
   .about-plus {
     animation: none !important;
+  }
+}
+
+/* ---------- Lite mode ---------- */
+
+/* Phones and touch screens: content shows without reveals (see main.jsx) and
+   nothing here is redrawn while scrolling. Same query as `lite:`. */
+@media (max-width: 767px), (pointer: coarse) {
+  .spin-slow,
+  .arc-drift {
+    animation: none;
+    will-change: auto;
+  }
+  /* A plain shadow instead of a filter over the whole section. */
+  .stamp::before {
+    filter: none;
+    box-shadow: 0 12px 28px -8px rgb(17 17 17 / 0.16);
+  }
+  .project-dialog::backdrop {
+    backdrop-filter: none;
   }
 }
 

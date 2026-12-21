@@ -60,8 +60,8 @@ const Contact = () => {
       <div className="page-x">
       <div className="stamp stamp-lg relative grid gap-12 px-6 py-14 sm:px-12 sm:py-16 md:px-16 md:py-20 lg:grid-cols-12 lg:gap-10">
         <span aria-hidden="true" className="stamp-clip">
-          <span className="glow -left-24 -top-24 h-96 w-96 bg-lime/40" />
-          <span className="glow -bottom-32 right-10 h-96 w-96 bg-sky/30" />
+          <span className="glow -left-24 -top-24 h-96 w-96 [--glow:rgb(231_241_168/0.4)]" />
+          <span className="glow -bottom-32 right-10 h-96 w-96 [--glow:rgb(149_177_238/0.3)]" />
         </span>
         <Reveal className="relative lg:col-span-5">
           <p className="kicker">Contact</p>
